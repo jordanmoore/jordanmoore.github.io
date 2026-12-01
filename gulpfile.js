@@ -1,17 +1,16 @@
 // Required components
 const { src, dest, watch, series, parallel } = require('gulp');
 const browsersync = require('browser-sync').create();
-const sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 const autoprefixer = require('gulp-autoprefixer');
 const plumber = require('gulp-plumber');
-const notify = require('gulp-notify');
 
 // Compile CSS from Sass.
 function buildStyles() {
   return src('css/style.scss')
     .pipe(plumbError()) // Global error handler through all pipes.
-    .pipe(sass({ outputStyle: 'compressed' }))
-    .pipe(autoprefixer(['last 15 versions', '> 1%', 'ie 8', 'ie 7']))
+    .pipe(sass({ style: 'compressed', outputStyle: 'compressed' }))
+    .pipe(autoprefixer({ overrideBrowserslist: ['last 15 versions', '> 1%', 'ie 8', 'ie 7'] }))
     .pipe(dest('dist/styles/'))
     .pipe(browsersync.stream());
 }
@@ -41,14 +40,7 @@ function browserSync(done) {
 function plumbError() {
   return plumber({
     errorHandler: function(err) {
-      notify.onError({
-        templateOptions: {
-          date: new Date()
-        },
-        title: "Gulp error in " + err.plugin,
-        message:  err.formatted
-      })(err);
-      beeper();
+      console.error("Gulp error in " + err.plugin + ": " + err.message);
       this.emit('end');
     }
   })
