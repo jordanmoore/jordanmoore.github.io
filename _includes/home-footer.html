@@ -22,14 +22,16 @@
         </div>
     </footer>
 </section>
-<script type='text/javascript' src='//ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js?ver=1.3.2'></script>
-<script type='text/javascript' src='//cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js'></script>
 <script>
-$(document).ready(function() {
-$('html, body, *').mousewheel(function(e, delta) {
-this.scrollLeft -= (delta);
-e.preventDefault();
-});
-});
-
+(function () {
+  var scroller = document.querySelector('.blog-posts');
+  if (!scroller) return;
+  scroller.addEventListener('wheel', function (e) {
+    // Only translate vertical wheel to horizontal when the layout scrolls sideways.
+    if (scroller.scrollWidth <= scroller.clientWidth) return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    scroller.scrollLeft += e.deltaY;
+    e.preventDefault();
+  }, { passive: false });
+})();
 </script>

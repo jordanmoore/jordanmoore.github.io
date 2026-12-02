@@ -19,7 +19,7 @@ layout: homepage
                       {% when '1' or '21' or '31' %}{{ d }}st{% when '2' or '22' %}{{ d }}nd{% when '3' or '23' %}{{ d }}rd{% else %}{{ d }}th{% endcase %},
                       {{ post.date | date: "%Y" }}
                     </time></p>
-                  {{ post.content }}
+                  {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
                 </div>
               </article>
           {% endfor %}
