@@ -30,8 +30,37 @@
     // Only translate vertical wheel to horizontal when the layout scrolls sideways.
     if (scroller.scrollWidth <= scroller.clientWidth) return;
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    // Let a page's own content scroll vertically first; once it reaches the
+    // top or bottom, keep going horizontally through the stack.
+    var content = e.target.closest && e.target.closest('.article-content');
+    if (content && content.scrollHeight > content.clientHeight) {
+      var atEnd = e.deltaY > 0
+        ? content.scrollTop + content.clientHeight >= content.scrollHeight - 1
+        : content.scrollTop <= 0;
+      if (!atEnd) return;
+    }
     scroller.scrollLeft += e.deltaY;
     e.preventDefault();
   }, { passive: false });
+
+  // Clicking a spine slides that page back into view.
+  var articles = Array.prototype.slice.call(scroller.querySelectorAll('article'));
+  articles.forEach(function (article, i) {
+    var spine = article.querySelector('.spine');
+    if (!spine) return;
+    spine.addEventListener('click', function () {
+      var styles = getComputedStyle(scroller);
+      var spineW = parseFloat(styles.getPropertyValue('--spine-w')) || 44;
+      var last = articles[articles.length - 1];
+      var pageW = last.getBoundingClientRect().width;
+      // The last page never pins, so its position is a reliable anchor for
+      // working out where page i sits in the unscrolled row.
+      var staticLast = last.getBoundingClientRect().left + scroller.scrollLeft;
+      var staticLeft = staticLast - (articles.length - 1 - i) * pageW;
+      // Sticky pins sit inside the scroller's padding, so account for it.
+      var padLeft = parseFloat(styles.paddingLeft) || 0;
+      scroller.scrollTo({ left: staticLeft - padLeft - i * spineW, behavior: 'smooth' });
+    });
+  });
 })();
 </script>
