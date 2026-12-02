@@ -26,40 +26,76 @@
 (function () {
   var scroller = document.querySelector('.blog-posts');
   if (!scroller) return;
+  var articles = Array.prototype.slice.call(scroller.querySelectorAll('article'));
+  var mq = window.matchMedia('(min-width: 720px) and (min-height: 720px)');
+
+  function spineWidth() {
+    return parseFloat(getComputedStyle(scroller).getPropertyValue('--spine-w')) || 44;
+  }
+
+  // Size each page to the columns its article needs: measure at one column
+  // wide, then widen the page to fit the overflow columns. Pages already
+  // scrolled past may change width (images arriving, window resizes), so
+  // shift scrollLeft by the same amount to keep the reading position still.
+  function sizePages() {
+    var anchor = scroller.scrollLeft;
+    var passedDelta = 0;
+    articles.forEach(function (article) {
+      var content = article.querySelector('.article-content');
+      if (!content) return;
+      var oldW = article.getBoundingClientRect().width;
+      var oldLeft = article.offsetLeft;
+      article.style.width = '';
+      if (!mq.matches) return;
+      var padRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
+      var newW = content.scrollWidth + padRight;
+      article.style.width = newW + 'px';
+      if (oldLeft + oldW <= anchor) passedDelta += newW - oldW;
+    });
+    if (mq.matches && passedDelta) scroller.scrollLeft = anchor + passedDelta;
+  }
+  sizePages();
+  window.addEventListener('load', sizePages);
+
+  var resizeTimer;
+  function queueSize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(sizePages, 150);
+  }
+  window.addEventListener('resize', queueSize);
+  // Lazy images change column flow as they arrive, so re-measure.
+  scroller.querySelectorAll('img').forEach(function (img) {
+    if (!img.complete) img.addEventListener('load', queueSize);
+  });
+
+  // A self-correcting glide: recomputes its destination every frame, so
+  // pages widening mid-flight (lazy images) can't knock it off course.
+  var glideId = 0;
+  function glideTo(targetFn) {
+    cancelAnimationFrame(glideId);
+    (function step() {
+      var d = targetFn() - scroller.scrollLeft;
+      if (Math.abs(d) < 2) { scroller.scrollLeft += d; return; }
+      scroller.scrollLeft += d * 0.14;
+      glideId = requestAnimationFrame(step);
+    })();
+  }
+
   scroller.addEventListener('wheel', function (e) {
-    // Only translate vertical wheel to horizontal when the layout scrolls sideways.
     if (scroller.scrollWidth <= scroller.clientWidth) return;
     if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    // Let a page's own content scroll vertically first; once it reaches the
-    // top or bottom, keep going horizontally through the stack.
-    var content = e.target.closest && e.target.closest('.article-content');
-    if (content && content.scrollHeight > content.clientHeight) {
-      var atEnd = e.deltaY > 0
-        ? content.scrollTop + content.clientHeight >= content.scrollHeight - 1
-        : content.scrollTop <= 0;
-      if (!atEnd) return;
-    }
+    cancelAnimationFrame(glideId);
     scroller.scrollLeft += e.deltaY;
     e.preventDefault();
   }, { passive: false });
 
-  // Clicking a spine slides that page back into view.
-  var articles = Array.prototype.slice.call(scroller.querySelectorAll('article'));
-  articles.forEach(function (article, i) {
-    var spine = article.querySelector('.spine');
-    if (!spine) return;
+  // Clicking a spine slides its page back into view. Spines sit beside
+  // their articles, so the article's static position anchors the target.
+  Array.prototype.slice.call(scroller.querySelectorAll('.spine')).forEach(function (spine, i) {
+    var article = spine.nextElementSibling;
+    if (!article) return;
     spine.addEventListener('click', function () {
-      var styles = getComputedStyle(scroller);
-      var spineW = parseFloat(styles.getPropertyValue('--spine-w')) || 44;
-      var last = articles[articles.length - 1];
-      var pageW = last.getBoundingClientRect().width;
-      // The last page never pins, so its position is a reliable anchor for
-      // working out where page i sits in the unscrolled row.
-      var staticLast = last.getBoundingClientRect().left + scroller.scrollLeft;
-      var staticLeft = staticLast - (articles.length - 1 - i) * pageW;
-      // Sticky pins sit inside the scroller's padding, so account for it.
-      var padLeft = parseFloat(styles.paddingLeft) || 0;
-      scroller.scrollTo({ left: staticLeft - padLeft - i * spineW, behavior: 'smooth' });
+      glideTo(function () { return article.offsetLeft - (i + 1) * spineWidth(); });
     });
   });
 })();
