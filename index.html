@@ -9,11 +9,11 @@ layout: homepage
               {% include home-nav.html %}
           </header>
           {% for post in paginator.posts %}
-              <article style="--i: {{ forloop.index0 }}">
-                <button class="spine" type="button" aria-label="Read {{ post.title | escape }}">
-                  <span class="spine__title">{{ post.title }}</span>
-                  <span class="spine__date">{{ post.date | date: "%b %Y" }}</span>
-                </button>
+              <button class="spine" type="button" style="--i: {{ forloop.index0 }}" aria-label="Read {{ post.title | escape }}">
+                <span class="spine__title">{{ post.title }}</span>
+                <span class="spine__date">{{ post.date | date: "%b %Y" }}</span>
+              </button>
+              <article>
                 <div class="article-content">
                   <a class="post-link" href="{{ post.url | prepend: site.baseurl }}"><h1 class="article-header">{{ post.title }}</h1></a>
                   <p class="date"><time>
