@@ -4,12 +4,16 @@ layout: homepage
 
 
 <div class="blog-posts-wrapper">
-      <div class="blog-posts">
+      <div class="blog-posts" style="--n: {{ paginator.posts | size }}">
           <header>
               {% include home-nav.html %}
           </header>
           {% for post in paginator.posts %}
-              <article>  
+              <article style="--i: {{ forloop.index0 }}">
+                <button class="spine" type="button" aria-label="Read {{ post.title | escape }}">
+                  <span class="spine__title">{{ post.title }}</span>
+                  <span class="spine__date">{{ post.date | date: "%b %Y" }}</span>
+                </button>
                 <div class="article-content">
                   <a class="post-link" href="{{ post.url | prepend: site.baseurl }}"><h1 class="article-header">{{ post.title }}</h1></a>
                   <p class="date"><time>
@@ -23,7 +27,7 @@ layout: homepage
                 </div>
               </article>
           {% endfor %}
-    
+
       <!-- /.container -->
     </div>
   </div>
