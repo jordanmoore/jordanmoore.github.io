@@ -33,24 +33,46 @@
     return parseFloat(getComputedStyle(scroller).getPropertyValue('--spine-w')) || 44;
   }
 
+  // Roughly one column plus its padding: how much of a docked page stays
+  // visible beside the deck while the next page floats across it.
+  var DOCK_WINDOW = 424;
+
+  function headerEl() { return scroller.querySelector('header'); }
+
+  // Static (unscrolled) left edge of article i, by summing widths — needed
+  // because sticky articles make offsetLeft unreliable once docked.
+  function staticLeftOf(i) {
+    var spineW = spineWidth();
+    var x = headerEl() ? headerEl().offsetWidth : 0;
+    for (var j = 0; j < i; j++) {
+      x += spineW + articles[j].getBoundingClientRect().width;
+    }
+    return x + spineW;
+  }
+
   // Size each page to the columns its article needs: measure at one column
-  // wide, then widen the page to fit the overflow columns. Pages already
-  // scrolled past may change width (images arriving, window resizes), so
-  // shift scrollLeft by the same amount to keep the reading position still.
+  // wide, then widen the page to fit the overflow columns. Each page also
+  // gets its dock inset: it pins when its last column reaches the deck.
+  // Pages already scrolled past may change width (images arriving, window
+  // resizes), so shift scrollLeft by the same amount to hold the position.
   function sizePages() {
+    var spineW = spineWidth();
     var anchor = scroller.scrollLeft;
     var passedDelta = 0;
-    articles.forEach(function (article) {
+    var staticX = headerEl() ? headerEl().offsetWidth : 0;
+    articles.forEach(function (article, i) {
       var content = article.querySelector('.article-content');
       if (!content) return;
       var oldW = article.getBoundingClientRect().width;
-      var oldLeft = article.offsetLeft;
       article.style.width = '';
-      if (!mq.matches) return;
+      if (!mq.matches) { article.style.left = ''; return; }
       var padRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
       var newW = content.scrollWidth + padRight;
       article.style.width = newW + 'px';
-      if (oldLeft + oldW <= anchor) passedDelta += newW - oldW;
+      article.style.left = ((i + 1) * spineW + DOCK_WINDOW - newW) + 'px';
+      var staticLeft = staticX + spineW;
+      if (staticLeft + oldW <= anchor) passedDelta += newW - oldW;
+      staticX = staticLeft + newW;
     });
     if (mq.matches && passedDelta) scroller.scrollLeft = anchor + passedDelta;
   }
@@ -95,7 +117,7 @@
     var article = spine.nextElementSibling;
     if (!article) return;
     spine.addEventListener('click', function () {
-      glideTo(function () { return article.offsetLeft - (i + 1) * spineWidth(); });
+      glideTo(function () { return staticLeftOf(i) - (i + 1) * spineWidth(); });
     });
   });
 })();

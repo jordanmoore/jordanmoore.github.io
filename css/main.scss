@@ -644,6 +644,11 @@ img.separator {
             display: flex;
             align-items: stretch;
             background: white;
+            // Pages dock at the spine deck once their last column arrives
+            // (the script sets each page's sticky inset from its width),
+            // and the next page floats across on top of them.
+            position: sticky;
+            z-index: 1;
 
             &:before {
                 display: none;
