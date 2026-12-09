@@ -1235,6 +1235,16 @@ html[data-theme="dark"] body.homepage .figure-art::before {
             display: inline;
         }
 
+        // With the nav this short there is room for the full
+        // "Back to Top" on phones; only the pill stays compact.
+        [data-back-to-top] .jm-nav__full {
+            display: inline;
+        }
+
+        [data-back-to-top] .jm-nav__compact {
+            display: none;
+        }
+
         .jm-figure {
             padding: 0 16px;
         }
