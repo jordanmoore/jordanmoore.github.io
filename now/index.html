@@ -1,13 +1,15 @@
 ---
 title: Now
-layout: lab
+layout: homepage
 ---
 
-<p>
-    This page is inspired by Derek Sivers'
-    <a href="https://nownownow.com">Now project</a>.
-</p>
-<div class="now-content">
+<main class="jm-feed">
+    <article class="jm-post">
+        <header class="jm-post__header">
+            <h1>Now</h1>
+            <p class="jm-post__date">Inspired by Derek Sivers&rsquo; <a href="https://nownownow.com">Now project</a></p>
+        </header>
+        <div class="jm-post__content article-content now-content">
     <p><span class="date-tag">28th October 2025</span></p>
     <h3>Creativity</h3>
     <ul>
@@ -334,3 +336,9 @@ layout: lab
         </li>
     </ul>
 </div>
+    </article>
+
+    <footer class="jm-footer">
+        <p>&copy; Jordan Moore {{ site.time | date: "%Y" }}</p>
+    </footer>
+</main>

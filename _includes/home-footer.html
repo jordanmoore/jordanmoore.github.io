@@ -1,35 +1,162 @@
-
-<section>
-    <footer>
-        <div class="container">
-
-
-            <div class="footer-col copyright">
-                <p><span>&copy; Jordan Moore {{ site.time | date: "%Y" }}</span></p>
-            </div>
-
-            <nav>
-                <ul>
-                    <!-- <li><a href="#start" {% if current[1] == '' %}class='active' {% endif %}>&larr; Start</a></li> -->
-                    <!-- <li><a href="/bookshelf" {% if current[1] == 'bookshelf' %}class='active' {% endif %}>Bookshelf</a></li> -->
-                    <!-- <li><a href="/lab" {% if current[1] == 'lab' %}class='active' {% endif %}>Projects</a></li> -->
-                    <li><a href="/now" {% if current[1] == 'now' %}class='active' {% endif %}>Now</a></li>
-                    <li><a href="https://www.x.com/jordanmoore">@jordanmoore</a></li>
-                    <!-- <li><a href="https://jordanmoore.substack.com/" class="substack-link">Substack</a></li> -->
-                    <li><a href="https://jordanm.co.uk/feed.xml" class="-rss nav-mb-hide"><i class="ico-rss"></i> Subscribe</a></li>
-                </ul>
-            </nav>
-        </div>
-    </footer>
-</section>
-<script type='text/javascript' src='//ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js?ver=1.3.2'></script>
-<script type='text/javascript' src='//cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js'></script>
 <script>
-$(document).ready(function() {
-$('html, body, *').mousewheel(function(e, delta) {
-this.scrollLeft -= (delta);
-e.preventDefault();
-});
-});
+(function () {
+  var root = document.documentElement;
 
+  // --- Sounds -------------------------------------------------------------
+  // Cuelume cues (synthesized, MIT — see /js/cuelume/LICENSE), lazy-loaded
+  // on first use: "select" for outfit detents, "toggle" for the theme.
+  var cueLib = null;
+  function playCue(name) {
+    if (cueLib) {
+      cueLib.play(name);
+      return;
+    }
+    import('/js/cuelume/index.js').then(function (m) {
+      cueLib = m;
+      m.unlock();
+      m.play(name);
+    }).catch(function () {});
+  }
+
+  // --- Theme toggle -------------------------------------------------------
+  var toggle = document.querySelector('.jm-theme');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      playCue('toggle');
+      applyTheme(next);
+      try { localStorage.setItem('jm-theme', next); } catch (e) {}
+    });
+  }
+  systemDark.addEventListener('change', function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem('jm-theme'); } catch (err) {}
+    if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
+  });
+
+  // --- Back to top --------------------------------------------------------
+  var backToTop = document.querySelector('[data-back-to-top]');
+  if (backToTop) {
+    backToTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // --- Wardrobe: outfit cycling on the portrait ---------------------------
+  var art = document.querySelector('.figure-art');
+  var portrait = document.getElementById('jm-portrait');
+  if (!art || !portrait) return;
+
+  var base = '/img/wardrobe/';
+  var looks = [
+    { id: 'hoodie', name: 'charcoal hoodie' },
+    { id: 'suit', name: 'dishevelled suit' },
+    { id: 'blur', name: 'vintage Blur tee' },
+    { id: 'united', name: 'Manchester United kit' },
+    { id: 'christmas', name: 'Christmas jumper' }
+  ];
+  var selection = 0;
+
+  function srcFor(look, theme) {
+    return base + look.id + (theme === 'dark' ? '-night' : '') + '.webp';
+  }
+
+  // Fetch AND decode each variant before it is ever shown, so swapping the
+  // portrait's src is seamless — never a blink while the next look loads.
+  var decodeCache = {};
+  function ensureDecoded(src) {
+    if (!decodeCache[src]) {
+      var img = new Image();
+      img.src = src;
+      var done = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      decodeCache[src] = { img: img, done: done };
+    }
+    return decodeCache[src].done;
+  }
+  function preloadTheme(theme) {
+    looks.forEach(function (look) {
+      ensureDecoded(srcFor(look, theme));
+    });
+  }
+
+  var swapToken = 0;
+  function updatePortrait() {
+    var src = srcFor(looks[selection], root.dataset.theme);
+    var alt = 'Jordan Moore wearing the ' + looks[selection].name;
+    var token = ++swapToken;
+    ensureDecoded(src).then(function () {
+      if (token !== swapToken) return;
+      portrait.src = src;
+      portrait.alt = alt;
+    });
+  }
+
+  function stepOutfit(direction) {
+    playCue('select');
+    selection = (selection + direction + looks.length) % looks.length;
+    updatePortrait();
+    // The other lighting variant may be one toggle away.
+    preloadTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  }
+
+  // Sync the portrait with the theme on load (a dark-mode refresh must
+  // show the night variant immediately), then warm the current theme's
+  // set once the page is idle.
+  updatePortrait();
+  (window.requestIdleCallback || window.setTimeout)(function () {
+    preloadTheme(root.dataset.theme);
+  });
+
+  art.querySelectorAll('.outfit-step').forEach(function (button) {
+    button.addEventListener('click', function () {
+      stepOutfit(Number(button.dataset.step));
+    });
+  });
+  art.addEventListener('pointerenter', function () {
+    preloadTheme(root.dataset.theme);
+  });
+
+  // Away from the homepage the portrait is a link back to it. On the
+  // homepage's narrow layout the arrows are hidden and the small portrait
+  // itself is the control: a tap cycles to the next outfit.
+  var compact = window.matchMedia('(max-width: 1099px)');
+  art.addEventListener('click', function (e) {
+    if (e.target.closest('.outfit-step')) return;
+    if (art.dataset.homeUrl) {
+      window.location.href = art.dataset.homeUrl;
+      return;
+    }
+    if (!compact.matches) return;
+    stepOutfit(1);
+  });
+
+  // Up/down keys cycle outfits, but only while the portrait or its
+  // controls have focus, so the rest of the page keeps normal scrolling.
+  art.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      stepOutfit(e.key === 'ArrowUp' ? -1 : 1);
+    }
+  });
+
+  // Keep the portrait's lighting in step with the theme.
+  new MutationObserver(function () {
+    updatePortrait();
+    preloadTheme(root.dataset.theme);
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
 </script>
+<script defer src="/wardrobe/wardrobe-egg.js"></script>

@@ -1,8 +1,8 @@
 ---
 ---
 
-@import url(https://rsms.me/inter/inter.css);
-@import url("https://fonts.googleapis.com/css2?family=Barlow&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap");
+// Web fonts are loaded via <link> tags in _includes/head.html so they
+// download in parallel with this stylesheet instead of chaining after it.
 
 @import "variables";
 @import "typography";
@@ -740,6 +740,493 @@ img.separator {
             p {
                 font-size: 11.5px;
             }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Homepage: continuous vertical scroll with a fixed gradient header, dark
+// mode, and the wardrobe portrait in the left margin. Layout, typography,
+// colours and letter-spacing come from the Figma reference (576px column
+// centred in the viewport; Inter Variable throughout).
+// ---------------------------------------------------------------------------
+
+body.homepage {
+    // Theme
+    --paper: #ffffff;
+    --ink: #131213;
+    --ink-40: rgba(19, 18, 19, 0.4);
+    --line: rgba(19, 18, 19, 0.3);
+    --track-hover: rgba(19, 18, 19, 0.15);
+    --hairline: rgba(19, 18, 19, 0.16);
+    --track: rgba(19, 18, 19, 0.1);
+    --link: #ef0300;
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "InterVariable", "Inter var", "Inter", -apple-system,
+        BlinkMacSystemFont, sans-serif;
+    font-optical-sizing: auto;
+    // The old horizontal design set these globally; the homepage is a
+    // normal vertical page again.
+    white-space: normal;
+    overflow-x: hidden;
+}
+
+html[data-theme="dark"] body.homepage {
+    --paper: #101318;
+    --ink: #e4e6e9;
+    --ink-40: rgba(228, 230, 233, 0.4);
+    --line: rgba(228, 230, 233, 0.35);
+    --track-hover: rgba(228, 230, 233, 0.19);
+    --hairline: rgba(228, 230, 233, 0.25);
+    --track: rgba(228, 230, 233, 0.14);
+    --link: #ff7a73;
+}
+
+body.homepage {
+    // Fixed header: fades the page out beneath it as you scroll.
+    .jm-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        // Reset the site-wide header { width: 100%; max-width } rule.
+        width: auto;
+        max-width: none;
+        margin: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 26px;
+        padding: 25px max(20px, calc(50vw - 288px)) 30px;
+        pointer-events: none;
+
+        // The fade is a huge blurred paper-coloured oval hanging above the
+        // window, so the gradient runs deeper and bottoms out in a subtle
+        // curve rather than a straight line.
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            left: 50%;
+            top: -400px;
+            transform: translateX(-50%);
+            width: 150vw;
+            height: 500px;
+            border-radius: 50%;
+            background: var(--paper);
+            filter: blur(32px);
+        }
+
+        > * {
+            pointer-events: auto;
+        }
+    }
+
+    .jm-nav__compact {
+        display: none;
+    }
+
+    .jm-nav {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.5;
+        // Reset the site-wide nav { color: $white; text-align: right } rule.
+        color: var(--ink);
+        text-align: left;
+
+        a {
+            color: var(--ink);
+            opacity: 0.4;
+            text-decoration: none;
+            transition: opacity 0.16s ease;
+
+            &:hover {
+                opacity: 1;
+            }
+        }
+    }
+
+    .jm-nav__soon {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        opacity: 0.4;
+    }
+
+    .jm-pill {
+        font-size: 9px;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 0 4px;
+        border: 1px solid var(--line);
+        border-radius: 38px;
+    }
+
+    .jm-nav__divider {
+        width: 1px;
+        height: 17px;
+        background: var(--ink);
+        opacity: 0.25;
+    }
+
+    // Dark mode switch, sized from the Figma reference (25 x 15 track,
+    // 11px knob).
+    .jm-theme {
+        flex: 0 0 auto;
+        width: 25px;
+        height: 15px;
+        padding: 0;
+        border: 1px solid var(--track);
+        border-radius: 46px;
+        background: var(--track);
+        cursor: pointer;
+        position: relative;
+        transition: border-color 0.16s ease;
+
+        &:hover {
+            border-color: var(--track-hover);
+        }
+    }
+
+    .jm-theme__knob {
+        position: absolute;
+        top: 1px;
+        left: 1px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 1px solid var(--hairline);
+        box-sizing: border-box;
+        transition: transform 0.2s ease;
+    }
+
+    .jm-theme[aria-pressed="true"] .jm-theme__knob {
+        transform: translateX(10px);
+    }
+
+    // The wardrobe portrait, fixed in the left margin. The margin is capped
+    // at the Figma frame's 576px, so on very wide windows the figure stays
+    // locked beside the column instead of drifting towards the window edge.
+    .jm-figure {
+        position: fixed;
+        left: max(0px, calc(50vw - 864px));
+        top: 50%;
+        transform: translateY(-50%);
+        width: min(calc(50vw - 288px), 576px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        --art-w: min(
+            calc(min(calc(50vw - 288px), 576px) * 0.64),
+            calc(56vh * 690 / 1312),
+            320px
+        );
+    }
+
+    .figure-art {
+        position: relative;
+        width: var(--art-w);
+        aspect-ratio: 690 / 1312;
+        user-select: none;
+
+        // Away from the homepage the portrait links back to it.
+        &[data-home-url] {
+            cursor: pointer;
+        }
+    }
+
+    .figure-art__layer {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+    }
+
+    .outfit-step {
+        position: absolute;
+        left: -8px;
+        top: 52%;
+        width: 44px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1;
+        color: var(--ink);
+        opacity: 0.4;
+        cursor: pointer;
+        transition: opacity 0.16s ease;
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        &[data-step="1"] {
+            top: calc(52% + 34px);
+        }
+    }
+
+    // Arrows appear on hover or focus; touch users see them immediately.
+    @media (hover: hover) and (pointer: fine) {
+        .figure-art:not(:hover):not(:has(:focus-visible)) .outfit-step {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    .jm-figure__caption {
+        width: var(--art-w);
+        padding-left: 18%;
+        margin-top: 17px;
+    }
+
+    .jm-figure__name {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .jm-figure__role {
+        font-size: 12px;
+        line-height: 1.5;
+        opacity: 0.4;
+        margin: 1px 0 0;
+    }
+
+    // The feed: a single centred 576px column.
+    .jm-feed {
+        max-width: calc(576px + 40px);
+        margin: 0 auto;
+        padding: 35vh 20px 96px;
+    }
+
+    .jm-post {
+        margin-bottom: 128px;
+    }
+
+    .jm-post__header {
+        margin-bottom: 27px;
+
+        .post-link {
+            color: var(--ink);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.22px;
+            line-height: 1.5;
+            margin: 0;
+            color: var(--ink);
+        }
+    }
+
+    .jm-post__date {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--ink-40);
+        margin: 2px 0 0;
+
+        a {
+            color: var(--link);
+        }
+    }
+
+    .jm-post__content {
+        p,
+        ul,
+        ol {
+            font-size: 14px;
+            letter-spacing: -0.07px;
+            line-height: 1.5;
+            margin: 0 0 21px;
+            color: var(--ink);
+        }
+
+        li {
+            font-size: 14px;
+            letter-spacing: -0.07px;
+            line-height: 1.5;
+            margin-bottom: 0.5em;
+
+            &:before {
+                color: var(--link);
+            }
+        }
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.07px;
+            text-transform: none;
+            max-width: none;
+            color: var(--ink);
+            margin: 2.4em 0 0.9em;
+        }
+
+        a {
+            color: var(--link);
+        }
+
+        blockquote {
+            margin: 0 0 21px;
+            padding: 0 0 0 1.2em;
+            border-left: 1px solid var(--line);
+        }
+
+        // Now-page furniture, restyled to match the feed.
+        .date-tag {
+            color: var(--ink);
+            opacity: 0.4;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--track);
+            margin: 48px 0;
+        }
+
+        table {
+            th,
+            td {
+                border-bottom-color: var(--track);
+            }
+        }
+
+        .footnotes p {
+            font-size: 11.5px;
+        }
+    }
+
+    .jm-footer {
+        p {
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0.4;
+            margin: 0;
+        }
+    }
+
+}
+
+html[data-theme="dark"] body.homepage .figure-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse 48% 9% at 53% 90%,
+        rgba(153, 170, 197, 0.1),
+        transparent
+    );
+}
+
+// Narrow screens: the portrait joins the flow above the feed.
+@media (max-width: 1099px) {
+    body.homepage {
+        // Header and byline share the feed's centred 576px column.
+        .jm-header {
+            padding: 16px max(20px, calc(50vw - 288px)) 24px;
+            gap: 16px;
+        }
+
+        .jm-nav {
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        // Compact byline row (per the Figma mobile node): a tiny portrait
+        // beside the name; tapping the portrait cycles the outfits.
+        .jm-figure {
+            position: static;
+            transform: none;
+            width: 100%;
+            max-width: 616px;
+            margin: 104px auto 0;
+            padding: 0 20px;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 21px;
+            --art-w: 46px;
+        }
+
+        .figure-art {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        // The arrows stay for keyboard and assistive tech, but visually
+        // the tap target is the portrait itself.
+        .outfit-step {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .jm-figure__caption {
+            width: auto;
+            padding-left: 0;
+            margin-top: 0;
+        }
+
+        .jm-feed {
+            padding-top: 48px;
+        }
+    }
+}
+
+// Phones: shorter nav labels ("Top", "Soon"), tighter gaps and no divider
+// so the whole menu fits one row.
+@media (max-width: 599px) {
+    body.homepage {
+        .jm-header {
+            padding-left: 16px;
+            padding-right: 16px;
+            gap: 12px;
+        }
+
+        .jm-nav {
+            gap: 12px;
+        }
+
+        .jm-nav__full,
+        .jm-nav__divider {
+            display: none;
+        }
+
+        .jm-nav__compact {
+            display: inline;
+        }
+
+        .jm-figure {
+            padding: 0 16px;
         }
     }
 }

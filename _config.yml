@@ -10,7 +10,7 @@ github: [metadata]
 twitter_username: jordanmoore
 github_username: jordanmoore
 paginate: 12
-exclude: [node_modules]
+exclude: [node_modules, Gemfile, Gemfile.lock, package.json, package-lock.json, gulpfile.js, README.md]
 gems:
   - jekyll-paginate
   - jekyll-redirect-from
