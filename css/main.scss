@@ -852,11 +852,10 @@ body.homepage {
         }
     }
 
-    .jm-nav__soon {
+    .jm-nav__lab {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        opacity: 0.4;
     }
 
     .jm-pill {
@@ -1001,6 +1000,60 @@ body.homepage {
         line-height: 1.5;
         opacity: 0.4;
         margin: -1px 0 0;
+    }
+
+    // The Lab list: thumbnail left, title and description right.
+    .lab-list {
+        .lab-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 21px;
+            text-decoration: none;
+            margin: 0 0 28px;
+
+            &:hover .lab-item__title {
+                color: var(--link);
+            }
+        }
+
+        .lab-item__thumb {
+            flex: 0 0 148px;
+            width: 148px;
+            aspect-ratio: 4 / 3;
+            // Border values hand-picked in Figma (--track is
+            // rgba(19, 18, 19, 0.1) in light mode).
+            border: 1px solid var(--track);
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
+
+            img {
+                display: block;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: top;
+            }
+
+            .lab-item__img--fit {
+                object-fit: contain;
+            }
+        }
+
+        .lab-item__title {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 2px 0 2px;
+        }
+
+        .lab-item__desc {
+            display: block;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--ink-40);
+        }
     }
 
     // The feed: a single centred 576px column.
@@ -1246,6 +1299,15 @@ html[data-theme="dark"] body.homepage .figure-art::before {
 
         .jm-nav__compact {
             display: inline;
+        }
+
+        .lab-list .lab-item {
+            gap: 14px;
+        }
+
+        .lab-list .lab-item__thumb {
+            flex-basis: 110px;
+            width: 110px;
         }
 
         // With the nav this short there is room for the full

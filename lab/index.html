@@ -1,71 +1,50 @@
 ---
-title: Projects
-layout: lab
+title: Lab
+layout: homepage
 ---
 
+<main class="jm-feed">
+    <article class="jm-post">
+        <header class="jm-post__header">
+            <h1>Lab</h1>
+            <p class="jm-post__date">Experiments, tools and things in progress</p>
+        </header>
+        <div class="jm-post__content lab-list">
+            <a class="lab-item" href="https://possibleforms.com">
+                <span class="lab-item__thumb"><img src="/img/lab/possible-forms.png" alt="" width="640" height="480" loading="lazy" decoding="async"></span>
+                <span class="lab-item__body">
+                    <span class="lab-item__title">Possible Forms <span aria-hidden="true">&#8599;</span></span>
+                    <span class="lab-item__desc">A simple (but deep) means of getting thoughts down as text, linking them, and moving them around to find form.</span>
+                </span>
+            </a>
+            <a class="lab-item" href="/revisions/">
+                <span class="lab-item__thumb"><img class="lab-item__img--fit" src="/img/lab/revisions.png" alt="" width="332" height="202" loading="lazy" decoding="async"></span>
+                <span class="lab-item__body">
+                    <span class="lab-item__title">Revisions</span>
+                    <span class="lab-item__desc">A keyboard-first writing tool built around revisions: write in takes, bank the keepers, stick stray ideas to the tape.</span>
+                </span>
+            </a>
 
-<p>A collection of personal projects and experiments.</p>
+            <hr />
 
-<hr>
+            <a class="lab-item" href="/downloads/LifeCalendar.pdf">
+                <span class="lab-item__thumb"><img src="/img/lab/life-calendar.png" alt="" width="452" height="640" loading="lazy" decoding="async"></span>
+                <span class="lab-item__body">
+                    <span class="lab-item__title">Life Calendar</span>
+                    <span class="lab-item__desc">A printable calendar of a 90-year life, one box per week, after Tim Urban&rsquo;s Your Life in Weeks. PDF.</span>
+                </span>
+            </a>
+            <a class="lab-item" href="/tinytype/">
+                <span class="lab-item__thumb"><img src="/img/lab/tinytype.png" alt="" width="640" height="480" loading="lazy" decoding="async"></span>
+                <span class="lab-item__body">
+                    <span class="lab-item__title">Tinytype</span>
+                    <span class="lab-item__desc">The fonts that ship with iOS, Android, macOS and Windows, each one shown in itself, with copy-and-paste font stacks.</span>
+                </span>
+            </a>
+        </div>
+    </article>
 
-<h2>Roam Themes</h2>
-<div class="link-cards">
-  <a class="link-card" href="https://github.com/jordanmoore/caesar">
-  <div class="link-card__image">
-    <img src="{{ siteUrl }}/img/caesar-lab.png" alt="Caesar Roam theme preview">
-  </div>
-  <div class="link-card__description">
-    <h2>Caesar Theme for Roam Research</h2>
-    <p>A dynamic light and dark mode theme for Roam with some UI upgrades.</p>
-  </div>
-</a>
-</div>
-
-<h2>Projects</h2>
-<div class="link-cards">
-  <a class="link-card" download href="/downloads/LifeCalendar.pdf">
-    <div class="link-card__image">
-      <img src="{{ siteUrl }}/img/mliw.jpg" alt="Life Calendar preview">
-    </div>
-    <div class="link-card__description">
-      <h2>Life Calendar</h2>
-      <p>Get a radical dose of perspective and sort your shit out.</p>
-    </div>
-  </a>
-  <a class="link-card" href="/downloads/naval-wallpaper.zip">
-    <div class="link-card__image">
-      <img src="{{ siteUrl }}/img/naval-wallpaper.png" alt="Naval wallpaper preview">
-    </div>
-    <div class="link-card__description">
-      <h2>How to Get Rich (without getting lucky) wallpaper</h2>
-      <p>Naval Ravikant's (@naval) infamous Tweetstorm in wallpaper form.</p>
-    </div>
-  </a>
-  <a class="link-card" href="{{ siteUrl }}/tinytype">
-    <div class="link-card__image">
-      <img src="{{ siteUrl }}/img/tinytype/lab-icon.png" alt="TinyType">
-    </div>
-    <div class="link-card__description">
-      <h2>tinytype</h2>
-      <p>A list of default system fonts on Apple iOS 12 and Android Pie for your digital projects.</p>
-    </div>
-  </a>
-  <a class="link-card" href="{{ siteUrl }}/palmreader">
-    <div class="link-card__image">
-      <img src="{{ siteUrl }}/img/palmreader/lab-icon.png" alt="Palm Reader">
-    </div>
-    <div class="link-card__description">
-      <h2>Palm Reader</h2>
-      <p>A tool to show you what media queries your current device can see.</p>
-    </div>
-  </a>
-  <a class="link-card" href="https://github.com/jordanmoore/macos-mojave-syntax">
-    <div class="link-card__image">
-      <img src="{{ siteUrl }}/img/macos-mojave-theme.png" alt="MacOS Mojave Atom theme">
-    </div>
-    <div class="link-card__description">
-      <h2>macOS Mojave Atom syntax theme</h2>
-      <p>An Atom editor syntax theme based on macOS Mojave.</p>
-    </div>
-  </a>
-</div>
+    <footer class="jm-footer">
+        <p>&copy; Jordan Moore {{ site.time | date: "%Y" }}</p>
+    </footer>
+</main>
