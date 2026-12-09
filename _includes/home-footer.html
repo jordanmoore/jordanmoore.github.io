@@ -19,8 +19,8 @@
   }
 
   // --- Theme toggle -------------------------------------------------------
+  // Light is the default for everyone; the choice made here is remembered.
   var toggle = document.querySelector('.jm-theme');
-  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   function applyTheme(theme) {
     root.dataset.theme = theme;
@@ -39,12 +39,6 @@
       try { localStorage.setItem('jm-theme', next); } catch (e) {}
     });
   }
-  systemDark.addEventListener('change', function (e) {
-    var saved = null;
-    try { saved = localStorage.getItem('jm-theme'); } catch (err) {}
-    if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
-  });
-
   // --- Back to top --------------------------------------------------------
   var backToTop = document.querySelector('[data-back-to-top]');
   if (backToTop) {
