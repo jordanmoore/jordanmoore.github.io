@@ -2,6 +2,22 @@
 (function () {
   var root = document.documentElement;
 
+  // --- Sounds -------------------------------------------------------------
+  // Cuelume cues (synthesized, MIT — see /js/cuelume/LICENSE), lazy-loaded
+  // on first use: "select" for outfit detents, "toggle" for the theme.
+  var cueLib = null;
+  function playCue(name) {
+    if (cueLib) {
+      cueLib.play(name);
+      return;
+    }
+    import('/js/cuelume/index.js').then(function (m) {
+      cueLib = m;
+      m.unlock();
+      m.play(name);
+    }).catch(function () {});
+  }
+
   // --- Theme toggle -------------------------------------------------------
   var toggle = document.querySelector('.jm-theme');
   var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
@@ -18,6 +34,7 @@
   if (toggle) {
     toggle.addEventListener('click', function () {
       var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      playCue('toggle');
       applyTheme(next);
       try { localStorage.setItem('jm-theme', next); } catch (e) {}
     });
@@ -51,51 +68,62 @@
     { id: 'christmas', name: 'Christmas jumper' }
   ];
   var selection = 0;
-  var preloaded = {};
 
   function srcFor(look, theme) {
     return base + look.id + (theme === 'dark' ? '-night' : '') + '.webp';
   }
-  function updatePortrait() {
-    portrait.src = srcFor(looks[selection], root.dataset.theme);
-    portrait.alt = 'Jordan Moore wearing the ' + looks[selection].name;
+
+  // Fetch AND decode each variant before it is ever shown, so swapping the
+  // portrait's src is seamless — never a blink while the next look loads.
+  var decodeCache = {};
+  function ensureDecoded(src) {
+    if (!decodeCache[src]) {
+      var img = new Image();
+      img.src = src;
+      var done = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      decodeCache[src] = { img: img, done: done };
+    }
+    return decodeCache[src].done;
   }
-  function preloadAll() {
-    var theme = root.dataset.theme;
-    if (preloaded[theme]) return;
-    preloaded[theme] = true;
+  function preloadTheme(theme) {
     looks.forEach(function (look) {
-      new Image().src = srcFor(look, theme);
+      ensureDecoded(srcFor(look, theme));
     });
   }
-  // Cuelume's "select" cue (synthesized, MIT — see /js/cuelume/LICENSE)
-  // marks each detent of the outfit cycle. Loaded on first use.
-  var cue = null;
-  function playSelect() {
-    if (cue) {
-      cue.play('select');
-      return;
-    }
-    import('/js/cuelume/index.js').then(function (m) {
-      cue = m;
-      m.unlock();
-      m.play('select');
-    }).catch(function () {});
+
+  var swapToken = 0;
+  function updatePortrait() {
+    var src = srcFor(looks[selection], root.dataset.theme);
+    var alt = 'Jordan Moore wearing the ' + looks[selection].name;
+    var token = ++swapToken;
+    ensureDecoded(src).then(function () {
+      if (token !== swapToken) return;
+      portrait.src = src;
+      portrait.alt = alt;
+    });
   }
 
   function stepOutfit(direction) {
-    preloadAll();
-    playSelect();
+    playCue('select');
     selection = (selection + direction + looks.length) % looks.length;
     updatePortrait();
+    // The other lighting variant may be one toggle away.
+    preloadTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   }
+
+  // Warm the current theme's set once the page is idle.
+  (window.requestIdleCallback || window.setTimeout)(function () {
+    preloadTheme(root.dataset.theme);
+  });
 
   art.querySelectorAll('.outfit-step').forEach(function (button) {
     button.addEventListener('click', function () {
       stepOutfit(Number(button.dataset.step));
     });
   });
-  art.addEventListener('pointerenter', preloadAll, { once: false });
+  art.addEventListener('pointerenter', function () {
+    preloadTheme(root.dataset.theme);
+  });
 
   // On narrow screens the arrows are hidden and the small portrait itself
   // is the control: a tap cycles to the next outfit.
@@ -117,7 +145,10 @@
   });
 
   // Keep the portrait's lighting in step with the theme.
-  new MutationObserver(updatePortrait).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(function () {
+    updatePortrait();
+    preloadTheme(root.dataset.theme);
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();
 </script>
 <script defer src="/wardrobe/wardrobe-egg.js"></script>
