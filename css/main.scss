@@ -917,8 +917,10 @@ body.homepage {
     .jm-figure {
         position: fixed;
         left: max(0px, calc(50vw - 864px));
-        top: 52%;
-        transform: translateY(-50%);
+        // The top of the head tracks the first headline (feed text starts at
+        // 35vh; Figma puts the head at 32.5vh). The artwork canvas has 24px
+        // of air above the head at its 1312px height, subtracted here.
+        top: calc(32.5vh - var(--art-w) * 24 / 690);
         width: min(calc(50vw - 288px), 576px);
         display: flex;
         flex-direction: column;
