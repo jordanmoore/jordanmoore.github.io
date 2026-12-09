@@ -1,6 +1,12 @@
+{% assign jm_is_home = false %}
+{% if page.url == "/" or page.url == "/index.html" %}{% assign jm_is_home = true %}{% endif %}
 <header class="jm-header">
     <nav class="jm-nav" aria-label="Site">
+        {% if jm_is_home %}
         <a href="#top" data-back-to-top><span class="jm-nav__full">Back to Top</span><span class="jm-nav__compact">Top</span></a>
+        {% else %}
+        <a href="/">Home</a>
+        {% endif %}
         <a href="/now">Now</a>
         <span class="jm-nav__soon">Lab <span class="jm-pill"><span class="jm-nav__full">Coming Soon</span><span class="jm-nav__compact">Soon</span></span></span>
         <a href="https://www.x.com/jordanmoore">X</a>
@@ -13,7 +19,7 @@
 </header>
 
 <aside class="jm-figure">
-    <div class="figure-art" tabindex="-1">
+    <div class="figure-art" tabindex="-1"{% unless jm_is_home %} data-home-url="/" role="link" aria-label="Back to the homepage"{% endunless %}>
         <img class="figure-art__layer" src="/img/wardrobe/shadow.webp" alt="" width="690" height="1312" decoding="async">
         <img class="figure-art__layer" id="jm-portrait" src="/img/wardrobe/hoodie.webp" alt="Jordan Moore wearing the charcoal hoodie" width="690" height="1312" decoding="async">
         <button class="outfit-step" data-step="-1" type="button" aria-label="Previous outfit"><span aria-hidden="true">&uarr;</span></button>

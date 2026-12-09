@@ -128,12 +128,17 @@
     preloadTheme(root.dataset.theme);
   });
 
-  // On narrow screens the arrows are hidden and the small portrait itself
-  // is the control: a tap cycles to the next outfit.
+  // Away from the homepage the portrait is a link back to it. On the
+  // homepage's narrow layout the arrows are hidden and the small portrait
+  // itself is the control: a tap cycles to the next outfit.
   var compact = window.matchMedia('(max-width: 1099px)');
   art.addEventListener('click', function (e) {
-    if (!compact.matches) return;
     if (e.target.closest('.outfit-step')) return;
+    if (art.dataset.homeUrl) {
+      window.location.href = art.dataset.homeUrl;
+      return;
+    }
+    if (!compact.matches) return;
     stepOutfit(1);
   });
 

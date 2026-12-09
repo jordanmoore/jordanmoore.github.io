@@ -935,6 +935,11 @@ body.homepage {
         width: var(--art-w);
         aspect-ratio: 690 / 1312;
         user-select: none;
+
+        // Away from the homepage the portrait links back to it.
+        &[data-home-url] {
+            cursor: pointer;
+        }
     }
 
     .figure-art__layer {
