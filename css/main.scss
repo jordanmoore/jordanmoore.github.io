@@ -1161,6 +1161,19 @@ html[data-theme="dark"] body.homepage .figure-art::before {
         .jm-header {
             padding: 16px max(20px, calc(50vw - 288px)) 24px;
             gap: 16px;
+
+            // On narrow screens the oval reads too circular; a straight
+            // linear fade replaces it (the curve stays on desktop).
+            &::before {
+                width: 100vw;
+                border-radius: 0;
+                filter: none;
+                background: linear-gradient(
+                    180deg,
+                    var(--paper) 88%,
+                    transparent 100%
+                );
+            }
         }
 
         .jm-nav {
