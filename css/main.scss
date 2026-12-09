@@ -1045,6 +1045,12 @@ body.homepage {
 
         a {
             color: var(--link);
+            text-decoration: underline;
+            text-decoration-color: currentColor;
+
+            &:hover {
+                text-decoration: none;
+            }
         }
     }
 
@@ -1087,6 +1093,12 @@ body.homepage {
 
         a {
             color: var(--link);
+            text-decoration: underline;
+            text-decoration-color: currentColor;
+
+            &:hover {
+                text-decoration: none;
+            }
         }
 
         blockquote {
