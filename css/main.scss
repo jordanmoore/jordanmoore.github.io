@@ -758,6 +758,7 @@ body.homepage {
     --ink-40: rgba(19, 18, 19, 0.4);
     --line: rgba(19, 18, 19, 0.3);
     --track-hover: rgba(19, 18, 19, 0.15);
+    --track-hover-strong: rgba(19, 18, 19, 0.18);
     --hairline: rgba(19, 18, 19, 0.16);
     --track: rgba(19, 18, 19, 0.1);
     --link: #ef0300;
@@ -779,6 +780,7 @@ html[data-theme="dark"] body.homepage {
     --ink-40: rgba(228, 230, 233, 0.4);
     --line: rgba(228, 230, 233, 0.35);
     --track-hover: rgba(228, 230, 233, 0.19);
+    --track-hover-strong: rgba(228, 230, 233, 0.22);
     --hairline: rgba(228, 230, 233, 0.25);
     --track: rgba(228, 230, 233, 0.14);
     --link: #ff7a73;
@@ -850,21 +852,6 @@ body.homepage {
                 opacity: 1;
             }
         }
-    }
-
-    .jm-nav__lab {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .jm-pill {
-        font-size: 9px;
-        font-weight: 500;
-        line-height: 1.5;
-        padding: 0 4px;
-        border: 1px solid var(--line);
-        border-radius: 38px;
     }
 
     // Dark mode switch, sized from the Figma reference (25 x 15 track,
@@ -1006,7 +993,7 @@ body.homepage {
     .lab-list {
         .lab-item {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 21px;
             text-decoration: none;
             margin: 0 0 28px;
@@ -1014,18 +1001,26 @@ body.homepage {
             &:hover .lab-item__title {
                 color: var(--link);
             }
+
+            // Like the dark mode switch's hover hint, a touch stronger
+            // (+8%) since the thumbnails are bigger.
+            &:hover .lab-item__thumb {
+                border-color: var(--track-hover-strong);
+            }
         }
 
         .lab-item__thumb {
             flex: 0 0 148px;
             width: 148px;
-            aspect-ratio: 4 / 3;
+            // The ratio of the Figma-exported tiles (166 x 101).
+            aspect-ratio: 166 / 101;
             // Border values hand-picked in Figma (--track is
             // rgba(19, 18, 19, 0.1) in light mode).
             border: 1px solid var(--track);
             border-radius: 6px;
             overflow: hidden;
             background: #fff;
+            transition: border-color 0.16s ease;
 
             img {
                 display: block;
@@ -1034,10 +1029,6 @@ body.homepage {
                 object-fit: cover;
                 object-position: top;
             }
-
-            .lab-item__img--fit {
-                object-fit: contain;
-            }
         }
 
         .lab-item__title {
@@ -1045,7 +1036,7 @@ body.homepage {
             font-size: 14px;
             font-weight: 600;
             color: var(--ink);
-            margin: 2px 0 2px;
+            margin: 2px 0 -1px;
         }
 
         .lab-item__desc {
