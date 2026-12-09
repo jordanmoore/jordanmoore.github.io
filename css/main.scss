@@ -1051,6 +1051,21 @@ body.homepage {
             margin: 2px 0 -1px;
         }
 
+        // The old nav pill treatment, sized up a touch to sit beside
+        // the 14px item titles.
+        .lab-item__badge {
+            display: inline-block;
+            vertical-align: 2px;
+            font-size: 10px;
+            font-weight: 500;
+            line-height: 1.5;
+            padding: 0 5px;
+            margin-left: 3px;
+            border: 1px solid var(--line);
+            border-radius: 38px;
+            color: var(--ink-40);
+        }
+
         .lab-item__desc {
             display: block;
             font-size: 13px;
@@ -1210,6 +1225,25 @@ html[data-theme="dark"] body.homepage .figure-art::before {
     );
 }
 
+// On narrow screens the oval reads too circular, and on touch devices
+// (iPad Safari) the blurred layer lags behind the collapsing toolbar
+// while scrolling, separating from the browser chrome; a straight
+// linear fade replaces it in both cases (the curve stays on desktop).
+@mixin jm-header-linear-fade {
+    &::before {
+        width: 100vw;
+        border-radius: 0;
+        filter: none;
+        background: linear-gradient(180deg, var(--paper) 88%, transparent 100%);
+    }
+}
+
+@media (hover: none) {
+    body.homepage .jm-header {
+        @include jm-header-linear-fade;
+    }
+}
+
 // Narrow screens: the portrait joins the flow above the feed.
 @media (max-width: 1099px) {
     body.homepage {
@@ -1217,19 +1251,7 @@ html[data-theme="dark"] body.homepage .figure-art::before {
         .jm-header {
             padding: 16px max(20px, calc(50vw - 288px)) 24px;
             gap: 16px;
-
-            // On narrow screens the oval reads too circular; a straight
-            // linear fade replaces it (the curve stays on desktop).
-            &::before {
-                width: 100vw;
-                border-radius: 0;
-                filter: none;
-                background: linear-gradient(
-                    180deg,
-                    var(--paper) 88%,
-                    transparent 100%
-                );
-            }
+            @include jm-header-linear-fade;
         }
 
         .jm-nav {
