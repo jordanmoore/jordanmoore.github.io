@@ -886,17 +886,23 @@ body.homepage {
         transform: translateX(10px);
     }
 
-    // The wardrobe portrait, fixed in the left margin.
+    // The wardrobe portrait, fixed in the left margin. The margin is capped
+    // at the Figma frame's 576px, so on very wide windows the figure stays
+    // locked beside the column instead of drifting towards the window edge.
     .jm-figure {
         position: fixed;
-        left: 0;
+        left: max(0px, calc(50vw - 864px));
         top: 50%;
         transform: translateY(-50%);
-        width: calc(50vw - 288px);
+        width: min(calc(50vw - 288px), 576px);
         display: flex;
         flex-direction: column;
         align-items: center;
-        --art-w: min(calc((50vw - 288px) * 0.64), calc(56vh * 690 / 1312), 320px);
+        --art-w: min(
+            calc(min(calc(50vw - 288px), 576px) * 0.64),
+            calc(56vh * 690 / 1312),
+            320px
+        );
     }
 
     .figure-art {
@@ -1102,21 +1108,45 @@ html[data-theme="dark"] body.homepage .figure-art::before {
             flex-wrap: wrap;
         }
 
+        // Compact byline row (per the Figma mobile node): a tiny portrait
+        // beside the name; tapping the portrait cycles the outfits.
         .jm-figure {
             position: static;
             transform: none;
             width: auto;
-            margin: 110px auto 0;
-            --art-w: min(56vw, calc(44vh * 690 / 1312), 240px);
+            margin: 104px 20px 0;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 21px;
+            --art-w: 46px;
         }
 
+        .figure-art {
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        // The arrows stay for keyboard and assistive tech, but visually
+        // the tap target is the portrait itself.
         .outfit-step {
-            opacity: 0.4 !important;
-            pointer-events: auto !important;
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            overflow: hidden;
+            clip-path: inset(50%);
+            white-space: nowrap;
+        }
+
+        .jm-figure__caption {
+            width: auto;
+            padding-left: 0;
+            margin-top: 0;
         }
 
         .jm-feed {
-            padding-top: 64px;
+            padding-top: 48px;
         }
     }
 }
