@@ -917,16 +917,18 @@ body.homepage {
     .jm-figure {
         position: fixed;
         left: max(0px, calc(50vw - 864px));
-        top: 50%;
+        top: 52%;
         transform: translateY(-50%);
         width: min(calc(50vw - 288px), 576px);
         display: flex;
         flex-direction: column;
         align-items: center;
+        // Proportions from the Figma reference's second pass: the figure
+        // sits ~18% smaller and a touch lower.
         --art-w: min(
-            calc(min(calc(50vw - 288px), 576px) * 0.64),
-            calc(56vh * 690 / 1312),
-            320px
+            calc(min(calc(50vw - 288px), 576px) * 0.53),
+            calc(46vh * 690 / 1312),
+            263px
         );
     }
 
