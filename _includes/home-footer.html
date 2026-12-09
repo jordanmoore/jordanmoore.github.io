@@ -111,7 +111,10 @@
     preloadTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
   }
 
-  // Warm the current theme's set once the page is idle.
+  // Sync the portrait with the theme on load (a dark-mode refresh must
+  // show the night variant immediately), then warm the current theme's
+  // set once the page is idle.
+  updatePortrait();
   (window.requestIdleCallback || window.setTimeout)(function () {
     preloadTheme(root.dataset.theme);
   });

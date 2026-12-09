@@ -755,7 +755,9 @@ body.homepage {
     // Theme
     --paper: #ffffff;
     --ink: #131213;
+    --ink-40: rgba(19, 18, 19, 0.4);
     --line: rgba(19, 18, 19, 0.3);
+    --track-hover: rgba(19, 18, 19, 0.15);
     --hairline: rgba(19, 18, 19, 0.16);
     --track: rgba(19, 18, 19, 0.1);
     --link: #ef0300;
@@ -774,7 +776,9 @@ body.homepage {
 html[data-theme="dark"] body.homepage {
     --paper: #101318;
     --ink: #e4e6e9;
+    --ink-40: rgba(228, 230, 233, 0.4);
     --line: rgba(228, 230, 233, 0.35);
+    --track-hover: rgba(228, 230, 233, 0.19);
     --hairline: rgba(228, 230, 233, 0.25);
     --track: rgba(228, 230, 233, 0.14);
     --link: #ff7a73;
@@ -797,16 +801,32 @@ body.homepage {
         justify-content: space-between;
         gap: 26px;
         padding: 25px max(20px, calc(50vw - 288px)) 30px;
-        background: linear-gradient(
-            to bottom,
-            var(--paper) 42%,
-            transparent
-        );
         pointer-events: none;
+
+        // The fade is a huge blurred paper-coloured oval hanging above the
+        // window, so the gradient runs deeper and bottoms out in a subtle
+        // curve rather than a straight line.
+        &::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            left: 50%;
+            top: -400px;
+            transform: translateX(-50%);
+            width: 150vw;
+            height: 500px;
+            border-radius: 50%;
+            background: var(--paper);
+            filter: blur(32px);
+        }
 
         > * {
             pointer-events: auto;
         }
+    }
+
+    .jm-nav__compact {
+        display: none;
     }
 
     .jm-nav {
@@ -867,6 +887,11 @@ body.homepage {
         background: var(--track);
         cursor: pointer;
         position: relative;
+        transition: border-color 0.16s ease;
+
+        &:hover {
+            border-color: var(--track-hover);
+        }
     }
 
     .jm-theme__knob {
@@ -1010,8 +1035,12 @@ body.homepage {
     .jm-post__date {
         font-size: 12px;
         line-height: 1.5;
-        opacity: 0.4;
+        color: var(--ink-40);
         margin: 2px 0 0;
+
+        a {
+            color: var(--link);
+        }
     }
 
     .jm-post__content {
@@ -1061,6 +1090,20 @@ body.homepage {
             border-left: 1px solid var(--line);
         }
 
+        // Now-page furniture, restyled to match the feed.
+        .date-tag {
+            color: var(--ink);
+            opacity: 0.4;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        hr {
+            border: 0;
+            border-top: 1px solid var(--track);
+            margin: 48px 0;
+        }
+
         table {
             th,
             td {
@@ -1098,8 +1141,9 @@ html[data-theme="dark"] body.homepage .figure-art::before {
 // Narrow screens: the portrait joins the flow above the feed.
 @media (max-width: 1099px) {
     body.homepage {
+        // Header and byline share the feed's centred 576px column.
         .jm-header {
-            padding: 16px 20px 24px;
+            padding: 16px max(20px, calc(50vw - 288px)) 24px;
             gap: 16px;
         }
 
@@ -1113,8 +1157,10 @@ html[data-theme="dark"] body.homepage .figure-art::before {
         .jm-figure {
             position: static;
             transform: none;
-            width: auto;
-            margin: 104px 20px 0;
+            width: 100%;
+            max-width: 616px;
+            margin: 104px auto 0;
+            padding: 0 20px;
             flex-direction: row;
             align-items: center;
             justify-content: flex-start;
@@ -1147,6 +1193,35 @@ html[data-theme="dark"] body.homepage .figure-art::before {
 
         .jm-feed {
             padding-top: 48px;
+        }
+    }
+}
+
+// Phones: shorter nav labels ("Top", "Soon"), tighter gaps and no divider
+// so the whole menu fits one row.
+@media (max-width: 599px) {
+    body.homepage {
+        .jm-header {
+            padding-left: 16px;
+            padding-right: 16px;
+            gap: 12px;
+        }
+
+        .jm-nav {
+            gap: 12px;
+        }
+
+        .jm-nav__full,
+        .jm-nav__divider {
+            display: none;
+        }
+
+        .jm-nav__compact {
+            display: inline;
+        }
+
+        .jm-figure {
+            padding: 0 16px;
         }
     }
 }
