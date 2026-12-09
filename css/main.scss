@@ -993,18 +993,27 @@ body.homepage {
         position: absolute;
         left: 52%;
         bottom: calc(100% + 6px);
-        padding: 6px 13px 8px;
-        border: 1px solid #2d4f8f;
-        border-radius: 15px;
+        padding: 4px 11px 5px;
+        border: 1px solid #35619e;
+        border-radius: 14px;
+        // The 2011 anatomy: a circular glass highlight capping the top,
+        // a light glow rising off the bottom edge, soft shadow below.
         background:
-            linear-gradient(
-                rgba(255, 255, 255, 0.85),
-                rgba(255, 255, 255, 0.5) 2px,
-                rgba(255, 255, 255, 0.18) 46%,
-                rgba(255, 255, 255, 0) 50%
+            radial-gradient(
+                ellipse 130% 105% at 50% -30%,
+                rgba(255, 255, 255, 0.95),
+                rgba(255, 255, 255, 0.4) 48%,
+                rgba(255, 255, 255, 0) 62%
             ),
-            linear-gradient(#58a2f1, #3b86ef 49%, #2371eb 51%, #1457e0);
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            linear-gradient(
+                180deg,
+                #7ab2f4 0%,
+                #4b8df0 45%,
+                #2f6ee8 72%,
+                #2560d8 86%,
+                #5d97f0 100%
+            );
+        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
         white-space: nowrap;
         pointer-events: none;
         z-index: 3;
