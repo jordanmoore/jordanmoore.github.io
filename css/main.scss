@@ -1107,6 +1107,11 @@ body.homepage {
             border: 0;
             border-top: 1px solid var(--track);
             margin: 48px 0;
+
+            // The site-wide hr adds a "• • •" ornament; here the line alone.
+            &:after {
+                display: none;
+            }
         }
 
         table {
