@@ -988,7 +988,9 @@ body.homepage {
 
     .jm-figure__caption {
         width: var(--art-w);
-        padding-left: 18%;
+        // The name's left edge lines up with the front leg of the figure
+        // (x=195 of the 690-wide artwork), at any size.
+        padding-left: calc(var(--art-w) * 0.283);
         margin-top: 17px;
     }
 
