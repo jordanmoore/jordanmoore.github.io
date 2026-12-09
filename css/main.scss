@@ -989,8 +989,20 @@ body.homepage {
         margin: -1px 0 0;
     }
 
+    // The legacy Now page rules push the content 5.2em down; here the
+    // date lines up with where body text starts on the homepage.
+    .jm-post__content.now-content {
+        margin-top: 0;
+        padding-bottom: 0;
+    }
+
     // The Lab list: thumbnail left, title and description right.
     .lab-list {
+        // A hard-edged box reads higher than text at the same y (text
+        // carries ~4px of leading above its cap), so the first tile
+        // drops 4px to sit on the same optical line.
+        padding-top: 4px;
+
         .lab-item {
             display: flex;
             align-items: center;
