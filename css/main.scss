@@ -868,13 +868,6 @@ body.homepage {
         border-radius: 38px;
     }
 
-    .jm-nav__divider {
-        width: 1px;
-        height: 17px;
-        background: var(--ink);
-        opacity: 0.25;
-    }
-
     // Dark mode switch, sized from the Figma reference (25 x 15 track,
     // 11px knob).
     .jm-theme {
@@ -988,78 +981,6 @@ body.homepage {
         }
     }
 
-    // "Haha! Business!" — the iOS 5 iMessage blue bubble, gloss and all.
-    .jm-bubble {
-        position: absolute;
-        left: 52%;
-        bottom: calc(100% + 6px);
-        padding: 4px 11px 5px;
-        border: 1px solid #35619e;
-        border-radius: 14px;
-        // The 2011 anatomy: a circular glass highlight capping the top,
-        // a light glow rising off the bottom edge, soft shadow below.
-        background:
-            radial-gradient(
-                ellipse 130% 105% at 50% -30%,
-                rgba(255, 255, 255, 0.95),
-                rgba(255, 255, 255, 0.4) 48%,
-                rgba(255, 255, 255, 0) 62%
-            ),
-            linear-gradient(
-                180deg,
-                #7ab2f4 0%,
-                #4b8df0 45%,
-                #2f6ee8 72%,
-                #2560d8 86%,
-                #5d97f0 100%
-            );
-        box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
-        white-space: nowrap;
-        pointer-events: none;
-        z-index: 3;
-        transform-origin: 10% 100%;
-        animation: jm-bubble-in 0.25s ease-out;
-    }
-
-    .jm-bubble__text {
-        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 15px;
-        line-height: 1.25;
-        color: #fff;
-        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
-    }
-
-    .jm-bubble__tail {
-        position: absolute;
-        left: 2px;
-        bottom: -10px;
-    }
-
-    .jm-bubble--out {
-        animation: jm-bubble-out 0.3s ease-in forwards;
-    }
-
-    @keyframes jm-bubble-in {
-        0% {
-            opacity: 0;
-            transform: scale(0.5);
-        }
-        70% {
-            transform: scale(1.04);
-        }
-        100% {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-
-    @keyframes jm-bubble-out {
-        to {
-            opacity: 0;
-            transform: scale(0.85);
-        }
-    }
-
     .jm-figure__caption {
         width: var(--art-w);
         // The name's left edge lines up with the front leg of the figure
@@ -1079,7 +1000,7 @@ body.homepage {
         font-size: 12px;
         line-height: 1.5;
         opacity: 0.4;
-        margin: 1px 0 0;
+        margin: -1px 0 0;
     }
 
     // The feed: a single centred 576px column.
@@ -1306,13 +1227,22 @@ html[data-theme="dark"] body.homepage .figure-art::before {
             gap: 12px;
         }
 
-        .jm-nav__full,
-        .jm-nav__divider {
+        .jm-nav__full {
             display: none;
         }
 
         .jm-nav__compact {
             display: inline;
+        }
+
+        // With the nav this short there is room for the full
+        // "Back to Top" on phones; only the pill stays compact.
+        [data-back-to-top] .jm-nav__full {
+            display: inline;
+        }
+
+        [data-back-to-top] .jm-nav__compact {
+            display: none;
         }
 
         .jm-figure {
