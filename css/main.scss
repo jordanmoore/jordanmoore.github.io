@@ -988,6 +988,69 @@ body.homepage {
         }
     }
 
+    // "Haha! Business!" — the iOS 5 iMessage blue bubble, gloss and all.
+    .jm-bubble {
+        position: absolute;
+        left: 52%;
+        bottom: calc(100% + 6px);
+        padding: 6px 13px 8px;
+        border: 1px solid #2d4f8f;
+        border-radius: 15px;
+        background:
+            linear-gradient(
+                rgba(255, 255, 255, 0.85),
+                rgba(255, 255, 255, 0.5) 2px,
+                rgba(255, 255, 255, 0.18) 46%,
+                rgba(255, 255, 255, 0) 50%
+            ),
+            linear-gradient(#58a2f1, #3b86ef 49%, #2371eb 51%, #1457e0);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+        white-space: nowrap;
+        pointer-events: none;
+        z-index: 3;
+        transform-origin: 10% 100%;
+        animation: jm-bubble-in 0.25s ease-out;
+    }
+
+    .jm-bubble__text {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-size: 15px;
+        line-height: 1.25;
+        color: #fff;
+        text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .jm-bubble__tail {
+        position: absolute;
+        left: 2px;
+        bottom: -10px;
+    }
+
+    .jm-bubble--out {
+        animation: jm-bubble-out 0.3s ease-in forwards;
+    }
+
+    @keyframes jm-bubble-in {
+        0% {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+        70% {
+            transform: scale(1.04);
+        }
+        100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    @keyframes jm-bubble-out {
+        to {
+            opacity: 0;
+            transform: scale(0.85);
+        }
+    }
+
     .jm-figure__caption {
         width: var(--art-w);
         // The name's left edge lines up with the front leg of the figure

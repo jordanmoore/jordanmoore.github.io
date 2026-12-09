@@ -101,6 +101,7 @@
   }
 
   function stepOutfit(direction) {
+    hideBusinessBubble();
     playCue('select');
     selection = (selection + direction + looks.length) % looks.length;
     try { localStorage.setItem('jm-outfit', String(selection)); } catch (e) {}
@@ -126,12 +127,43 @@
     preloadTheme(root.dataset.theme);
   });
 
-  // On the narrow layout the arrows are hidden and the small portrait
-  // itself is the control: a tap cycles to the next outfit.
+  // --- "Haha! Business!" -------------------------------------------------
+  // Old-school iMessage bubble when the suit gets clicked (desktop only;
+  // on the narrow layout taps cycle outfits instead).
+  var bubbleTimer = null;
+  function showBusinessBubble() {
+    var old = art.querySelector('.jm-bubble');
+    if (old) old.remove();
+    var b = document.createElement('div');
+    b.className = 'jm-bubble';
+    b.setAttribute('role', 'status');
+    b.innerHTML = '<span class="jm-bubble__text">Haha! Business!</span>' +
+      '<svg class="jm-bubble__tail" width="16" height="15" viewBox="0 0 16 15" aria-hidden="true">' +
+      '<defs><linearGradient id="jm-tail-g" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#2371eb"/><stop offset="1" stop-color="#1457e0"/>' +
+      '</linearGradient></defs>' +
+      '<path d="M14.5 0.5 C14 6.5 10.5 11.5 1.5 14 C7.5 10.5 9 6 9 0.5 Z" fill="url(#jm-tail-g)" stroke="#2d4f8f" stroke-width="1"/>' +
+      '</svg>';
+    art.appendChild(b);
+    clearTimeout(bubbleTimer);
+    bubbleTimer = setTimeout(function () {
+      b.classList.add('jm-bubble--out');
+      setTimeout(function () { b.remove(); }, 300);
+    }, 2400);
+  }
+  function hideBusinessBubble() {
+    var b = art.querySelector('.jm-bubble');
+    if (b) b.remove();
+    clearTimeout(bubbleTimer);
+  }
+
   var compact = window.matchMedia('(max-width: 1099px)');
   art.addEventListener('click', function (e) {
     if (e.target.closest('.outfit-step')) return;
-    if (!compact.matches) return;
+    if (!compact.matches) {
+      if (looks[selection].id === 'suit') showBusinessBubble();
+      return;
+    }
     stepOutfit(1);
   });
 
