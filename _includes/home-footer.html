@@ -61,7 +61,10 @@
     { id: 'united', name: 'Manchester United kit' },
     { id: 'christmas', name: 'Christmas jumper' }
   ];
+  // The chosen outfit follows you between pages.
   var selection = 0;
+  try { selection = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
+  if (selection < 0 || selection >= looks.length) selection = 0;
 
   function srcFor(look, theme) {
     return base + look.id + (theme === 'dark' ? '-night' : '') + '.webp';
@@ -100,6 +103,7 @@
   function stepOutfit(direction) {
     playCue('select');
     selection = (selection + direction + looks.length) % looks.length;
+    try { localStorage.setItem('jm-outfit', String(selection)); } catch (e) {}
     updatePortrait();
     // The other lighting variant may be one toggle away.
     preloadTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
@@ -122,16 +126,11 @@
     preloadTheme(root.dataset.theme);
   });
 
-  // Away from the homepage the portrait is a link back to it. On the
-  // homepage's narrow layout the arrows are hidden and the small portrait
+  // On the narrow layout the arrows are hidden and the small portrait
   // itself is the control: a tap cycles to the next outfit.
   var compact = window.matchMedia('(max-width: 1099px)');
   art.addEventListener('click', function (e) {
     if (e.target.closest('.outfit-step')) return;
-    if (art.dataset.homeUrl) {
-      window.location.href = art.dataset.homeUrl;
-      return;
-    }
     if (!compact.matches) return;
     stepOutfit(1);
   });

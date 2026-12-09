@@ -19,7 +19,7 @@
 </header>
 
 <aside class="jm-figure">
-    <div class="figure-art" tabindex="-1"{% unless jm_is_home %} data-home-url="/" role="link" aria-label="Back to the homepage"{% endunless %}>
+    <div class="figure-art" tabindex="-1">
         <img class="figure-art__layer" src="/img/wardrobe/shadow.webp" alt="" width="690" height="1312" decoding="async">
         <img class="figure-art__layer" id="jm-portrait" src="/img/wardrobe/hoodie.webp" alt="Jordan Moore wearing the charcoal hoodie" width="690" height="1312" decoding="async">
         <button class="outfit-step" data-step="-1" type="button" aria-label="Previous outfit"><span aria-hidden="true">&uarr;</span></button>
@@ -31,12 +31,20 @@
     </div>
 </aside>
 <script>
-    // In dark mode the night portrait must show from the first paint, not
-    // only after the first outfit change.
+    // The remembered outfit and lighting must show from the first paint,
+    // not only after the wardrobe script catches up.
     (function () {
-        if (document.documentElement.dataset.theme === 'dark') {
-            var p = document.getElementById('jm-portrait');
-            if (p) p.src = '/img/wardrobe/hoodie-night.webp';
+        var p = document.getElementById('jm-portrait');
+        if (!p) return;
+        var ids = ['hoodie', 'suit', 'blur', 'united', 'christmas'];
+        var names = ['charcoal hoodie', 'dishevelled suit', 'vintage Blur tee', 'Manchester United kit', 'Christmas jumper'];
+        var i = 0;
+        try { i = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
+        if (i < 0 || i >= ids.length) i = 0;
+        var dark = document.documentElement.dataset.theme === 'dark';
+        if (i !== 0 || dark) {
+            p.src = '/img/wardrobe/' + ids[i] + (dark ? '-night' : '') + '.webp';
+            p.alt = 'Jordan Moore wearing the ' + names[i];
         }
     })();
 </script>
