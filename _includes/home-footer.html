@@ -75,6 +75,15 @@
       staticX = staticLeft + newW;
     });
     if (mq.matches && passedDelta) scroller.scrollLeft = anchor + passedDelta;
+    // On narrower viewports everything docks before the scroll range ends,
+    // leaving dead scrolling; trim the row so the range stops at the dock.
+    var lastArticle = articles[articles.length - 1];
+    if (lastArticle) {
+      var trim = mq.matches
+        ? Math.min(0, scroller.clientWidth - (articles.length * spineW + DOCK_WINDOW))
+        : 0;
+      lastArticle.style.marginRight = trim ? trim + 'px' : '';
+    }
   }
   sizePages();
   window.addEventListener('load', sizePages);
@@ -119,6 +128,27 @@
     spine.addEventListener('click', function () {
       glideTo(function () { return staticLeftOf(i) - (i + 1) * spineWidth(); });
     });
+  });
+
+  // Arrow keys glide between pages.
+  function openTarget(i) { return staticLeftOf(i) - (i + 1) * spineWidth(); }
+  window.addEventListener('keydown', function (e) {
+    if (!mq.matches) return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var sl = scroller.scrollLeft;
+    var next = null;
+    for (var i = 0; i < articles.length; i++) {
+      var t = openTarget(i);
+      if (e.key === 'ArrowRight' && t > sl + 4) { next = i; break; }
+      if (e.key === 'ArrowLeft' && t < sl - 4) next = i;
+    }
+    if (next === null && e.key === 'ArrowLeft') { glideTo(function () { return 0; }); e.preventDefault(); return; }
+    if (next === null) return;
+    var target = next;
+    glideTo(function () { return openTarget(target); });
+    e.preventDefault();
   });
 })();
 </script>
