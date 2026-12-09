@@ -589,81 +589,31 @@ img.separator {
     padding-bottom: 1.6em;
     margin-bottom: 1.6em;
     width: 100%;
-    // Stacked pages: each article is a full-height page that pins at the
-    // viewport edges as you scroll, overlapping earlier pages like a stack
-    // of papers and leaving a readable spine.
     @media screen and (min-width: 720px) and (min-height: 720px) {
-        --spine-w: 44px;
-        --page-w: 464px;
         max-width: none;
-        display: flex;
-        align-items: stretch;
+        column-count: auto;
+        column-width: 360px;
+        column-gap: 40px;
         white-space: nowrap;
         overflow-x: auto;
-        overflow-y: hidden;
-        height: calc(100vh - 92px);
         max-height: calc(100vh - 92px);
-        padding: 0;
-        margin-bottom: 0;
+        padding-top: 2.6em;
         position: relative;
-        scrollbar-width: none;
-        &::-webkit-scrollbar {
-            display: none;
-        }
-
-        > header {
-            flex: 0 0 auto;
-            align-self: center;
-            padding-right: 2.6em;
-        }
     }
 
-    // Keep the intro visually centred at wide sizes, but as padding on the
-    // header item rather than the scroller, so sticky pages pin flush at
-    // the viewport edge.
     @media screen and (min-width: 920px) and (min-height: 720px) {
-        > header {
-            padding-left: calc((100vw - 907px + 3.2em) / 2);
-        }
+        padding-left: calc((100vw - 907px + 3.2em) / 2);
     }
 
     article {
         white-space: normal;
         padding-bottom: 5.2em;
         position: relative;
-        break-before: auto;
-
-        @media screen and (min-width: 720px) and (min-height: 720px) {
-            flex: 0 0 auto;
-            // Pre-JS fallback: one column. The inline script widens each
-            // page to fit however many columns it needs.
-            width: calc(360px + 3.6em);
-            max-width: none;
-            height: 100%;
-            padding: 0;
-            display: flex;
-            align-items: stretch;
-            background: white;
-            // Pages dock at the spine deck once their last column arrives
-            // (the script sets each page's sticky inset from its width),
-            // and the next page floats across on top of them.
-            position: sticky;
-            z-index: 1;
-
-            &:before {
-                display: none;
-            }
-
-            .article-content {
-                flex: 1 1 auto;
-                min-width: 0;
-                height: 100%;
-                column-width: 360px;
-                column-gap: 40px;
-                column-fill: auto;
-                padding: 2.6em 2.2em 2.6em 1.4em;
-            }
+        @media screen and (min-width: 920px) and (min-height: 720px) {
+            padding-left: 1em;
+            max-width: $col-width;
         }
+        break-before: auto;
         &:before {
             content: "";
             position: absolute;
@@ -705,10 +655,45 @@ img.separator {
             position: relative;
             top: -1em;
             padding-bottom: 1em;
+            @media screen and (min-width: 920px) and (min-height: 720px) {
+                position: absolute;
+                transform-origin: 0 0;
+                transform: rotate(90deg);
+                text-align: right;
+                padding: 0 1em;
+                margin-top: 0;
+                top: -0.2em;
+                left: -0.6em;
+            }
             font-family: $sans;
             font-size: 0.8125em;
             background: white;
             z-index: 2;
+        }
+        @media screen and (min-width: 920px) and (min-height: 720px) {
+            &:first-of-type .date {
+                top: -0.5em;
+                left: -0.8em;
+            }
+        }
+
+        @media screen and (min-width: 920px) and (min-height: 720px) {
+            padding-bottom: 0;
+            break-before: column;
+        }
+
+        &:first-of-type {
+            break-before: auto;
+        }
+
+        @media screen and (min-width: 920px) and (min-height: 720px) {
+            &:last-of-type:after {
+                content: "";
+                display: block;
+                width: 426px;
+                padding: 1em;
+                break-before: column;
+            }
         }
 
         h1 {
@@ -757,56 +742,381 @@ img.separator {
             }
         }
     }
+}
 
-    // The spine: a vertical title strip that stays visible when a page is
-    // covered by its neighbours. Hidden on small screens.
-    .spine {
-        display: none;
+// ---------------------------------------------------------------------------
+// Homepage: continuous vertical scroll with a fixed gradient header, dark
+// mode, and the wardrobe portrait in the left margin. Layout, typography,
+// colours and letter-spacing come from the Figma reference (576px column
+// centred in the viewport; Inter Variable throughout).
+// ---------------------------------------------------------------------------
+
+body.homepage {
+    // Theme
+    --paper: #ffffff;
+    --ink: #131213;
+    --line: rgba(19, 18, 19, 0.3);
+    --hairline: rgba(19, 18, 19, 0.16);
+    --track: rgba(19, 18, 19, 0.1);
+    --link: #ef0300;
+
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "InterVariable", "Inter var", "Inter", -apple-system,
+        BlinkMacSystemFont, sans-serif;
+    font-optical-sizing: auto;
+    // The old horizontal design set these globally; the homepage is a
+    // normal vertical page again.
+    white-space: normal;
+    overflow-x: hidden;
+}
+
+html[data-theme="dark"] body.homepage {
+    --paper: #101318;
+    --ink: #e4e6e9;
+    --line: rgba(228, 230, 233, 0.35);
+    --hairline: rgba(228, 230, 233, 0.25);
+    --track: rgba(228, 230, 233, 0.14);
+    --link: #ff7a73;
+}
+
+body.homepage {
+    // Fixed header: fades the page out beneath it as you scroll.
+    .jm-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        // Reset the site-wide header { width: 100%; max-width } rule.
+        width: auto;
+        max-width: none;
+        margin: 0;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 26px;
+        padding: 25px max(20px, calc(50vw - 288px)) 30px;
+        background: linear-gradient(
+            to bottom,
+            var(--paper) 42%,
+            transparent
+        );
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
     }
 
-    @media screen and (min-width: 720px) and (min-height: 720px) {
-        .spine {
-            display: flex;
-            flex: 0 0 var(--spine-w);
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.8em;
-            writing-mode: vertical-rl;
-            // The spine, not the page, pins at the stack: it rides along its
-            // article as the columns pass, then holds at the viewport edge
-            // while the content slides away beneath it.
-            position: sticky;
-            left: calc(var(--i) * var(--spine-w));
-            z-index: 3;
-            padding: 1.4em 0;
-            margin: 0;
-            border: none;
-            border-right: 1px solid rgba(1, 1, 1, 0.06);
-            background: white;
-            box-shadow: -6px 0 12px rgba(1, 1, 1, 0.03);
-            cursor: pointer;
-            font-family: $sans;
-            font-size: 0.8125em;
-            font-weight: 500;
-            letter-spacing: 0.01em;
-            color: $dark-60;
-            overflow: hidden;
-            transition: color 0.16s ease;
+    .jm-nav {
+        display: flex;
+        align-items: center;
+        gap: 26px;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.5;
+        // Reset the site-wide nav { color: $white; text-align: right } rule.
+        color: var(--ink);
+        text-align: left;
+
+        a {
+            color: var(--ink);
+            opacity: 0.4;
+            text-decoration: none;
+            transition: opacity 0.16s ease;
 
             &:hover {
-                color: $red;
+                opacity: 1;
             }
+        }
+    }
 
-            .spine__title {
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
+    .jm-nav__soon {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        opacity: 0.4;
+    }
 
-            .spine__date {
-                color: $dark-40;
-                font-size: 0.85em;
+    .jm-pill {
+        font-size: 9px;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 0 4px;
+        border: 1px solid var(--line);
+        border-radius: 38px;
+    }
+
+    .jm-nav__divider {
+        width: 1px;
+        height: 17px;
+        background: var(--ink);
+        opacity: 0.25;
+    }
+
+    // Dark mode switch, sized from the Figma reference (25 x 15 track,
+    // 11px knob).
+    .jm-theme {
+        flex: 0 0 auto;
+        width: 25px;
+        height: 15px;
+        padding: 0;
+        border: 1px solid var(--track);
+        border-radius: 46px;
+        background: var(--track);
+        cursor: pointer;
+        position: relative;
+    }
+
+    .jm-theme__knob {
+        position: absolute;
+        top: 1px;
+        left: 1px;
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 1px solid var(--hairline);
+        box-sizing: border-box;
+        transition: transform 0.2s ease;
+    }
+
+    .jm-theme[aria-pressed="true"] .jm-theme__knob {
+        transform: translateX(10px);
+    }
+
+    // The wardrobe portrait, fixed in the left margin.
+    .jm-figure {
+        position: fixed;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: calc(50vw - 288px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        --art-w: min(calc((50vw - 288px) * 0.64), calc(56vh * 690 / 1312), 320px);
+    }
+
+    .figure-art {
+        position: relative;
+        width: var(--art-w);
+        aspect-ratio: 690 / 1312;
+        user-select: none;
+    }
+
+    .figure-art__layer {
+        display: block;
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+    }
+
+    .outfit-step {
+        position: absolute;
+        left: -8px;
+        top: 52%;
+        width: 44px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        font-size: 12px;
+        line-height: 1;
+        color: var(--ink);
+        opacity: 0.4;
+        cursor: pointer;
+        transition: opacity 0.16s ease;
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+        }
+
+        &[data-step="1"] {
+            top: calc(52% + 34px);
+        }
+    }
+
+    // Arrows appear on hover or focus; touch users see them immediately.
+    @media (hover: hover) and (pointer: fine) {
+        .figure-art:not(:hover):not(:has(:focus-visible)) .outfit-step {
+            opacity: 0;
+            pointer-events: none;
+        }
+    }
+
+    .jm-figure__caption {
+        width: var(--art-w);
+        padding-left: 18%;
+        margin-top: 17px;
+    }
+
+    .jm-figure__name {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.5;
+        margin: 0;
+    }
+
+    .jm-figure__role {
+        font-size: 12px;
+        line-height: 1.5;
+        opacity: 0.4;
+        margin: 1px 0 0;
+    }
+
+    // The feed: a single centred 576px column.
+    .jm-feed {
+        max-width: calc(576px + 40px);
+        margin: 0 auto;
+        padding: 35vh 20px 96px;
+    }
+
+    .jm-post {
+        margin-bottom: 128px;
+    }
+
+    .jm-post__header {
+        margin-bottom: 27px;
+
+        .post-link {
+            color: var(--ink);
+        }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.22px;
+            line-height: 1.5;
+            margin: 0;
+            color: var(--ink);
+        }
+    }
+
+    .jm-post__date {
+        font-size: 12px;
+        line-height: 1.5;
+        opacity: 0.4;
+        margin: 2px 0 0;
+    }
+
+    .jm-post__content {
+        p,
+        ul,
+        ol {
+            font-size: 14px;
+            letter-spacing: -0.07px;
+            line-height: 1.5;
+            margin: 0 0 21px;
+            color: var(--ink);
+        }
+
+        li {
+            font-size: 14px;
+            letter-spacing: -0.07px;
+            line-height: 1.5;
+            margin-bottom: 0.5em;
+
+            &:before {
+                color: var(--link);
             }
+        }
+
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: -0.07px;
+            text-transform: none;
+            max-width: none;
+            color: var(--ink);
+            margin: 2.4em 0 0.9em;
+        }
+
+        a {
+            color: var(--link);
+        }
+
+        blockquote {
+            margin: 0 0 21px;
+            padding: 0 0 0 1.2em;
+            border-left: 1px solid var(--line);
+        }
+
+        table {
+            th,
+            td {
+                border-bottom-color: var(--track);
+            }
+        }
+
+        .footnotes p {
+            font-size: 11.5px;
+        }
+    }
+
+    .jm-footer {
+        p {
+            font-size: 12px;
+            line-height: 1.5;
+            opacity: 0.4;
+            margin: 0;
+        }
+    }
+
+}
+
+html[data-theme="dark"] body.homepage .figure-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse 48% 9% at 53% 90%,
+        rgba(153, 170, 197, 0.1),
+        transparent
+    );
+}
+
+// Narrow screens: the portrait joins the flow above the feed.
+@media (max-width: 1099px) {
+    body.homepage {
+        .jm-header {
+            padding: 16px 20px 24px;
+            gap: 16px;
+        }
+
+        .jm-nav {
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .jm-figure {
+            position: static;
+            transform: none;
+            width: auto;
+            margin: 110px auto 0;
+            --art-w: min(56vw, calc(44vh * 690 / 1312), 240px);
+        }
+
+        .outfit-step {
+            opacity: 0.4 !important;
+            pointer-events: auto !important;
+        }
+
+        .jm-feed {
+            padding-top: 64px;
         }
     }
 }

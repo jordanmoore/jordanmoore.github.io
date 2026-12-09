@@ -1,154 +1,114 @@
-
-<section>
-    <footer>
-        <div class="container">
-
-
-            <div class="footer-col copyright">
-                <p><span>&copy; Jordan Moore {{ site.time | date: "%Y" }}</span></p>
-            </div>
-
-            <nav>
-                <ul>
-                    <!-- <li><a href="#start" {% if current[1] == '' %}class='active' {% endif %}>&larr; Start</a></li> -->
-                    <!-- <li><a href="/bookshelf" {% if current[1] == 'bookshelf' %}class='active' {% endif %}>Bookshelf</a></li> -->
-                    <!-- <li><a href="/lab" {% if current[1] == 'lab' %}class='active' {% endif %}>Projects</a></li> -->
-                    <li><a href="/now" {% if current[1] == 'now' %}class='active' {% endif %}>Now</a></li>
-                    <li><a href="https://www.x.com/jordanmoore">@jordanmoore</a></li>
-                    <!-- <li><a href="https://jordanmoore.substack.com/" class="substack-link">Substack</a></li> -->
-                    <li><a href="https://jordanm.co.uk/feed.xml" class="-rss nav-mb-hide"><i class="ico-rss"></i> Subscribe</a></li>
-                </ul>
-            </nav>
-        </div>
-    </footer>
-</section>
 <script>
 (function () {
-  var scroller = document.querySelector('.blog-posts');
-  if (!scroller) return;
-  var articles = Array.prototype.slice.call(scroller.querySelectorAll('article'));
-  var mq = window.matchMedia('(min-width: 720px) and (min-height: 720px)');
+  var root = document.documentElement;
 
-  function spineWidth() {
-    return parseFloat(getComputedStyle(scroller).getPropertyValue('--spine-w')) || 44;
-  }
+  // --- Theme toggle -------------------------------------------------------
+  var toggle = document.querySelector('.jm-theme');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
-  // Roughly one column plus its padding: how much of a docked page stays
-  // visible beside the deck while the next page floats across it.
-  var DOCK_WINDOW = 424;
-
-  function headerEl() { return scroller.querySelector('header'); }
-
-  // Static (unscrolled) left edge of article i, by summing widths — needed
-  // because sticky articles make offsetLeft unreliable once docked.
-  function staticLeftOf(i) {
-    var spineW = spineWidth();
-    var x = headerEl() ? headerEl().offsetWidth : 0;
-    for (var j = 0; j < i; j++) {
-      x += spineW + articles[j].getBoundingClientRect().width;
-    }
-    return x + spineW;
-  }
-
-  // Size each page to the columns its article needs: measure at one column
-  // wide, then widen the page to fit the overflow columns. Each page also
-  // gets its dock inset: it pins when its last column reaches the deck.
-  // Pages already scrolled past may change width (images arriving, window
-  // resizes), so shift scrollLeft by the same amount to hold the position.
-  function sizePages() {
-    var spineW = spineWidth();
-    var anchor = scroller.scrollLeft;
-    var passedDelta = 0;
-    var staticX = headerEl() ? headerEl().offsetWidth : 0;
-    articles.forEach(function (article, i) {
-      var content = article.querySelector('.article-content');
-      if (!content) return;
-      var oldW = article.getBoundingClientRect().width;
-      article.style.width = '';
-      if (!mq.matches) { article.style.left = ''; return; }
-      var padRight = parseFloat(getComputedStyle(content).paddingRight) || 0;
-      var newW = content.scrollWidth + padRight;
-      article.style.width = newW + 'px';
-      article.style.left = ((i + 1) * spineW + DOCK_WINDOW - newW) + 'px';
-      var staticLeft = staticX + spineW;
-      if (staticLeft + oldW <= anchor) passedDelta += newW - oldW;
-      staticX = staticLeft + newW;
-    });
-    if (mq.matches && passedDelta) scroller.scrollLeft = anchor + passedDelta;
-    // On narrower viewports everything docks before the scroll range ends,
-    // leaving dead scrolling; trim the row so the range stops at the dock.
-    var lastArticle = articles[articles.length - 1];
-    if (lastArticle) {
-      var trim = mq.matches
-        ? Math.min(0, scroller.clientWidth - (articles.length * spineW + DOCK_WINDOW))
-        : 0;
-      lastArticle.style.marginRight = trim ? trim + 'px' : '';
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     }
   }
-  sizePages();
-  window.addEventListener('load', sizePages);
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
-  var resizeTimer;
-  function queueSize() {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(sizePages, 150);
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('jm-theme', next); } catch (e) {}
+    });
   }
-  window.addEventListener('resize', queueSize);
-  // Lazy images change column flow as they arrive, so re-measure.
-  scroller.querySelectorAll('img').forEach(function (img) {
-    if (!img.complete) img.addEventListener('load', queueSize);
+  systemDark.addEventListener('change', function (e) {
+    var saved = null;
+    try { saved = localStorage.getItem('jm-theme'); } catch (err) {}
+    if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light');
   });
 
-  // A self-correcting glide: recomputes its destination every frame, so
-  // pages widening mid-flight (lazy images) can't knock it off course.
-  var glideId = 0;
-  function glideTo(targetFn) {
-    cancelAnimationFrame(glideId);
-    (function step() {
-      var d = targetFn() - scroller.scrollLeft;
-      if (Math.abs(d) < 2) { scroller.scrollLeft += d; return; }
-      scroller.scrollLeft += d * 0.14;
-      glideId = requestAnimationFrame(step);
-    })();
+  // --- Back to top --------------------------------------------------------
+  var backToTop = document.querySelector('[data-back-to-top]');
+  if (backToTop) {
+    backToTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   }
 
-  scroller.addEventListener('wheel', function (e) {
-    if (scroller.scrollWidth <= scroller.clientWidth) return;
-    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    cancelAnimationFrame(glideId);
-    scroller.scrollLeft += e.deltaY;
-    e.preventDefault();
-  }, { passive: false });
+  // --- Wardrobe: outfit cycling on the portrait ---------------------------
+  var art = document.querySelector('.figure-art');
+  var portrait = document.getElementById('jm-portrait');
+  if (!art || !portrait) return;
 
-  // Clicking a spine slides its page back into view. Spines sit beside
-  // their articles, so the article's static position anchors the target.
-  Array.prototype.slice.call(scroller.querySelectorAll('.spine')).forEach(function (spine, i) {
-    var article = spine.nextElementSibling;
-    if (!article) return;
-    spine.addEventListener('click', function () {
-      glideTo(function () { return staticLeftOf(i) - (i + 1) * spineWidth(); });
+  var base = '/img/wardrobe/';
+  var looks = [
+    { id: 'hoodie', name: 'charcoal hoodie' },
+    { id: 'suit', name: 'dishevelled suit' },
+    { id: 'blur', name: 'vintage Blur tee' },
+    { id: 'united', name: 'Manchester United kit' },
+    { id: 'christmas', name: 'Christmas jumper' }
+  ];
+  var selection = 0;
+  var preloaded = {};
+
+  function srcFor(look, theme) {
+    return base + look.id + (theme === 'dark' ? '-night' : '') + '.webp';
+  }
+  function updatePortrait() {
+    portrait.src = srcFor(looks[selection], root.dataset.theme);
+    portrait.alt = 'Jordan Moore wearing the ' + looks[selection].name;
+  }
+  function preloadAll() {
+    var theme = root.dataset.theme;
+    if (preloaded[theme]) return;
+    preloaded[theme] = true;
+    looks.forEach(function (look) {
+      new Image().src = srcFor(look, theme);
+    });
+  }
+  // Cuelume's "select" cue (synthesized, MIT — see /js/cuelume/LICENSE)
+  // marks each detent of the outfit cycle. Loaded on first use.
+  var cue = null;
+  function playSelect() {
+    if (cue) {
+      cue.play('select');
+      return;
+    }
+    import('/js/cuelume/index.js').then(function (m) {
+      cue = m;
+      m.unlock();
+      m.play('select');
+    }).catch(function () {});
+  }
+
+  function stepOutfit(direction) {
+    preloadAll();
+    playSelect();
+    selection = (selection + direction + looks.length) % looks.length;
+    updatePortrait();
+  }
+
+  art.querySelectorAll('.outfit-step').forEach(function (button) {
+    button.addEventListener('click', function () {
+      stepOutfit(Number(button.dataset.step));
     });
   });
+  art.addEventListener('pointerenter', preloadAll, { once: false });
 
-  // Arrow keys glide between pages.
-  function openTarget(i) { return staticLeftOf(i) - (i + 1) * spineWidth(); }
-  window.addEventListener('keydown', function (e) {
-    if (!mq.matches) return;
+  // Up/down keys cycle outfits, but only while the portrait or its
+  // controls have focus, so the rest of the page keeps normal scrolling.
+  art.addEventListener('keydown', function (e) {
     if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    var sl = scroller.scrollLeft;
-    var next = null;
-    for (var i = 0; i < articles.length; i++) {
-      var t = openTarget(i);
-      if (e.key === 'ArrowRight' && t > sl + 4) { next = i; break; }
-      if (e.key === 'ArrowLeft' && t < sl - 4) next = i;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      stepOutfit(e.key === 'ArrowUp' ? -1 : 1);
     }
-    if (next === null && e.key === 'ArrowLeft') { glideTo(function () { return 0; }); e.preventDefault(); return; }
-    if (next === null) return;
-    var target = next;
-    glideTo(function () { return openTarget(target); });
-    e.preventDefault();
   });
+
+  // Keep the portrait's lighting in step with the theme.
+  new MutationObserver(updatePortrait).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();
 </script>
+<script defer src="/wardrobe/wardrobe-egg.js"></script>

@@ -2,7 +2,19 @@
 <html>
 {% include head.html %}
 
-<body class="homepage">
+<body class="homepage" id="top">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jm-theme');
+        document.documentElement.dataset.theme =
+          (saved === 'dark' || saved === 'light') ? saved :
+          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
 
   {{ content }}
 
