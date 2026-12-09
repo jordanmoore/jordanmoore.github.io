@@ -1051,6 +1051,22 @@ body.homepage {
             margin: 2px 0 -1px;
         }
 
+        // Section heading after the hr, a step below the 22px page h1.
+        .lab-section__heading {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--ink);
+            margin: 0 0 2px;
+        }
+
+        .lab-section__sub {
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--ink-40);
+            margin: 0 0 24px;
+        }
+
         // The old nav pill treatment, sized up a touch to sit beside
         // the 14px item titles.
         .lab-item__badge {
