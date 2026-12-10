@@ -807,9 +807,9 @@ body.homepage {
         padding: 25px max(20px, calc(50vw - 288px)) 30px;
         pointer-events: none;
 
-        // The fade is a huge blurred paper-coloured oval hanging above the
-        // window, so the gradient runs deeper and bottoms out in a subtle
-        // curve rather than a straight line.
+        // The fade: a tall paper-coloured sheet hanging above the window,
+        // solid behind the nav, fading out evenly along its bottom edge so
+        // scrolled text slips under at the same rate across the full width.
         &::before {
             content: "";
             position: absolute;
@@ -817,11 +817,9 @@ body.homepage {
             left: 50%;
             top: -400px;
             transform: translateX(-50%);
-            width: 150vw;
+            width: 100vw;
             height: 500px;
-            border-radius: 50%;
-            background: var(--paper);
-            filter: blur(32px);
+            background: linear-gradient(180deg, var(--paper) 88%, transparent 100%);
         }
 
         > * {
@@ -1407,25 +1405,6 @@ html[data-theme="dark"] body.homepage .figure-art::before {
     );
 }
 
-// On narrow screens the oval reads too circular, and on touch devices
-// (iPad Safari) the blurred layer lags behind the collapsing toolbar
-// while scrolling, separating from the browser chrome; a straight
-// linear fade replaces it in both cases (the curve stays on desktop).
-@mixin jm-header-linear-fade {
-    &::before {
-        width: 100vw;
-        border-radius: 0;
-        filter: none;
-        background: linear-gradient(180deg, var(--paper) 88%, transparent 100%);
-    }
-}
-
-@media (hover: none) {
-    body.homepage .jm-header {
-        @include jm-header-linear-fade;
-    }
-}
-
 // Narrow screens: the portrait joins the flow above the feed.
 @media (max-width: 1099px) {
     body.homepage {
@@ -1433,7 +1412,6 @@ html[data-theme="dark"] body.homepage .figure-art::before {
         .jm-header {
             padding: 16px max(20px, calc(50vw - 288px)) 24px;
             gap: 16px;
-            @include jm-header-linear-fade;
         }
 
         .jm-nav {
