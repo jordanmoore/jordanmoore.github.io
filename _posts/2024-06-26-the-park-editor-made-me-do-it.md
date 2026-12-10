@@ -4,8 +4,6 @@ title: The Park Editor Made Me Do It
 date: '2024-06-26T00:00:00+01:00'
 ---
 
-![](/img/park.png)
-
 We tend to build a story out of past events to make sense of the present, with varying degrees of accuracy, but I’m almost certain that I can attribute my career path to the skatepark editor from Tony Hawk’s Pro Skater 2 on PC. This is my short ode to a game that I believe changed the course of my life.
 
 It was the Christmas of 1999 when the lesser-known PC port of THPS2 arrived in the Moore household. I was completely obsessed with that game. After blitzing through the career modes of all the skaters, and all bonus characters, my sights were set on finding all of the gaps in the game (for the uninitiated, a gap is linking two or more objects together via a trick, eg jumping between two buildings). Gaps, in hindsight, was an excellent mechanism way to extend the game beyond the core gameplay of achieving the goals and scores for each level, and it certainly gave me many extra hours of enjoyment out of the main game.
@@ -25,8 +23,6 @@ The overriding image of Camp Woodward from Dave Mirra’s game was the “WOODWA
 Any hobbyist pushing their skills beyond their comfort zone and getting the outcome they were looking for knows the sense of satisfaction I got seeing that it actually worked.
 
 Then I wanted to share the map AND the texture pack with the world which meant that I needed to build my first website. Thankfully, the early web had Geocities - the tool that launched a million careers in the industry. I had no idea what I was doing at the time (which is still true in what I do today), and I had no idea that there was even a career path in making web things with digital tools.
-
-![](/img/skater.png)
 
 Many people talk about how the Pro Skater series created paradigm shifts in terms of openness to different music genres, which it did for me too, but my shift looked like discovering an entirely new hobby, building upon new web design skills through tutorial sites like [Pinoy7](https://web.archive.org/web/20010210135632/http://www.pinoy7.com/psptutorials/pipe-joints.htm)[^1] to try and replicate a lot of the wonderfully overly-skeuomorphic interfaces of the time period.
 
@@ -51,8 +47,6 @@ It is quite literally a paradigm shift, i.e a change in how you view the world a
 I like to think this helps stimulate the creative mind. Rodney Mullen's TED talk that contains the previous quote was actually aimed an audience comprising of people from the tech industry. "Connecting disparate information and bringing it together in unexpected ways" is firmly in the realm of [working backwards from magic](/2022/09/19/working-backwards-from-magic.html) and creating new value.
 
 What I'm trying to say is: I feel like I owe a lot to this game. There are probably even more subtle subconscious shifts induced by the game that I haven't recognised yet, and I can't say for certain that the developers intended all of this by design, but I can say with some degree of certainty that if I hadn't played this game, I wouldn't have ventured near Paint Shop Pro, then explored Photoshop for some additional power, or had any reason to create a website on Geocities and try to improve it for a small audience.
-
-![](/img/ramp.png)
 
 ### Bonus: A Few of My Favourite Levels
 

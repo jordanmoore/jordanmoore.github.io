@@ -16,8 +16,6 @@ As the days rolled by, I wondered when I’d feel like “me” again. It got to
 
 About a week later I was curled up on the sofa falling into and out of sleep. The kids were getting along with Christmas around me so I was half thinking about if I was ever going to feel normal and connected back into reality again and half thinking about the guilt of being present but not there for them.
 
-![](/img/cam.png)
-
 And then, as if I was letting something finally slip off the last remaining bit of grip on the tips of my fingers: I let go of trying to get Jordan back. “It’s been over a week now, what’s the point? This is the new mode, I guess.”
 
 Then the realisation happened over a very short period of time. I fell asleep and upon reawakening I felt completely empty in terms of my own identity. The labels of “Jordan Moore, company director, designer, husband, father, son, brother” were entirely foreign, but things started falling back into place.

@@ -4,8 +4,6 @@ title: Digital Minimalism
 date: '2024-05-30T00:00:00+01:00'
 ---
 
-![](/img/digital-min.png)
-
 My brother bought me a copy of Cal Newport’s book, [Digital Minimalism](https://calnewport.com/writing/#books), a few years ago—long before I realised it was an unexpected antidote to a nagging feeling that I’ve had for quite some time now: the feeling that the colours, vibrancy, and general aliveness of life and everything in it seemed brighter when I was younger.
 
 The world tells you to write thoughts like that off as seeing things through “rose-tinted glasses” or that it’s just nostalgia talking and you’re only remembering the highlight reel rather than the mundane, but I believe that this quiet dissatisfaction was more than just a longing for the “good ol’ days.” For instance, how come I can recall the feeling and texture of the door that led into my late granny’s house? I can’t recall my own front door that easily.
@@ -39,8 +37,6 @@ Steps included:
 
 During the first few weeks, I found myself reaching for my phone even when it wasn't in my pocket, which really hammered home the fact that I had some unhealthy, unconscious addictive behaviours associated with my phone that I wasn’t fully aware of until I stopped using it. This happened a lot when I found myself waiting for something.
 
-<img src="/img/separator-1.png" alt="" class="separator tree" />
-
 To remedy this particularly tricky habit, instead of trying to use willpower to stop the action, I bought a nice soft cover A6 notebook that fits neatly in my pocket. Now when I reach for my phone, I pull the notebook out instead and write. And I’ll shamefully admit, I have got significant mileage out of doing the judgey thing of looking at others in a waiting situation with their heads craned down and locked on their device—it gives me a little kick of feeling superior which further helps my integration. The books don’t tell you that part, and I shouldn’t have told you that part, but I’ll admit it here because it works for me and my fragile ego and it might help break the spell for you too.
 
 ### Progress Report
@@ -55,6 +51,5 @@ I have noticed that:
 - Feelings of time slowing down
 
 Much of the Buddhist literature points out that thinking (or more specifically, the identification with thought) is the source of suffering, and—that sense of dissatisfaction that has crept into my own life the further I get from childhood. I’d add that device usage falls into a very similar category with regard to obscuring our awareness in the immediate _now_. Thankfully, there seems to be an undo button.
-
 
 [^1]: I find a lot of the talk about habits is quite surface-level, not really getting into how powerful and identity-changing actually integrating these habits can be.

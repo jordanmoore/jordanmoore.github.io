@@ -5,8 +5,6 @@ date: '2022-09-19T00:00:00+01:00'
 
 ---
 
-![](/img/wbfm.png)
-
 I have wanted to write about working backwards from magic for quite a while now, partially from a place of laying claim to the idea as [some smart minds are taking note of the idea](https://twitter.com/jordanmoore/status/1480897225333133317?s=20&t=Gtc62GVa9EhQ302FHzA0LA), but I didn’t want to rush out a half-baked take on a concept that I truly believe has the power to change the world.
 
 My ego temporarily entertained the idea of writing a book about the concept, however, even though I believe that working backwards from magic is an extremely powerful approach to creative problem-solving, it would be disingenuous to package a relatively simple idea with 200+ pages of padding to make a quick buck in the self-help/productivity niche. The concept really doesn't need that much unpacking, it's almost laughably simple and it has the capacity (at least in my experience) to make conventional approaches to problem-solving look ridiculously convoluted by comparison.
@@ -34,8 +32,6 @@ If Uber looked at what everyone else was doing (reasoning by analogy/conventiona
 Instead, Uber decided to work backwards from magic and started from impossible. How could you get someone from A to B if this worked like magic? “Teleportation!” Obviously that’s not doable, yet at least, so if not teleportation then what? You would have a personal driver to take you from A to B. You wouldn’t need to be somewhere in particular, this service would know where you are, and you would know how long it would be until your driver gets here - etc etc, and so Uber is born.
 
 By moving all of the limitations out of the way (current understanding of how taxis work, technical limitations, society’s expectations of what a taxi does), Uber was able to create something new and of significantly greater value than the existing solutions to the problem.
-
-![](/img/taxi.png)
 
 The world is full of secrets like this left to discover. We’re lucky we are in software because most of the hardware secrets have been discovered. The web is just getting started and there are millions of life-changing ideas in waiting.
 

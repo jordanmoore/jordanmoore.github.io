@@ -6,8 +6,6 @@ date: '2025-02-22T01:00:00+01:00'
 
 I need to be upfront about a couple of things: the first is that [Michael Smith’s thread on Letting Go](https://x.com/Morphenius/status/1862836057278206400) left such a huge impression on me in terms of being able to throw words around something unwordable which, in turn, made it more accessible to people and inspired me to do something similar and adjacent. The second is that, after years and years of on/off practicing meditation and reading Eastern philosophy, <u>I think that I’ve been going in the wrong direction due to a series of misunderstandings that I want to talk about here because it might be helpful for people similarly confused as to the utility of a lot of this stuff</u>.
 
-![](/img/koi.png)
-
 ## What do they mean by “Attention”?
 
 It’s common to come across the idea that you shouldn’t intellectualise this topic, and I agree - the more you add, the more you seem to lose in terms of obscuring the simplicity of what it is, so I’m going to try this in terms of removing confusion that *I* have encountered from misunderstanding[^1] attention, awareness, meditation, and being present.
@@ -37,8 +35,6 @@ Meditation[^2] is, in essence, the act of **unsticking attention**. For years, I
 - wait, still thinking, go back to manual breathing. Oh, why isn’t this automatic?
 
 In short: focusing on the breath simply didn’t work for me. It doesn’t help that I'm a ridiculously shallow breather also. What has only recently clicked, and I could be colossally wrong but right in the placebo sense that it seems to work for me, is that <u>this flavour meditation is the practice of moving that ball of attention from being solely anchored on thinking (which can only ever ruminate backwards or project forwards, it can’t do “now”) and move it to anchor that is <em>nowing</em> like the breath</u>, or in my case, picking an anchor like the sensation of your hands.
-
-![](/img/hands.png)
 
 ## Why Move Attention Elsewhere? Why Not Stay in Thought?
 
@@ -76,14 +72,11 @@ Most people have a tendency to focus on the richly rewarding flow states like mo
 
 Flow always made sense to me experientially when I get lost in a task and lose a sense of identity in that I'm only focused on doing the thing at hand for the pure sake of doing the thing with no other agenda. Now that I have this ball of attention analogy to play with, I'm also able to connect the dots and see how the 99.5% of attention that wanted to roost up in my thinking brain because it was busy creating problems where there weren't any moves elsewhere to attend to the task.
 
-![](/img/flowing.png)
-
 ## Reflections
 
 Attention moves towards where it thinks it should be - whether that’s a flow state where you’re fully immersed in a task, moments of crisis where survival requires immediate focus (or, in my case, mild illnesses seems to trigger a shift). But in our otherwise comfortable lives, with no immediate survival concerns, the mind tends to predict and fabricate scenarios, believing it’s protecting us and hijacks the ball of attention for most of your waking hours.
 
 The way back to the Effortless Ease of Childhood Being seems to be easier through practicing meditation with the intention of shifting attention from thought to the breath or, if you struggle with that like I do, ANY bodily sensation that is *nowing* on its own, to move the ball of attention from thought to feeling (from past and future to now).
-
 
 [^1]: Again, I’m trying to be careful about putting any amount of theory/knowledge on this. I just find that following intuition or following capital “K” Knowing can head in directions that are less useful for recognising the thing that is trying to be communicated, and if there’s a way to use theoretical knowledge to nudge intuition back onto a more useful course, then it’s helpful.
 [^2]: Okay, SOME meditation practices, not all. In a similar way to riding a bike, you have different flavours: a gentle cycle to the bakery, a road race, BMX biking etc.

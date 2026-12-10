@@ -10,8 +10,6 @@ To distill the whole thing down for a second: my company is undergoing a long ov
 
 *How come brands like Nike and Apple feel colossally different to the brand I’m trying to build from scratch?*
 
-![](/img/mj.png)
-
 I asked myself this question out of frustration staring at a bustling Figma file full of logo sets that I spent a lot of time dreaming up, the typeface that I finally settled on after weeks of meaning-making to marry it up with this new direction, colour palettes, slogans etc - and here’s the egotistical thing that I know anyone reading this will scoff at, but let me make my case: the assets I was creating weren’t any worse than Apple or Nike - in places, I felt I was doing typography better than Nike, and, in fact, I was almost sure that if I had no idea who Nike or Apple were, that on the first encounter of my new logo alongside Nike and Apple’s, there’s a good chance that my logo was as good, if not better than both of theirs.
 
 I ***know*** what you’re thinking, and hold on to that feeling for a second, because this is the whole point that we’ll get to very shortly.
@@ -25,8 +23,6 @@ Yes, branding is subjective, but that still doesn’t answer our question of why
 ## Antimatter
 
 In all of the branding books that I devoured during this process, Marty Neumeier came closest in The Brand Gap when he said “a brand is not what you say it is, it’s what they say it is”, which is true, but there is something even deeper going on. Branding, as far as my little interface designer brain can understand, consists largely of inferences that happen on a subconscious level from other people who encounter your brand.
-
-![](/img/sj.png)
 
 You can give them all of the pieces: logos, ad campaigns, all of those assets I mentioned earlier and more, but the *rightness* of a brand sits solely in the subconscious of the people you’re trying to reach. So when people think about Nike and Apple - they’re not ***really*** thinking “just do it!”, “think different!”, “a geometrically-pleasing apple icon”, in fact, they’d struggle to tell you what they’re thinking about either of those brands because it’s happening subconsciously!
 

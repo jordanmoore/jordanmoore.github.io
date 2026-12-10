@@ -20,8 +20,6 @@ Phaedrus became angry and shouted “You’re not looking!” at the student. Th
 "Narrow it down to the front of one building on the main street of Bozeman. The Opera House. Start with the upper left-hand brick."
 The student returned to the next class looking shellshocked as she handed in a five thousand word essay.
 
-![](/img/brick.png)
-
 ## Pirsig’s Brick
 
 Pirsig’s Brick demonstrates the idea that depth of knowledge can lead to greater understanding at the breadth, or put another way: looking closely at the micro level can unblock you for understanding the macro level.

@@ -3,10 +3,7 @@ layout: article
 title: Intentional and Emergent Design Systems II
 date: '2020-02-07T00:00:01+00:00'
 
-
 ---
-
-![](/img/intentional-2.png)
 
 I believe Robin Rendle's [Systems, Mistakes, and the Sea](https://www.robinrendle.com/essays/systems-mistakes-and-the-sea) was a catalyst for several enjoyable articles on design systems since the beginning of the year. Notably Jeremy Keith's [Web standards, dictionaries, and design systems](https://adactio.com/journal/16342), Frank Chimero's [Gardening vs Architecture](https://frankchimero.com/blog/2020/gardening-vs-architecture/), a subsequent, deeper dive in Jeremy's [Architects, gardeners, and design systems](https://adactio.com/journal/16369), and Dave Rupert's [The Web is Industrialized and I helped industrialize it](https://daverupert.com/2020/01/the-web-is-industrialized-and-i-helped-industrialize-it/). 
 
@@ -35,8 +32,6 @@ Their liberal counterpart, the emergent design system, begins with creativity an
 The scope of an intentional design system is large by default and requires some degree of conjectural bloat (code for scenarios that have yet to occur). When components are front-loaded into the process you get wastage as a byproduct. Guesswork and assumptions are part of the product's DNA. I don't blame anyone in thinking that this approach is the sensible direction. We've been conditioned to believe the next new thing should come first in the chain of events, whether it's mobile-first, content first, users first - when it comes to building products in design and code, you can be forgiven for adopting a design system first approach.
 
 Although not a like-for-like comparison, it's interesting to see that the same voices who would bemoan libraries such as jQuery and Bootstrap - two libraries full to the brim of conjectural bloat - haven't noticed the hypocrisy in advocating for design system first approaches before building up to more complex components. The same voices who evangelise for accessibility damning jQuery for adverse effects on performance and page weight are happy to tax users for a speculative design system[^1].
-
-![](/img/intentional-3.png)
 
 In contrast, emergent design systems require only accepting evidence-based patterns and components into its system. It flips everything on its head asking the parts to prove themselves to be replicable and have sufficient utility. They need [the gardeners Frank Chimero alluded to](https://frankchimero.com/blog/2020/gardening-vs-architecture/).
 
@@ -71,7 +66,6 @@ Useful questions to ask when the system pushes back:
 
 You can tell what type of design system you're working with if it biases solutions towards pre-existing components or if the system gives you the freedom to invent.
 
-
 ## Leaving Room for Creativity
 
 The majority of systems I hear people advocate for *appear* to subscribe to intentional design systems. Because of this, one of my overriding fears is that design systems are designing designers out of the picture. For years we've pushed against the idea of design as a commodity, yet here we are commoditising design down to atomic levels.
@@ -90,10 +84,7 @@ If I could give an artificial intelligence the keys to fully automating modern d
 
 **Do design systems limit creativity?** The answer rests on what type of system you subscribe to.
 
-![](/img/intentional-4.png)
-
 The worst incarnation of a design system designs designers out of the picture. If I were building an AI tool to displace designers, I'd point them towards an all-encompassing, intentional design system. I fear that we're blindly running towards automation and we're giving the algorithms the template our jobs. It's not hard to imagine a world where No Code technology complements No Design. By contrast, the best incarnation of a design system leaves room for creativity, invention, the **human** elements.
-
 
 And my argument is exactly that - we should safeguard the human elements of the design process. There will always be a need for human intervention, the kind of which requires a human eye to correct for optical alignment when the machines produce rounding errors, or perhaps it is our all too human flaws that produce the rounding errors, either way, the goal should be to prioritise people over rules, algorithms, and automation. Ultimately you want to design systems that liberate creative teams rather than systems that constrain creative teams.
 
@@ -120,7 +111,5 @@ How can front-loaded design systems result in more beautiful products than desig
 Then I realised the flaw in my thinking. Jeremy was describing the design system *itself*, not the fruits of the system. (The irony of my flawed thinking further highlights my own biases towards the emergent end of the spectrum!)
 
 I feel that one further elaboration is required: an intentional design system can create beautiful design systems, an emergent design system can be created from beautiful products.
-
-
 
 [^1]: I've been told that a speculative design system makes the point that I'm trying to make with "intentional" design systems much clearer. I really don't care what label anyone wants to use as I mentioned in the previous article, I'm not trying to make this a "thing". I seek no such fame. All I want to do is outline there are two competing approaches here which people aren't talking about.

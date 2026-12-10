@@ -5,8 +5,6 @@ date: '2023-02-26T00:00:00+01:00'
 
 ---
 
-![](/img/internet.png)
-
 I have been using Twitter less frequently than I used to, and now I find myself in a situation where I'm torn between not wanting to engage with the platform at all, and experiencing a sense of loss aversion that Twitter seems to evoke through its various psychological design levers it enjoys pulling (I have a hunch that they do an awful lot more than dopamine spiking through engagement buttons).
 
 I tend to find that during these drier periods, I’ll get random notifications from people engaging with some of my older tweets. Today, someone engaged with [a monologue I shared from Hideo Kojima’s Metal Gear Solid 2](https://twitter.com/jordanmoore/status/1218672445877555201) released in 2001 which features horrifyingly accurate predictions about social media before social media even existed as well as some correlations with the 2016 election 15 years before it happened, and it covers the nature of memes before the word entered the broader public lexicon.
@@ -49,8 +47,6 @@ We like to be liked. The Dead Internet Theory thread author made the following o
 
 To summarise: consensus can be manufactured and propagated into the collective networked mind of social media, which will then proceed to reward those who echo the sentiment back into the network, reciting their predefined opinions.
 
-![](/img/internet-2.png)
-
 I genuinely set out without the intention of talking about ChatGPT because everybody has it well covered. And we’ve done so well to get to this point in a piece like this without a clichéd nod to it, but we have to at this point, because no doubt you’ve drawn those conclusions already - the “oh dear God, what happens when we let that become part of this?” type of conclusion. It turns out, there is already a subreddit populated purely by ChatGPT both in terms of posts and replies to itself. The two things that worried me the most about that were learning that:
 
 1. If the usernames didn’t contain the letters “GPT” you could swear that it was normal human beings having a conversation on the web
@@ -76,7 +72,6 @@ I’ll try and bring this home to some sort of optimistic outlook. It seems that
 The alternative path is to pivot towards true, human connection. I’m having more phone calls with people I know from Twitter than I ever have before, and it’s refreshing to have those conversations that aren’t being watched and scored by others.
 
 The friction of the dial-up web where technology kept us from being extremely online was a flavour of how these things should have worked, so maybe it’s time to exercise some self-control and disconnect. Bots don’t have to be a problem in your everyday life if you don’t spend all of your every life with them.
-
 
 [^1]: Slightly meta sub point: I believe we need to get better at separating message from messenger. Pre-filtering happens all the time across online discussions where the source determines people’s views on any particular topic to the point that the viewpoint itself rarely gets past the pre-filtering for an honest assessment against the reader’s own values.
 
