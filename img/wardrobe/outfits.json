@@ -1,47 +1,81 @@
 {
-  "width": 690,
-  "height": 1312,
-  "shadow": "shadow.webp",
+  "fixed": [
+    "hoodie",
+    "suit",
+    "blur",
+    "united"
+  ],
+  "seasonal": {
+    "december": "christmas",
+    "otherwise": "beach"
+  },
+  "frames": {
+    "standard": {
+      "width": 690,
+      "height": 1312,
+      "shadow": "shadow.webp"
+    }
+  },
   "outfits": [
     {
       "id": "hoodie",
       "name": "Charcoal hoodie",
       "detail": "Washed denim",
-      "light": "hoodie.webp",
-      "dark": "hoodie-night.webp",
-      "swatch": "hoodie-detail.webp"
+      "swatch": "hoodie-detail.webp",
+      "standard": {
+        "light": "hoodie.webp",
+        "dark": "hoodie-night.webp"
+      }
     },
     {
       "id": "suit",
       "name": "Dishevelled suit",
       "detail": "Shirt & striped tie",
-      "light": "suit.webp",
-      "dark": "suit-night.webp",
-      "swatch": "suit-detail.webp"
+      "swatch": "suit-detail.webp",
+      "standard": {
+        "light": "suit.webp",
+        "dark": "suit-night.webp"
+      }
     },
     {
       "id": "blur",
       "name": "Vintage Blur tee",
       "detail": "Faded black cotton",
-      "light": "blur.webp",
-      "dark": "blur-night.webp",
-      "swatch": "blur-detail.webp"
+      "swatch": "blur-detail.webp",
+      "standard": {
+        "light": "blur.webp",
+        "dark": "blur-night.webp"
+      }
     },
     {
       "id": "united",
       "name": "Manchester United kit",
       "detail": "Green & gold",
-      "light": "united.webp",
-      "dark": "united-night.webp",
-      "swatch": "united-detail.webp"
+      "swatch": "united-detail.webp",
+      "standard": {
+        "light": "united.webp",
+        "dark": "united-night.webp"
+      }
     },
     {
       "id": "christmas",
       "name": "Christmas jumper",
       "detail": "Forest-green Fair Isle",
-      "light": "christmas.webp",
-      "dark": "christmas-night.webp",
-      "swatch": "christmas-detail.webp"
+      "swatch": "christmas-detail.webp",
+      "standard": {
+        "light": "christmas.webp",
+        "dark": "christmas-night.webp"
+      }
+    },
+    {
+      "id": "beach",
+      "name": "Hawaiian shirt",
+      "detail": "Hibiscus shirt & beach ball",
+      "swatch": "beach-detail.webp",
+      "standard": {
+        "light": "beach.webp",
+        "dark": "beach-night.webp"
+      }
     }
   ]
 }

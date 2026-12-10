@@ -50,8 +50,13 @@
     { id: 'suit', name: 'dishevelled suit' },
     { id: 'blur', name: 'vintage Blur tee' },
     { id: 'united', name: 'Manchester United kit' },
-    { id: 'christmas', name: 'Christmas jumper' }
+    { id: 'beach', name: 'Hawaiian shirt' }
   ];
+  // The Christmas jumper hangs in the wardrobe for December only.
+  // Mirror any change in the first-paint list in jm-chrome.html.
+  if (new Date().getMonth() === 11) {
+    looks.push({ id: 'christmas', name: 'Christmas jumper' });
+  }
   // The chosen outfit follows you between pages.
   var selection = 0;
   try { selection = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}

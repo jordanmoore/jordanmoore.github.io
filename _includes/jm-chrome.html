@@ -28,8 +28,10 @@
     (function () {
         var p = document.getElementById('jm-portrait');
         if (!p) return;
-        var ids = ['hoodie', 'suit', 'blur', 'united', 'christmas'];
-        var names = ['charcoal hoodie', 'dishevelled suit', 'vintage Blur tee', 'Manchester United kit', 'Christmas jumper'];
+        var ids = ['hoodie', 'suit', 'blur', 'united', 'beach'];
+        var names = ['charcoal hoodie', 'dishevelled suit', 'vintage Blur tee', 'Manchester United kit', 'Hawaiian shirt'];
+        // December only; must match the wardrobe list in home-footer.html.
+        if (new Date().getMonth() === 11) { ids.push('christmas'); names.push('Christmas jumper'); }
         var i = 0;
         try { i = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
         if (i < 0 || i >= ids.length) i = 0;
