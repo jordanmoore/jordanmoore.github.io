@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: article
 title: The Dark Art of Branding
 date: '2026-03-10T01:00:00+01:00'
 ---

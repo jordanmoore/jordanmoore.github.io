@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: article
 title: Idea Friction
 date: '2019-04-13T00:00:01+00:00'
 
