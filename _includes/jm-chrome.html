@@ -1,12 +1,6 @@
-{% assign jm_is_home = false %}
-{% if page.url == "/" or page.url == "/index.html" %}{% assign jm_is_home = true %}{% endif %}
 <header class="jm-header">
     <nav class="jm-nav" aria-label="Site">
-        {% if jm_is_home %}
-        <a href="#top" data-back-to-top><span class="jm-nav__full">Back to Top</span><span class="jm-nav__compact">Top</span></a>
-        {% else %}
         <a href="/">Home</a>
-        {% endif %}
         <a href="/now">Now</a>
         <a class="jm-nav__lab" href="/lab">Lab <span class="jm-pill">New</span></a>
         <a href="https://www.x.com/jordanmoore">X</a>

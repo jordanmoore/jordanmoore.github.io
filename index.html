@@ -3,23 +3,62 @@ layout: homepage
 ---
 
 <main class="jm-feed">
-    {% for post in site.posts %}
-        <article class="jm-post">
-            <header class="jm-post__header">
-                <a class="post-link" href="{{ post.url | prepend: site.baseurl }}"><h1>{{ post.title }}</h1></a>
-                <p class="jm-post__date"><time>
-                    {% assign d = post.date | date: "%-d"  %}
-                    {{ post.date | date: "%B" }}
-                    {% case d %}
-                    {% when '1' or '21' or '31' %}{{ d }}st{% when '2' or '22' %}{{ d }}nd{% when '3' or '23' %}{{ d }}rd{% else %}{{ d }}th{% endcase %},
-                    {{ post.date | date: "%Y" }}
-                </time></p>
-            </header>
-            <div class="jm-post__content article-content">
-                {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
-            </div>
-        </article>
-    {% endfor %}
+    {% assign post = site.posts.first %}
+    <article class="jm-post jm-post--hook">
+        <h2 class="jm-writing-heading jm-writing-heading--quiet">Latest Post</h2>
+        <a class="jm-latest" href="{{ post.url | prepend: site.baseurl }}">
+            <span class="jm-latest__title">{{ post.title }}</span>
+        </a>
+        <p class="jm-post__date"><time>
+            {% assign d = post.date | date: "%-d"  %}
+            {{ post.date | date: "%B" }}
+            {% case d %}
+            {% when '1' or '21' or '31' %}{{ d }}st{% when '2' or '22' %}{{ d }}nd{% when '3' or '23' %}{{ d }}rd{% else %}{{ d }}th{% endcase %},
+            {{ post.date | date: "%Y" }}
+        </time></p>
+        <div class="jm-post__content article-content">
+            <p class="jm-latest__hook">{{ post.excerpt | strip_html }}</p>
+            <p><a href="{{ post.url | prepend: site.baseurl }}">Keep reading &#8594;</a></p>
+        </div>
+    </article>
+
+    <hr class="jm-rule" />
+
+    <section class="jm-post jm-post--hook">
+        <h2 class="jm-writing-heading">Writing</h2>
+        <ul class="jm-writing">
+            {% for post in site.posts %}
+            <li>
+                <a href="{{ post.url | prepend: site.baseurl }}">
+                    <span class="jm-writing__title">{{ post.title }}</span>
+                    <time class="jm-writing__date">{{ post.date | date: "%b %Y" }}</time>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <hr class="jm-rule" />
+
+    <section class="jm-post">
+        <h2 class="jm-writing-heading">Projects</h2>
+        <div class="lab-list">
+            <a class="lab-item" href="https://possibleforms.com">
+                <span class="lab-item__thumb"><img src="/img/lab/possible-forms.png" alt="" width="332" height="202" loading="lazy" decoding="async"></span>
+                <span class="lab-item__body">
+                    <span class="lab-item__title">Possible Forms <span aria-hidden="true">&#8599;</span> <span class="lab-item__badge">New</span></span>
+                    <span class="lab-item__desc">A simple (but deep) means of getting thoughts down as text, linking them, and moving them around to find form.</span>
+                </span>
+            </a>
+            <a class="lab-item" href="/revisions/">
+                <span class="lab-item__thumb"><img src="/img/lab/revisions.png" alt="" width="332" height="202" loading="lazy" decoding="async"></span>
+                <span class="lab-item__body">
+                    <span class="lab-item__title">Revisions</span>
+                    <span class="lab-item__desc">A keyboard-first writing tool built around revisions: write in takes, bank the keepers, stick stray ideas to the tape.</span>
+                </span>
+            </a>
+        </div>
+    </section>
 
     <footer class="jm-footer">
         <p>&copy; Jordan Moore {{ site.time | date: "%Y" }}</p>
