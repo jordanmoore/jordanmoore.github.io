@@ -1,8 +1,8 @@
 # Site settings
-title: Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore
+title: Jordan Moore
 email: jm@dawsonandrews.com
 description: > # this means to ignore newlines until "baseurl:"
-  Product designer, responsive web designer and UX designer in Belfast, Northern Ireland, specialising in user experience and accessible design
+  Jordan Moore is a product designer in Belfast, Northern Ireland. He writes about design, creativity and attention.
 baseurl: "" # the subpath of your site, e.g. /blog/
 # url: "http://127.0.0.1:4000"
 url: "https://jordanm.co.uk"
@@ -10,12 +10,23 @@ github: [metadata]
 twitter_username: jordanmoore
 github_username: jordanmoore
 exclude: [node_modules, Gemfile, Gemfile.lock, package.json, package-lock.json, gulpfile.js, README.md]
-gems:
+plugins:
   - jekyll-paginate
   - jekyll-redirect-from
   - jekyll-haml
   - jekyll-livereload
+  - jekyll-sitemap
   - octopress-minify-html
+
+defaults:
+  - scope:
+      path: "post"
+    values:
+      sitemap: false
+  - scope:
+      path: "notes"
+    values:
+      sitemap: false
 
 # Build settings
 markdown: kramdown

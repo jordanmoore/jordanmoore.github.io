@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <title>{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10, user-scalable=1">
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | strip }}{% endif %}">
 
   <link rel="preconnect" href="https://rsms.me">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,19 +20,54 @@
   <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)">
 
   <meta property="og:site_name" content="Jordan Moore, Product Designer">
-  <meta property="og:url" content="https://jordanm.co.uk/">
-  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  <meta property="og:type" content="{% if page.layout == 'article' %}article{% else %}website{% endif %}">
+  {% if page.layout == 'article' and page.date %}<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  <meta property="article:author" content="Jordan Moore">{% endif %}
 
   <meta property="og:title" content="{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="og:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | strip }}{% endif %}">
   <meta property="og:image" content="https://jordanm.co.uk/img/share-card.jpg">
   <meta property="og:image:width" content="800">
   <meta property="og:image:height" content="800">
 
   <meta property="twitter:title" content="{% if page.title %}{{ page.title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  <meta property="twitter:description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description | strip }}{% endif %}">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://jordanm.co.uk/img/share-card.jpg">
   <meta name="twitter:site" content="@jordanmoore">
   <meta name="twitter:creator" content="@jordanmoore">
+
+  {% if page.url == "/" or page.url == "/index.html" %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Jordan Moore",
+    "url": "https://jordanm.co.uk/",
+    "jobTitle": "Product Designer",
+    "description": "Jordan Moore is a product designer in Belfast, Northern Ireland. He writes about design, creativity and attention.",
+    "sameAs": [
+      "https://www.x.com/jordanmoore",
+      "https://github.com/jordanmoore"
+    ]
+  }
+  </script>
+  {% elsif page.layout == 'article' %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": {{ page.title | jsonify }},
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "url": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
+    "mainEntityOfPage": "{{ page.url | prepend: site.baseurl | prepend: site.url }}",
+    "author": {
+      "@type": "Person",
+      "name": "Jordan Moore",
+      "url": "https://jordanm.co.uk/"
+    }
+  }
+  </script>
+  {% endif %}
 </head>
