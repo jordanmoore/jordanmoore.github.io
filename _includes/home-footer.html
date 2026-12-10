@@ -39,15 +39,6 @@
       try { localStorage.setItem('jm-theme', next); } catch (e) {}
     });
   }
-  // --- Back to top --------------------------------------------------------
-  var backToTop = document.querySelector('[data-back-to-top]');
-  if (backToTop) {
-    backToTop.addEventListener('click', function (e) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
   // --- Wardrobe: outfit cycling on the portrait ---------------------------
   var art = document.querySelector('.figure-art');
   var portrait = document.getElementById('jm-portrait');
