@@ -20,10 +20,6 @@
     <meta property="twitter:description" content="Break through creative blocks in any field with Oblique Strategies from Brian Eno and Peter Schmidt">
     <meta property="twitter:image" content="https://jordanm.co.uk/img/ob-meta-card.png">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
-
     <style>
         :root {
             --room: #171412;
@@ -51,7 +47,7 @@
             background:
                 radial-gradient(120% 90% at 50% 36%, #201B16 0%, var(--room) 62%, #110F0D 100%);
             color: #fff;
-            font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             display: flex;
             flex-direction: column;
             -webkit-font-smoothing: antialiased;
@@ -67,20 +63,11 @@
             padding: 1rem;
         }
 
-        .hint {
-            margin: 0;
-            color: var(--muted);
-            font-size: 0.85rem;
-            font-style: italic;
-            transition: opacity 0.8s ease;
-        }
-        .hint.gone { opacity: 0; }
-
         .table {
             position: relative;
             width: var(--cw);
             height: var(--ch);
-            perspective: 1400px;
+            perspective: 1500px;
         }
 
         /* ---- Deck ---- */
@@ -101,34 +88,51 @@
             position: absolute;
             inset: 0;
             border-radius: 10px;
-            background: var(--back);
-            box-shadow: inset 0 0 0 1px var(--back-line), 0 10px 24px rgba(0,0,0,0.45);
+            transition: opacity 0.5s ease;
+            background: linear-gradient(160deg, #F8F4EA 0%, #F2EDDF 60%, #E9E2D0 100%);
+            box-shadow: inset 0 0 0 1px rgba(60, 50, 30, 0.12), 0 6px 18px rgba(0, 0, 0, 0.5);
         }
-        .layer.l3 { transform: translate(-2px, 7px) rotate(-0.8deg); background: #0C0B0A; }
-        .layer.l2 { transform: translate(3px, 4px) rotate(0.6deg); background: #0E0D0B; }
-        .layer.l1 {
-            display: grid;
-            place-items: center;
-        }
-        .back-brand {
-            font-style: italic;
-            color: var(--gold);
-            font-size: 1rem;
-            letter-spacing: 0.02em;
-            opacity: 0.85;
-        }
+        .layer.l3 { transform: translate(-2px, 7px) rotate(-0.8deg); background: #E8E1CF; }
+        .layer.l2 { transform: translate(3px, 4px) rotate(0.6deg); background: #EFE9D9; }
 
         /* ---- Drawn card ---- */
         .card {
             position: absolute;
             inset: 0;
+            z-index: 20;
             touch-action: none;
             -webkit-user-select: none;
             user-select: none;
             cursor: grab;
             will-change: transform, opacity;
+            transform-style: preserve-3d;
+            /* tilt variables, driven from JS */
+            --rx: 0deg;
+            --ry: 0deg;
+            --mx: 50%;
+            --my: 50%;
+            --bgx: 50%;
+            --bgy: 50%;
+            --go: 0;
+            --fo: 0;
         }
-        .card.held { cursor: grabbing; }
+        .card.held { cursor: grabbing; z-index: 60; }
+        .card.under { z-index: 15; pointer-events: none; }
+        .card.thrown { z-index: 40; }
+        /* A card in the hand sits above everything on the desk */
+        .card.lifted { z-index: 60; }
+        .card.scattered {
+            z-index: 10;
+            filter: brightness(0.92) saturate(0.96);
+            will-change: auto;
+        }
+
+        .tilt {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            transform: translate3d(var(--dx, 0px), var(--dy, 0px), 0) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--ts, 1));
+        }
 
         .flip {
             position: absolute;
@@ -146,31 +150,101 @@
             place-items: center;
         }
         .face.front {
-            background: var(--back);
-            box-shadow: inset 0 0 0 1px var(--back-line), 0 14px 30px rgba(0,0,0,0.5);
+            background: linear-gradient(160deg, #F8F4EA 0%, #F2EDDF 60%, #E9E2D0 100%);
+            box-shadow: inset 0 0 0 1px rgba(60, 50, 30, 0.12), 0 14px 30px rgba(0, 0, 0, 0.5);
         }
         .face.text {
             transform: rotateY(180deg);
-            background: linear-gradient(160deg, #F8F4EA 0%, var(--card) 55%, var(--card-edge) 100%);
+            background: linear-gradient(160deg, #FAF6EC 0%, #F6F2E8 55%, #EBE4D3 100%);
             box-shadow: 0 18px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.7);
             padding: 1.6em;
             text-align: center;
+            overflow: hidden;
         }
         .face.text p {
+            position: relative;
             margin: 0;
             color: var(--ink);
             font-size: clamp(1.05rem, 2.8vw + 0.4rem, 1.45rem);
-            line-height: 1.45;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
             text-wrap: balance;
-            max-width: 22ch;
+            max-width: 24ch;
         }
-        .face.text canvas {
+
+        /* ---- Holographic layers ----
+           The glare below is adapted from the "rare holo v" effect in
+           simeydotme/pokemon-cards-css
+           https://github.com/simeydotme/pokemon-cards-css
+           Copyright (C) 2022 Simon Goellner (@simeydotme), GPL-3.0.
+           This page's source is accordingly distributed under GPL-3.0. */
+        .card {
+            --pointer-x: var(--mx);
+            --pointer-y: var(--my);
+            --card-opacity: var(--fo);
+        }
+        /* Glitter: flecks of foil caught by the light, masked by a
+           generated starfield so they read as tiny sparkles */
+        .glitter {
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
             border-radius: 10px;
             pointer-events: none;
+            background-image: repeating-linear-gradient(
+                110deg,
+                #B04DF5, #1FC3EC, #30E39B, #EFD64B, #F5485C,
+                #B04DF5, #1FC3EC, #30E39B, #EFD64B, #F5485C,
+                #B04DF5, #1FC3EC, #30E39B, #EFD64B, #F5485C
+            );
+            background-size: 300% 300%;
+            background-position: calc(((50% - var(--bgx)) * 1.8) + 50%) calc(((50% - var(--bgy)) * 2.2) + 50%);
+            mix-blend-mode: color-dodge;
+            filter: saturate(1.2) brightness(0.98);
+            opacity: var(--card-opacity); /* 0.85 + the asked-for 20% ≈ full */
+            -webkit-mask-size: 300px 300px;
+            mask-size: 300px 300px;
+            -webkit-mask-repeat: repeat;
+            mask-repeat: repeat;
+        }
+        .glare {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            pointer-events: none;
+            background-image:
+                radial-gradient(
+                    farthest-corner circle at var(--pointer-x) var(--pointer-y),
+                    hsl(0, 0%, 100%) 0%,
+                    hsla(210, 3%, 54%, 0.33) 45%,
+                    hsla(0, 0%, 20%, 0.9) 130%
+                );
+            opacity: calc(var(--card-opacity) * .5);
+            mix-blend-mode: hard-light;
+            filter: brightness(.9) contrast(1.75);
+        }
+        /* Adaptation (not in the original): softened for cream stock */
+        body:not(.dark) .glare {
+            mix-blend-mode: overlay;
+            opacity: calc(var(--card-opacity) * 0.14);
+            filter: brightness(1) contrast(1.2);
+        }
+
+        /* ---- Dark stock: the holo reads through the ink itself ---- */
+        body.dark .face.front,
+        body.dark .layer {
+            background: linear-gradient(160deg, #1A2032 0%, #131829 55%, #0E152E 100%);
+            box-shadow: inset 0 0 0 1px rgba(170, 190, 255, 0.10), 0 14px 30px rgba(0, 0, 0, 0.6);
+        }
+        body.dark .layer.l3 { background: #0B101F; }
+        body.dark .layer.l2 { background: #101631; }
+        body.dark .face.text {
+            background: linear-gradient(160deg, #1A2032 0%, #141A2C 55%, #0E152E 100%);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        body.dark .face.text p {
+            position: static; /* beneath the glitter, so sparkles sit over the type */
+            color: #E9E2D0;
         }
 
         /* ---- Status row ---- */
@@ -184,31 +258,6 @@
             color: var(--faint);
             font-size: 0.78rem;
             font-variant-numeric: tabular-nums;
-        }
-        .mic {
-            font-family: inherit;
-            font-size: 0.78rem;
-            font-style: italic;
-            color: var(--muted);
-            background: none;
-            border: 1px solid #332E28;
-            border-radius: 2em;
-            padding: 0.55em 1.2em;
-            cursor: pointer;
-            transition: border-color 0.25s ease, color 0.25s ease;
-        }
-        .mic:hover, .mic:focus-visible {
-            border-color: var(--gold);
-            color: var(--gold);
-            outline: none;
-        }
-        .mic.on {
-            border-color: var(--gold);
-            color: var(--gold);
-        }
-        .mic:disabled {
-            cursor: default;
-            opacity: 0.5;
         }
 
         footer {
@@ -244,21 +293,17 @@
 <body>
 
     <main>
-        <p class="hint" id="hint">Tap the deck — or press space — to draw a card</p>
 
         <div class="table" id="table">
             <button class="deck" id="deck" aria-label="Draw a strategy card">
                 <span class="layer l3" aria-hidden="true"></span>
                 <span class="layer l2" aria-hidden="true"></span>
-                <span class="layer l1" aria-hidden="true">
-                    <span class="back-brand">Oblique Strategies</span>
-                </span>
+                <span class="layer l1" aria-hidden="true"></span>
             </button>
         </div>
 
         <div class="status">
             <span class="counter" id="counter"></span>
-            <button class="mic" id="mic">Blow the sand off</button>
         </div>
     </main>
 
@@ -399,13 +444,11 @@
 
     const table = document.getElementById('table');
     const deckBtn = document.getElementById('deck');
-    const hint = document.getElementById('hint');
     const counter = document.getElementById('counter');
-    const micBtn = document.getElementById('mic');
     const announce = document.getElementById('announce');
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const DPR = Math.min(2, window.devicePixelRatio || 1);
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     /* ---- Deck order: draw without replacement, reshuffle when spent ---- */
     let order = [];
@@ -425,283 +468,265 @@
     }
     shuffle();
 
+    // dev: /?skip=N fast-forwards the deck to test depletion
+    const params = new URLSearchParams(location.search);
+    const skipParam = parseInt(params.get('skip'), 10);
+    if (skipParam > 0) ptr = Math.min(skipParam, order.length);
+    if (params.get('theme') === 'dark') document.body.classList.add('dark');
+
     function nextStrategy() {
         if (ptr >= order.length) shuffle();
         return STRATEGIES[order[ptr++]];
     }
 
-    /* =====================================================================
-       Sand layer: a dense bed of sparkly black sand hiding the strategy.
-       Blowing (mic) or rubbing (pointer) erodes the bed; loosened grains
-       fly off the card and fade.
-       ===================================================================== */
-    function createSandLayer(canvas) {
-        const wCss = canvas.clientWidth || canvas.offsetWidth;
-        const hCss = canvas.clientHeight || canvas.offsetHeight;
-        const W = Math.max(2, Math.round(wCss * DPR));
-        const H = Math.max(2, Math.round(hCss * DPR));
-        canvas.width = W;
-        canvas.height = H;
-        const ctx = canvas.getContext('2d');
-
-        /* --- bed raster: per-pixel grain noise with patchy density --- */
-        const bed = document.createElement('canvas');
-        bed.width = W; bed.height = H;
-        const bctx = bed.getContext('2d');
-        const img = bctx.createImageData(W, H);
-        const d = img.data;
-        function patch(x, y) {
-            // cheap value noise per 8px block, 0.72..1
-            const n = Math.sin((x >> 3) * 127.1 + (y >> 3) * 311.7) * 43758.5453;
-            return 0.72 + 0.28 * (n - Math.floor(n));
-        }
-        for (let y = 0; y < H; y++) {
-            for (let x = 0; x < W; x++) {
-                const i = (y * W + x) * 4;
-                const r = Math.random();
-                const p = patch(x, y);
-                if (r < 0.004) { // baked glint
-                    d[i] = 185; d[i + 1] = 155; d[i + 2] = 92; d[i + 3] = 255;
-                } else if (r < 0.012) { // catching the light
-                    const s = 55 + Math.random() * 45;
-                    d[i] = s; d[i + 1] = s * 0.96; d[i + 2] = s * 0.88; d[i + 3] = 255;
-                } else {
-                    // dense black bed, shade varies in patches like heaped sand
-                    const shade = 4 + Math.random() * 14 + (1 - p) * 22;
-                    d[i] = shade; d[i + 1] = shade * 0.95; d[i + 2] = shade * 0.85;
-                    d[i + 3] = 255;
+    /* ---- Starfield texture for the glitter mask: generated once, tiles
+           seamlessly, so the sparkles sit in the same place per card ---- */
+    let starfieldURL = null;
+    function starfield() {
+        if (starfieldURL) return starfieldURL;
+        const S = 512;
+        const c = document.createElement('canvas');
+        c.width = S; c.height = S;
+        const g = c.getContext('2d');
+        function dot(x, y, r, a) {
+            // draw with wrapped copies so the tile has no seams
+            for (let dx = -S; dx <= S; dx += S) {
+                for (let dy = -S; dy <= S; dy += S) {
+                    const px = x + dx, py = y + dy;
+                    if (px < -14 || px > S + 14 || py < -14 || py > S + 14) continue;
+                    const grad = g.createRadialGradient(px, py, 0, px, py, r * 3);
+                    grad.addColorStop(0, 'rgba(255,255,255,' + a + ')');
+                    grad.addColorStop(0.5, 'rgba(255,255,255,' + (a * 0.35) + ')');
+                    grad.addColorStop(1, 'rgba(255,255,255,0)');
+                    g.fillStyle = grad;
+                    g.beginPath();
+                    g.arc(px, py, r * 3, 0, Math.PI * 2);
+                    g.fill();
                 }
             }
         }
-        bctx.putImageData(img, 0, 0);
-
-        /* --- erosion grid --- */
-        const CELL = Math.max(8, Math.round(12 * DPR));
-        const GW = Math.ceil(W / CELL);
-        const GH = Math.ceil(H / CELL);
-        const sand = new Float32Array(GW * GH).fill(1);
-        const total = GW * GH;
-        let sum = total;
-        const cx0 = W / 2, cy0 = H / 2;
-        const maxDist = Math.hypot(cx0, cy0);
-
-        /* --- flying grains --- */
-        const flyers = [];
-        const FLYER_COLORS = ['#141210', '#1E1B17', '#26221C', '#A58B52', '#CFC6B4'];
-
-        /* --- animated glints --- */
-        const glints = [];
-        for (let i = 0; i < 70; i++) {
-            glints.push({
-                x: Math.random() * W,
-                y: Math.random() * H,
-                phase: Math.random() * Math.PI * 2,
-                speed: 0.8 + Math.random() * 2.2,
-                color: Math.random() < 0.6 ? '201,174,112' : '222,214,196'
-            });
-        }
-
-        function cellSand(x, y) {
-            const gx = Math.min(GW - 1, Math.max(0, Math.floor(x / CELL)));
-            const gy = Math.min(GH - 1, Math.max(0, Math.floor(y / CELL)));
-            return sand[gy * GW + gx];
-        }
-
-        function erodeCell(gx, gy, amt, fvx, fvy, strength) {
-            const idx = gy * GW + gx;
-            const have = sand[idx];
-            if (have <= 0) return;
-            const take = Math.min(have, amt);
-            sand[idx] = have - take;
-            sum -= take;
-
-            const px = gx * CELL + CELL / 2;
-            const py = gy * CELL + CELL / 2;
-
-            // grain-by-grain erosion: speckled erase, not a soft wipe
-            bctx.globalCompositeOperation = 'destination-out';
-            bctx.fillStyle = 'rgba(0,0,0,0.92)';
-            const n = sand[idx] <= 0 ? 24 : Math.ceil(6 + take * 14);
-            for (let s = 0; s < n; s++) {
-                const ang = Math.random() * Math.PI * 2;
-                const rr = Math.sqrt(Math.random()) * CELL * 0.85;
-                const sx = px + Math.cos(ang) * rr;
-                const sy = py + Math.sin(ang) * rr;
-                const sr = (0.7 + Math.random() * 1.9) * DPR;
-                bctx.beginPath();
-                bctx.arc(sx, sy, sr, 0, Math.PI * 2);
-                bctx.fill();
-            }
-            if (sand[idx] <= 0) {
-                // knock back what's left, leaving a few stray grains behind
-                const g = bctx.createRadialGradient(px, py, 0, px, py, CELL * 1.15);
-                g.addColorStop(0, 'rgba(0,0,0,0.85)');
-                g.addColorStop(1, 'rgba(0,0,0,0.2)');
-                bctx.fillStyle = g;
-                bctx.beginPath();
-                bctx.arc(px, py, CELL * 1.15, 0, Math.PI * 2);
-                bctx.fill();
-            }
-            bctx.globalCompositeOperation = 'source-over';
-
-            // loosened grains take flight
-            if (!reduceMotion && flyers.length < 420) {
-                const n = 1 + (Math.random() < strength ? 1 : 0);
-                for (let k = 0; k < n; k++) {
-                    flyers.push({
-                        x: px + (Math.random() - 0.5) * CELL,
-                        y: py + (Math.random() - 0.5) * CELL,
-                        vx: fvx + (Math.random() - 0.5) * 160 * DPR,
-                        vy: fvy + (Math.random() - 0.5) * 160 * DPR,
-                        life: 0.5 + Math.random() * 0.3,
-                        t: 0,
-                        size: (0.8 + Math.random() * 1.6) * DPR,
-                        color: FLYER_COLORS[Math.floor(Math.random() * FLYER_COLORS.length)]
-                    });
+        function spikes(x, y, len, a) {
+            for (let dx = -S; dx <= S; dx += S) {
+                for (let dy = -S; dy <= S; dy += S) {
+                    const px = x + dx, py = y + dy;
+                    if (px < -len - 2 || px > S + len + 2 || py < -len - 2 || py > S + len + 2) continue;
+                    g.strokeStyle = 'rgba(255,255,255,' + (a * 0.75) + ')';
+                    g.lineWidth = 0.8;
+                    g.beginPath();
+                    g.moveTo(px - len, py); g.lineTo(px + len, py);
+                    g.moveTo(px, py - len); g.lineTo(px, py + len);
+                    g.stroke();
                 }
             }
         }
+        for (let i = 0; i < 950; i++) {
+            dot(Math.random() * S, Math.random() * S,
+                0.4 + Math.random() * 0.9, 0.45 + Math.random() * 0.55);
+        }
+        for (let i = 0; i < 26; i++) {
+            const x = Math.random() * S, y = Math.random() * S;
+            const r = 1.2 + Math.random() * 1.6;
+            dot(x, y, r, 1);
+            spikes(x, y, r * 4 + Math.random() * 7, 0.9);
+        }
+        starfieldURL = 'url("' + c.toDataURL('image/png') + '")';
+        return starfieldURL;
+    }
 
-        /* Blow: wind radiates out from the centre of the card. */
-        function blow(strength) {
-            const budget = Math.ceil(strength * strength * 16) + 2;
-            for (let i = 0; i < budget; i++) {
-                // pick the sandiest of a few random cells, biased toward the centre
-                let best = -1, bestScore = -1;
-                for (let k = 0; k < 4; k++) {
-                    const idx = Math.floor(Math.random() * total);
-                    if (sand[idx] <= 0) continue;
-                    const gx = idx % GW, gy = Math.floor(idx / GW);
-                    const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
-                    const dist = Math.hypot(px - cx0, py - cy0);
-                    const score = sand[idx] * (1 - (dist / maxDist) * 0.55) + Math.random() * 0.3;
-                    if (score > bestScore) { bestScore = score; best = idx; }
+    /* ---- The desk: thrown cards slide, bump and nudge each other.
+           Each card is two circles (a capsule), one shared loop ticks
+           only while something is moving. ---- */
+    const deskBodies = [];
+    const pile = [];
+    let deskRaf = null;
+    let deskLast = 0;
+
+    function cardSize() {
+        return { w: table.clientWidth, h: table.clientHeight };
+    }
+
+    function addToPile(body) {
+        pile.push(body);
+        while (pile.length > 10) {
+            const old = pile.shift();
+            const idx = deskBodies.indexOf(old);
+            if (idx >= 0) deskBodies.splice(idx, 1);
+            old.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, fill: 'forwards' })
+                .onfinish = function () { old.el.remove(); };
+        }
+    }
+
+    function settleBody(b) {
+        b.restingState = true;
+        b.vx = 0; b.vy = 0; b.spin = 0;
+        b.el.classList.remove('thrown');
+        b.el.classList.add('scattered');
+        if (!b.piled) { b.piled = true; addToPile(b); }
+    }
+
+    function wakeBody(b) {
+        b.restingState = false;
+        b.k = 6; // nudged cards lose their energy quickly
+    }
+
+    function capsule(b, off) {
+        const a = b.rot * Math.PI / 180;
+        const dx = Math.cos(a) * off, dy = Math.sin(a) * off;
+        return [
+            { x: b.x - dx, y: b.y - dy },
+            { x: b.x + dx, y: b.y + dy }
+        ];
+    }
+
+    const deckBody = { x: 0, y: 0, rot: 0, vx: 0, vy: 0, spin: 0 };
+
+    function capsuleHit(A, B) {
+        const s = cardSize();
+        const off = s.w * 0.22;
+        const r = s.h * 0.46;
+        const ca = capsule(A, off), cb = capsule(B, off);
+        let best = null;
+        for (let i = 0; i < 2; i++) {
+            for (let j = 0; j < 2; j++) {
+                const dx = cb[j].x - ca[i].x, dy = cb[j].y - ca[i].y;
+                const d = Math.hypot(dx, dy) || 0.001;
+                const overlap = 2 * r - d;
+                if (overlap > 0 && (!best || overlap > best.overlap)) {
+                    best = {
+                        overlap: overlap,
+                        rr: r,
+                        nx: dx / d, ny: dy / d,
+                        cx: (ca[i].x + cb[j].x) / 2,
+                        cy: (ca[i].y + cb[j].y) / 2
+                    };
                 }
-                if (best < 0) continue;
-                const gx = best % GW, gy = Math.floor(best / GW);
-                const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
-                let dx = px - cx0, dy = py - cy0;
-                const len = Math.hypot(dx, dy) || 1;
-                dx /= len; dy /= len;
-                const speed = (160 + strength * 700) * DPR;
-                erodeCell(gx, gy, 0.14 + strength * 0.5, dx * speed, dy * speed, strength);
+            }
+        }
+        return best;
+    }
+
+    /* The deck is solid: cards bounce off it and never rest beneath it */
+    function collideDeck(b) {
+        const best = capsuleHit(b, deckBody);
+        if (!best) return false;
+        const push = Math.min(best.overlap, 6);
+        b.x -= best.nx * push;
+        b.y -= best.ny * push;
+        const vn = b.vx * best.nx + b.vy * best.ny;
+        if (vn > 0) {
+            b.vx -= best.nx * vn * 1.7;
+            b.vy -= best.ny * vn * 1.7;
+            b.spin *= 0.9;
+        }
+        return true;
+    }
+
+    function collideBodies(A, B) {
+        const best = capsuleHit(A, B);
+        if (!best) return;
+
+        // Feather contacts are ignored: cards may lie touching in a pile.
+        // Without this gate a slow overlap wakes, nudges and re-settles
+        // every frame, and the pair twitches forever. A resting card
+        // needs a harder hit still before it wakes.
+        const speedA = Math.hypot(A.vx, A.vy);
+        const speedB = Math.hypot(B.vx, B.vy);
+        const rvx0 = A.vx - B.vx, rvy0 = A.vy - B.vy;
+        const approach = rvx0 * best.nx + rvy0 * best.ny;
+        const needed = (A.restingState || B.restingState) ? 140 : 90;
+        if (approach < needed && speedA < 60 && speedB < 60) return;
+
+        if (B.restingState) wakeBody(B);
+        if (A.restingState) wakeBody(A);
+
+        // Piled cards may overlap generously; only deep overlap is
+        // shaved off, softly, so a pile never ricochets apart
+        const excess = best.overlap - best.rr * 0.55;
+        if (excess > 0) {
+            const push = Math.min(excess * 0.25, 3) / 2;
+            A.x -= best.nx * push; A.y -= best.ny * push;
+            B.x += best.nx * push; B.y += best.ny * push;
+        }
+
+        // impulse along the contact normal, if approaching
+        const rvx = A.vx - B.vx, rvy = A.vy - B.vy;
+        const vn = rvx * best.nx + rvy * best.ny;
+        if (vn > 0) {
+            const j = vn * 0.8;
+            B.vx += best.nx * j * 0.55; B.vy += best.ny * j * 0.55;
+            A.vx -= best.nx * j * 0.45; A.vy -= best.ny * j * 0.45;
+            // off-centre hits add a little spin
+            const obx = best.cx - B.x, oby = best.cy - B.y;
+            B.spin += (obx * best.ny - oby * best.nx) * j * -0.0025;
+            A.spin *= 0.9;
+        }
+    }
+
+    function deskStep(now) {
+        const dt = Math.min(0.04, (now - deskLast) / 1000);
+        deskLast = now;
+        let anyMoving = false;
+
+        for (let i = 0; i < deskBodies.length; i++) {
+            const b = deskBodies[i];
+            if (b.restingState) continue;
+            b.x += b.vx * dt;
+            b.y += b.vy * dt;
+            b.rot += b.spin * dt;
+            const f = Math.exp(-(b.k || 4) * dt);
+            b.vx *= f; b.vy *= f; b.spin *= f;
+            const onDeck = collideDeck(b);
+            if (!onDeck && Math.hypot(b.vx, b.vy) < 18 && Math.abs(b.spin) < 35) {
+                settleBody(b);
+            } else {
+                anyMoving = true;
             }
         }
 
-        /* Rub: erode around a point, grains follow the stroke. */
-        function brushAt(x, y, dx, dy, radiusCss, amt) {
-            const radius = (radiusCss || 26) * DPR;
-            const g0x = Math.max(0, Math.floor((x - radius) / CELL));
-            const g1x = Math.min(GW - 1, Math.floor((x + radius) / CELL));
-            const g0y = Math.max(0, Math.floor((y - radius) / CELL));
-            const g1y = Math.min(GH - 1, Math.floor((y + radius) / CELL));
-            for (let gy = g0y; gy <= g1y; gy++) {
-                for (let gx = g0x; gx <= g1x; gx++) {
-                    const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
-                    const dist = Math.hypot(px - x, py - y);
-                    if (dist > radius) continue;
-                    const fall = 1 - dist / radius;
-                    erodeCell(gx, gy, (amt || 0.4) * fall,
-                        dx * 9 + (Math.random() - 0.5) * 120 * DPR,
-                        dy * 9 + (Math.random() - 0.5) * 120 * DPR,
-                        0.4);
-                }
+        for (let i = 0; i < deskBodies.length; i++) {
+            for (let j = i + 1; j < deskBodies.length; j++) {
+                const A = deskBodies[i], B = deskBodies[j];
+                if (A.restingState && B.restingState) continue;
+                collideBodies(A, B);
             }
         }
 
-        /* A tap gives a little puff outward from the tap point. */
-        function puffAt(x, y) {
-            const radius = 36 * DPR;
-            const g0x = Math.max(0, Math.floor((x - radius) / CELL));
-            const g1x = Math.min(GW - 1, Math.floor((x + radius) / CELL));
-            const g0y = Math.max(0, Math.floor((y - radius) / CELL));
-            const g1y = Math.min(GH - 1, Math.floor((y + radius) / CELL));
-            for (let gy = g0y; gy <= g1y; gy++) {
-                for (let gx = g0x; gx <= g1x; gx++) {
-                    const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
-                    const dist = Math.hypot(px - x, py - y);
-                    if (dist > radius) continue;
-                    let dx = (px - x) / (dist || 1), dy = (py - y) / (dist || 1);
-                    const fall = 1 - dist / radius;
-                    erodeCell(gx, gy, 0.5 * fall, dx * 320 * DPR, dy * 320 * DPR, 0.5);
-                }
-            }
+        for (let i = 0; i < deskBodies.length; i++) {
+            const b = deskBodies[i];
+            b.el.style.transform = 'translate(' + b.x + 'px,' + b.y + 'px) rotate(' + b.rot + 'deg)';
         }
 
-        /* --- render loop --- */
-        let destroyed = false;
-        let raf = null;
-        let lastT = performance.now();
-
-        function frame(now) {
-            if (destroyed) return;
-            const dt = Math.min(0.04, (now - lastT) / 1000);
-            lastT = now;
-
-            ctx.clearRect(0, 0, W, H);
-            ctx.drawImage(bed, 0, 0);
-
-            // twinkle
-            const t = now / 1000;
-            for (let i = 0; i < glints.length; i++) {
-                const gl = glints[i];
-                if (cellSand(gl.x, gl.y) < 0.35) continue;
-                const a = Math.sin(t * gl.speed + gl.phase);
-                if (a <= 0.1) continue;
-                ctx.fillStyle = 'rgba(' + gl.color + ',' + (a * 0.9).toFixed(2) + ')';
-                ctx.fillRect(gl.x, gl.y, 1.6 * DPR, 1.6 * DPR);
-            }
-
-            // flying grains
-            for (let i = flyers.length - 1; i >= 0; i--) {
-                const f = flyers[i];
-                f.t += dt;
-                if (f.t >= f.life) { flyers.splice(i, 1); continue; }
-                f.x += f.vx * dt;
-                f.y += f.vy * dt;
-                f.vx *= 0.985;
-                f.vy *= 0.985;
-                const alpha = 1 - f.t / f.life;
-                ctx.globalAlpha = alpha;
-                ctx.fillStyle = f.color;
-                ctx.fillRect(f.x, f.y, f.size, f.size);
-            }
-            ctx.globalAlpha = 1;
-
-            raf = requestAnimationFrame(frame);
+        if (anyMoving) {
+            deskRaf = requestAnimationFrame(deskStep);
+        } else {
+            deskRaf = null;
         }
-        raf = requestAnimationFrame(frame);
+    }
 
-        return {
-            remaining: function () { return sum / total; },
-            blow: blow,
-            brushClient: function (prevX, prevY, clientX, clientY, rect) {
-                // erode along the whole stroke so fast rubs leave no gaps
-                const ax = (prevX - rect.left) * DPR, ay = (prevY - rect.top) * DPR;
-                const bx = (clientX - rect.left) * DPR, by = (clientY - rect.top) * DPR;
-                const dx = clientX - prevX, dy = clientY - prevY;
-                const dist = Math.hypot(bx - ax, by - ay);
-                const steps = Math.max(1, Math.ceil(dist / (9 * DPR)));
-                for (let s = 0; s <= steps; s++) {
-                    const t = s / steps;
-                    brushAt(ax + (bx - ax) * t, ay + (by - ay) * t, dx, dy);
-                }
-            },
-            puffClient: function (clientX, clientY, rect) {
-                puffAt((clientX - rect.left) * DPR, (clientY - rect.top) * DPR);
-            },
-            destroy: function () {
-                destroyed = true;
-                if (raf) cancelAnimationFrame(raf);
-            }
-        };
+    function startDesk() {
+        if (!deskRaf) {
+            deskLast = performance.now();
+            deskRaf = requestAnimationFrame(deskStep);
+        }
     }
 
     /* ---- Drawing cards ---- */
     let active = null;
     let lastDraw = 0;
-    let sandHintShown = false;
-    let sandHintCleared = false;
+
+    /* The deck thins honestly as you work through it: by the last card
+       there is bare desk beneath, until the next tap reshuffles */
+    const layers = {
+        l1: deckBtn.querySelector('.l1'),
+        l2: deckBtn.querySelector('.l2'),
+        l3: deckBtn.querySelector('.l3')
+    };
+    function updateDeckDepth() {
+        const remaining = order.length - ptr;
+        layers.l3.style.opacity = remaining > 80 ? '1' : '0';
+        layers.l2.style.opacity = remaining > 40 ? '1' : '0';
+        layers.l1.style.opacity = remaining > 0 ? '1' : '0';
+    }
 
     function draw() {
         const now = performance.now();
@@ -713,89 +738,229 @@
             active = null;
         }
 
-        const text = nextStrategy();
-        spawnCard(text);
-        counter.textContent = ptr + ' of ' + STRATEGIES.length;
-        announce.textContent = text;
-
-        if (!sandHintShown) {
-            sandHintShown = true;
-            hint.textContent = 'Rub the sand away — or turn the mic on and blow';
-            hint.classList.remove('gone');
-        } else if (sandHintCleared) {
-            hint.classList.add('gone');
+        if (!promoteUnder()) {
+            // the deck was spent: this tap reshuffles and deals afresh
+            const text = nextStrategy();
+            const el = buildCardEl(text);
+            const baseRot = (Math.random() * 4 - 2);
+            el.style.transform = 'rotate(' + baseRot + 'deg)';
+            table.appendChild(el);
+            el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, fill: 'forwards' });
+            activateCard(el, baseRot, ptr, text);
         }
+        spawnUnder();
+        updateDeckDepth();
     }
 
-    function spawnCard(text) {
+    function buildCardEl(text) {
         const el = document.createElement('div');
         el.className = 'card';
-        const baseRot = (Math.random() * 4 - 2);
+
+        const tiltEl = document.createElement('div');
+        tiltEl.className = 'tilt';
 
         const flip = document.createElement('div');
         flip.className = 'flip';
 
         const front = document.createElement('div');
         front.className = 'face front';
-        const brand = document.createElement('span');
-        brand.className = 'back-brand';
-        brand.textContent = 'Oblique Strategies';
-        front.appendChild(brand);
 
         const back = document.createElement('div');
         back.className = 'face text';
+        const glitter = document.createElement('div');
+        glitter.className = 'glitter';
+        const sf = starfield();
+        glitter.style.webkitMaskImage = sf;
+        glitter.style.maskImage = sf;
+        back.appendChild(glitter);
         const p = document.createElement('p');
         p.textContent = text;
         back.appendChild(p);
-        const sandCanvas = document.createElement('canvas');
-        back.appendChild(sandCanvas);
+
+        const glare = document.createElement('div');
+        glare.className = 'glare';
+        back.appendChild(glare);
 
         flip.appendChild(front);
         flip.appendChild(back);
-        el.appendChild(flip);
-        table.appendChild(el);
+        tiltEl.appendChild(flip);
+        el.appendChild(tiltEl);
 
-        el.style.transform = 'rotate(' + baseRot + 'deg)';
+        // The face is up from the start: no flip
+        flip.style.transform = 'rotateY(180deg)';
+        return el;
+    }
 
-        if (reduceMotion) {
-            flip.style.transform = 'rotateY(180deg)';
-            el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'forwards' });
-        } else {
-            flip.style.transform = 'rotateY(180deg)';
-            flip.animate([
-                { transform: 'rotateY(0deg) translateY(0)' },
-                { transform: 'rotateY(90deg) translateY(-26px)', offset: 0.5 },
-                { transform: 'rotateY(180deg) translateY(0)' }
-            ], { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-        }
-
+    function activateCard(el, baseRot, number, text) {
         active = makeDraggable(el, baseRot);
-        // Size is known once in the layout; pour the sand on
-        active.sand = createSandLayer(sandCanvas);
-        active.sandEl = back;
+        attachTilt(active, el);
+        counter.textContent = number + ' of ' + STRATEGIES.length;
+        announce.textContent = text;
     }
 
-    function sandRemaining(api) {
-        return api && api.sand ? api.sand.remaining() : 0;
+    /* One card of honest lookahead: the next card already lies beneath
+       the active one, slightly askew, its text printed all along */
+    let underCard = null;
+
+    function spawnUnder() {
+        if (ptr >= order.length) { underCard = null; return; }
+        const text = STRATEGIES[order[ptr++]];
+        const number = ptr;
+        const el = buildCardEl(text);
+        el.classList.add('under');
+        const baseRot = (Math.random() * 4 - 2);
+        const ox = Math.random() * 12 - 6;
+        const oy = Math.random() * 10 - 4;
+        el.style.transform = 'translate(' + ox + 'px,' + oy + 'px) rotate(' + baseRot + 'deg)';
+        table.appendChild(el);
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 120, fill: 'forwards' });
+        underCard = { el: el, baseRot: baseRot, ox: ox, oy: oy, text: text, number: number };
     }
 
-    function noteSandCleared() {
-        if (!sandHintCleared) {
-            sandHintCleared = true;
-            hint.classList.add('gone');
+    function promoteUnder() {
+        const u = underCard;
+        underCard = null;
+        if (!u) return false;
+        u.el.classList.remove('under');
+        if (!reduceMotion) {
+            u.el.animate([
+                { transform: 'translate(' + u.ox + 'px,' + u.oy + 'px) rotate(' + u.baseRot + 'deg)' },
+                { transform: 'translate(0, 0) rotate(' + u.baseRot + 'deg)' }
+            ], { duration: 150, easing: 'ease-out' });
         }
+        u.el.style.transform = 'rotate(' + u.baseRot + 'deg)';
+        activateCard(u.el, u.baseRot, u.number, u.text);
+        return true;
     }
 
-    /* ---- Dragging: rub while sandy, drag/fling once revealed ---- */
+    /* ---- Tilt: the card leans toward the pointer; foil and glare follow ---- */
+    function attachTilt(api, el) {
+        if (!canHover || reduceMotion) return;
+
+        const MAX = 8; // degrees: landscape cards warp hard at the corners, so keep it gentle
+        let tx = 0, ty = 0;        // target rotation
+        let tdx = 0, tdy = 0;      // target drift (the card is nudged toward the finger)
+        let cx = 50, cy = 50;      // target pointer %
+        let cbx = 50, cby = 50;    // target holo-band position (remapped range)
+        let tgo = 0, tfo = 0;      // target layer opacities
+        let ts = 1, tts = 1;       // lift
+        let rx = 0, ry = 0, dx = 0, dy = 0, mx = 50, my = 50, bgx = 50, bgy = 50, go = 0, fo = 0;
+        let vrx = 0, vry = 0;      // rotation velocity: the card has inertia
+        let hovering = false;
+        let rect = null;
+        let raf = null;
+        let lastT = 0;
+
+        // under-damped spring: the card leans with a beat of lag and a
+        // whisper of settle, like paper balanced on a fingertip
+        const K = 130;
+        const DAMP = 2 * Math.sqrt(K) * 0.8;
+
+        function loop(t) {
+            const dt = Math.min(0.032, lastT ? (t - lastT) / 1000 : 0.016);
+            lastT = t;
+            vrx += (tx - rx) * K * dt;
+            vry += (ty - ry) * K * dt;
+            vrx *= Math.exp(-DAMP * dt);
+            vry *= Math.exp(-DAMP * dt);
+            rx += vrx * dt;
+            ry += vry * dt;
+            dx += (tdx - dx) * 0.1;
+            dy += (tdy - dy) * 0.1;
+            mx += (cx - mx) * 0.18;
+            my += (cy - my) * 0.18;
+            bgx += (cbx - bgx) * 0.1;
+            bgy += (cby - bgy) * 0.1;
+            go += (tgo - go) * 0.12;
+            fo += (tfo - fo) * 0.12;
+            ts += (tts - ts) * 0.12;
+            el.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+            el.style.setProperty('--ry', ry.toFixed(2) + 'deg');
+            el.style.setProperty('--dx', dx.toFixed(2) + 'px');
+            el.style.setProperty('--dy', dy.toFixed(2) + 'px');
+            el.style.setProperty('--mx', mx.toFixed(1) + '%');
+            el.style.setProperty('--my', my.toFixed(1) + '%');
+            el.style.setProperty('--bgx', bgx.toFixed(1) + '%');
+            el.style.setProperty('--bgy', bgy.toFixed(1) + '%');
+            el.style.setProperty('--go', go.toFixed(3));
+            el.style.setProperty('--fo', fo.toFixed(3));
+            el.style.setProperty('--ts', ts.toFixed(4));
+            if (!hovering && Math.abs(rx) < 0.05 && Math.abs(ry) < 0.05 &&
+                Math.abs(vrx) < 0.5 && Math.abs(vry) < 0.5 && go < 0.01 && fo < 0.01) {
+                raf = null;
+                lastT = 0;
+                return;
+            }
+            raf = requestAnimationFrame(loop);
+        }
+        function start() {
+            if (!raf) { lastT = 0; raf = requestAnimationFrame(loop); }
+        }
+
+        // sub-linear response: pressing near the middle of a card barely
+        // moves it; the edges are where it tips
+        function lean(v) {
+            return v * Math.sqrt(Math.abs(v * 2));
+        }
+
+        el.addEventListener('pointerenter', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            hovering = true;
+            el.classList.add('lifted');
+            rect = el.getBoundingClientRect();
+            start();
+        });
+
+        el.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse' || api.dragging) return;
+            if (!rect) rect = el.getBoundingClientRect();
+            const nx = (e.clientX - rect.left) / rect.width - 0.5;
+            const ny = (e.clientY - rect.top) / rect.height - 0.5;
+            tx = -lean(ny) * 2 * MAX;
+            ty = lean(nx) * 2 * MAX;
+            tdx = nx * 7;
+            tdy = ny * 7;
+            cx = 50 + nx * 100;
+            cy = 50 + ny * 100;
+            cbx = 37 + (nx + 0.5) * 26;
+            cby = 33 + (ny + 0.5) * 34;
+            const mag = Math.min(1, (Math.abs(tx) + Math.abs(ty)) / (MAX * 1.6));
+            tgo = 0.45 + 0.35 * mag;
+            tfo = 0.35 + 0.65 * mag;
+            tts = 1.1;
+            start();
+        });
+
+        el.addEventListener('pointerleave', function () {
+            hovering = false;
+            el.classList.remove('lifted');
+            tx = ty = 0;
+            tdx = tdy = 0;
+            cx = cy = 50;
+            cbx = cby = 50;
+            tgo = tfo = 0;
+            tts = 1;
+            start();
+        });
+
+        api.flattenTilt = function () {
+            hovering = false;
+            tx = ty = 0;
+            tdx = tdy = 0;
+            tgo = tfo = 0;
+            tts = 1;
+            start();
+        };
+    }
+
+    /* ---- Dragging: 1:1 tracking, spring back or fling off ---- */
     function makeDraggable(el, baseRot) {
         let x = 0, y = 0;
         let vx = 0, vy = 0;
         let dragging = false;
-        let brushing = false;
         let dead = false;
         let px = 0, py = 0, lastT = 0;
         let startX = 0, startY = 0, downT = 0;
-        let faceRect = null;
         let raf = null;
 
         function setTransform() {
@@ -811,8 +976,8 @@
             e.preventDefault();
             el.setPointerCapture(e.pointerId);
             dragging = true;
-            brushing = sandRemaining(api) > 0.15;
-            if (brushing && api.sandEl) faceRect = api.sandEl.getBoundingClientRect();
+            api.dragging = true;
+            if (api.flattenTilt) api.flattenTilt();
             stopRaf();
             px = startX = e.clientX;
             py = startY = e.clientY;
@@ -827,16 +992,6 @@
             const dt = Math.max(1, t - lastT);
             const dx = e.clientX - px;
             const dy = e.clientY - py;
-
-            if (brushing) {
-                if (api.sand && faceRect) {
-                    api.sand.brushClient(px, py, e.clientX, e.clientY, faceRect);
-                    if (api.sand.remaining() < 0.5) noteSandCleared();
-                }
-                px = e.clientX; py = e.clientY; lastT = t;
-                return;
-            }
-
             x += dx; y += dy;
             vx = 0.8 * vx + 0.2 * (dx / dt * 1000);
             vy = 0.8 * vy + 0.2 * (dy / dt * 1000);
@@ -847,20 +1002,11 @@
         function release(e) {
             if (!dragging || dead) return;
             dragging = false;
+            api.dragging = false;
             el.classList.remove('held');
 
             const moved = Math.hypot(e.clientX - startX, e.clientY - startY);
             const tapped = moved < 6 && (performance.now() - downT) < 300;
-
-            if (brushing) {
-                brushing = false;
-                if (tapped && api.sand && api.sandEl) {
-                    // a tap on sandy card: a little puff
-                    api.sand.puffClient(e.clientX, e.clientY, api.sandEl.getBoundingClientRect());
-                    if (api.sand.remaining() < 0.5) noteSandCleared();
-                }
-                return;
-            }
 
             if (tapped) {
                 x = y = 0;
@@ -874,7 +1020,7 @@
             if (dist > 110 || speed > 700) {
                 fling({ vx: vx, vy: vy });
                 if (active === api) active = null;
-                setTimeout(draw, 130);
+                draw();
             } else {
                 springBack();
             }
@@ -910,13 +1056,9 @@
             dead = true;
             stopRaf();
             el.style.pointerEvents = 'none';
-            if (api.sand) { api.sand.destroy(); api.sand = null; }
-
-            if (reduceMotion) {
-                el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' })
-                  .onfinish = function () { el.remove(); };
-                return;
-            }
+            el.classList.remove('lifted');
+            el.classList.add('thrown');
+            if (api.flattenTilt) api.flattenTilt();
 
             let fvx, fvy;
             if (vel && Math.hypot(vel.vx, vel.vy) > 300) {
@@ -926,28 +1068,40 @@
                 fvx = Math.cos(ang) * 1600 * (Math.random() < 0.5 ? -1 : 1);
                 fvy = Math.sin(ang) * 900;
             }
-            const speed = Math.hypot(fvx, fvy);
-            if (speed < 900) { fvx *= 900 / speed; fvy *= 900 / speed; }
+            let speed = Math.hypot(fvx, fvy);
+            if (speed < 900) { fvx *= 900 / speed; fvy *= 900 / speed; speed = 900; }
 
-            const spin = (fvx > 0 ? 1 : -1) * (120 + Math.random() * 120);
-            let rot = baseRot + x * 0.04;
-            let last = performance.now();
-            const t0 = last;
-            function step(now) {
-                const dt = Math.min(0.04, (now - last) / 1000);
-                last = now;
-                x += fvx * dt; y += fvy * dt;
-                rot += spin * dt;
-                const life = (now - t0) / 380;
-                el.style.opacity = String(Math.max(0, 1 - life));
-                el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg)';
-                if (life >= 1) { el.remove(); return; }
-                requestAnimationFrame(step);
+            // Slide along the desk: friction tuned so the card comes to
+            // rest a readable distance away, still on the table
+            const maxR = Math.min(window.innerWidth * 0.42, 560);
+            const target = Math.max(280, Math.min(speed * 0.26, maxR));
+
+            const body = {
+                el: el,
+                x: x, y: y,
+                rot: baseRot + x * 0.04,
+                vx: fvx, vy: fvy,
+                spin: (fvx > 0 ? 1 : -1) * (60 + Math.random() * 110),
+                k: speed / target,
+                restingState: false,
+                piled: false
+            };
+
+            if (reduceMotion) {
+                body.x += (fvx / speed) * target;
+                body.y += (fvy / speed) * target;
+                body.rot = baseRot + (fvx > 0 ? 10 : -10);
+                el.style.transform = 'translate(' + body.x + 'px,' + body.y + 'px) rotate(' + body.rot + 'deg)';
+                deskBodies.push(body);
+                settleBody(body);
+                return;
             }
-            requestAnimationFrame(step);
+
+            deskBodies.push(body);
+            startDesk();
         }
 
-        const api = { el: el, fling: fling, sand: null, sandEl: null };
+        const api = { el: el, fling: fling, dragging: false, flattenTilt: null };
         return api;
     }
 
@@ -964,64 +1118,10 @@
         }
     });
 
-    /* ---- The wind: mic level clears sand; a strong blow on a clean card
-           draws the next one ---- */
-    let listening = false;
-    let audio = null;
-    let lastBlowDraw = 0;
-
-    micBtn.addEventListener('click', async function () {
-        if (listening) {
-            listening = false;
-            if (audio) {
-                audio.stream.getTracks().forEach(function (t) { t.stop(); });
-                audio.ctx.close();
-                audio = null;
-            }
-            micBtn.textContent = 'Blow the sand off';
-            micBtn.classList.remove('on');
-            return;
-        }
-        try {
-            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            await ctx.resume();
-            const source = ctx.createMediaStreamSource(stream);
-            const analyser = ctx.createAnalyser();
-            analyser.fftSize = 1024;
-            analyser.smoothingTimeConstant = 0.75;
-            source.connect(analyser);
-            audio = { ctx: ctx, stream: stream, analyser: analyser };
-            listening = true;
-            micBtn.textContent = 'Listening — blow anytime';
-            micBtn.classList.add('on');
-
-            const buf = new Uint8Array(analyser.frequencyBinCount);
-            (function loop() {
-                if (!listening) return;
-                analyser.getByteFrequencyData(buf);
-                let sumv = 0;
-                for (let i = 0; i < buf.length; i++) sumv += buf[i];
-                const avg = sumv / buf.length;
-                const strength = Math.max(0, Math.min(1, (avg - 45) / 65));
-                const now = performance.now();
-
-                if (active && active.sand && active.sand.remaining() > 0.04) {
-                    if (strength > 0.06) {
-                        active.sand.blow(strength);
-                        if (active.sand.remaining() < 0.5) noteSandCleared();
-                    }
-                } else if (avg > 72 && now - lastBlowDraw > 1500) {
-                    lastBlowDraw = now;
-                    draw();
-                }
-                requestAnimationFrame(loop);
-            })();
-        } catch (err) {
-            micBtn.textContent = 'Mic unavailable';
-            micBtn.disabled = true;
-        }
-    });
+    /* ---- A card is already waiting when you arrive ---- */
+    setTimeout(function () {
+        if (!active && ptr === 0) draw();
+    }, 450);
 })();
 </script>
 </body>
