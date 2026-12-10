@@ -999,7 +999,7 @@ body.homepage {
     .jm-nav__lab {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 4px;
     }
 
     .jm-pill {
@@ -1009,8 +1009,6 @@ body.homepage {
         padding: 0 4px;
         border: 1px solid var(--line);
         border-radius: 38px;
-        // Optically centres the pill against Lab's cap height.
-        transform: translateY(-1px);
     }
 
     // The 404 page (Figma 96-297): no portrait sidebar, giant numerals
