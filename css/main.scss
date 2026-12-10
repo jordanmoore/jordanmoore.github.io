@@ -996,6 +996,58 @@ body.homepage {
         padding-bottom: 0;
     }
 
+    // The 404 page (Figma 96-297): no portrait sidebar, giant numerals
+    // with me sitting glumly at their feet.
+    .jm-404 {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        overflow: hidden;
+
+        .jm-404__hero {
+            position: relative;
+            // 404px at the Figma frame width, shrinking with the window.
+            font-size: clamp(96px, 30vw, 404px);
+        }
+
+        .jm-404__code {
+            font-size: 1em;
+            font-weight: 900;
+            line-height: 1.5;
+            // -36.36px over 404px in the Figma text.
+            letter-spacing: -0.09em;
+            color: var(--ink);
+            margin: 0;
+            text-align: center;
+        }
+
+        .jm-404__me {
+            position: absolute;
+            left: 50%;
+            bottom: 0.025em;
+            transform: translateX(-50%);
+            // 277px wide against the 404px numerals.
+            width: 0.686em;
+            height: auto;
+        }
+
+        .jm-404__word {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--ink);
+            text-align: center;
+            margin: 0;
+        }
+    }
+
+    &:has(.jm-404) .jm-figure {
+        display: none;
+    }
+
     // The Lab list: thumbnail left, title and description right.
     .lab-list {
         // A hard-edged box reads higher than text at the same y (text
