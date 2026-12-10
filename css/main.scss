@@ -996,6 +996,21 @@ body.homepage {
         padding-bottom: 0;
     }
 
+    .jm-nav__lab {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .jm-pill {
+        font-size: 9px;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 0 4px;
+        border: 1px solid var(--line);
+        border-radius: 38px;
+    }
+
     // The 404 page (Figma 96-297): no portrait sidebar, giant numerals
     // with me sitting glumly at their feet.
     .jm-404 {
