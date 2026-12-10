@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: article
 title: The Pursuit of Effortless Ease
 date: '2025-10-24T01:00:00+01:00'
 ---

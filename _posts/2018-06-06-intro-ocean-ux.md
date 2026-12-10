@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: Mapping User Experiences to Individuals Using the Big 5 OCEAN Personality Traits
 date: '2018-06-06T09:12:00+00:00'
 

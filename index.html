@@ -3,7 +3,7 @@ layout: homepage
 ---
 
 <main class="jm-feed">
-    {% for post in paginator.posts %}
+    {% for post in site.posts %}
         <article class="jm-post">
             <header class="jm-post__header">
                 <a class="post-link" href="{{ post.url | prepend: site.baseurl }}"><h1>{{ post.title }}</h1></a>
@@ -16,7 +16,8 @@ layout: homepage
                 </time></p>
             </header>
             <div class="jm-post__content article-content">
-                {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
+                {{ post.excerpt }}
+                <p><a href="{{ post.url | prepend: site.baseurl }}">Continue reading&hellip;</a></p>
             </div>
         </article>
     {% endfor %}

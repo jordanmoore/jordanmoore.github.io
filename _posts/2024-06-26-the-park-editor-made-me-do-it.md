@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: article
 title: The Park Editor Made Me Do It
 date: '2024-06-26T00:00:00+01:00'
 ---
