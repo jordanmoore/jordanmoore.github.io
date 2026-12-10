@@ -1009,6 +1009,8 @@ body.homepage {
         padding: 0 4px;
         border: 1px solid var(--line);
         border-radius: 38px;
+        // Optically centres the pill against Lab's cap height.
+        transform: translateY(-1px);
     }
 
     // The 404 page (Figma 96-297): no portrait sidebar, giant numerals
@@ -1138,7 +1140,7 @@ body.homepage {
         // the 14px item titles.
         .lab-item__badge {
             display: inline-block;
-            vertical-align: 2px;
+            vertical-align: 1px;
             font-size: 10px;
             font-weight: 500;
             line-height: 1.5;
