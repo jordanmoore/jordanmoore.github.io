@@ -1,16 +1,21 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-    <head>
+<head>
   <meta charset="UTF-8">
   <title>The Pursuit of Effortless Ease | Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=10, user-scalable=1">
   <meta name="description" content="This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was inc...">
 
-  <link rel="stylesheet" href="https://jordanm.co.uk/css/main.css">
-  <link rel="canonical" href="https://jordanm.co.uk/2025/10/24/the-pursuit-of-effortless-ease.html">
-  <link rel="alternate" type="application/rss+xml" title="Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore" href="https://jordanm.co.uk/feed.xml" />
+  <link rel="preconnect" href="https://rsms.me">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4100/2025/10/24/the-pursuit-of-effortless-ease.html">
+  <link rel="alternate" type="application/rss+xml" title="Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore" href="http://localhost:4100/feed.xml" />
 
-  <link rel="icon" href="https://jordanm.co.uk/img/favicon.png" type="image/png">
+  <link rel="icon" href="https://jordanm.co.uk/img/favicon.png?v=3" type="image/png">
 
   <meta name="theme-color" content="#2e2626" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)">
@@ -21,40 +26,92 @@
 
   <meta property="og:title" content="The Pursuit of Effortless Ease | Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore">
   <meta property="og:description" content="This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was inc...">
-  <meta property="og:image" content="https://jordanm.co.uk/img/apple-touch-icon-precomposed.png">
+  <meta property="og:image" content="https://jordanm.co.uk/img/share-card.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
 
   <meta property="twitter:title" content="The Pursuit of Effortless Ease | Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore">
   <meta property="twitter:description" content="This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was inc...">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://jordanm.co.uk/img/apple-touch-icon-precomposed.png">
+  <meta name="twitter:image" content="https://jordanm.co.uk/img/share-card.jpg">
   <meta name="twitter:site" content="@jordanmoore">
   <meta name="twitter:creator" content="@jordanmoore">
 </head>
 
-    <body class="homepage">
-        <div class="blog-posts">
-            <header>
+<body class="homepage" id="top">
+  <script>
+    (function () {
+      // Light by default for everyone; dark only once chosen here.
+      try {
+        var saved = localStorage.getItem('jm-theme');
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
 
-<h1 class="logo">
-	<a href="/"></a>
-	<div>
-		<span class="name">Jordan Moore</span>
-		<span class="role">Intuition-led Designer</span>
-	</div>
-</h1></header>
-            <article>
-                <div class="article-content">
-                    <a
-                        class="post-link"
-                        href=""
-                        ><h1 class="article-header">The Pursuit of Effortless Ease</h1></a
-                    >
-                    <p class="date color-grey">
-                        <time>
-                             October 24th, 2025
-                        </time>
-                    </p>
-                    <p><em>This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was incredible.</em></p>
+  
+
+<header class="jm-header">
+    <nav class="jm-nav" aria-label="Site">
+        
+        <a href="/">Home</a>
+        
+        <a href="/now">Now</a>
+        <a href="/lab">Lab</a>
+        <a href="https://www.x.com/jordanmoore">X</a>
+    </nav>
+    <button class="jm-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="jm-theme__knob"></span>
+    </button>
+</header>
+
+<aside class="jm-figure">
+    <div class="figure-art" tabindex="-1">
+        <img class="figure-art__layer" src="/img/wardrobe/shadow.webp" alt="" width="690" height="1312" decoding="async">
+        <img class="figure-art__layer" id="jm-portrait" src="/img/wardrobe/hoodie.webp" alt="Jordan Moore wearing the charcoal hoodie" width="690" height="1312" decoding="async">
+        <button class="outfit-step" data-step="-1" type="button" aria-label="Previous outfit"><span aria-hidden="true">&uarr;</span></button>
+        <button class="outfit-step" data-step="1" type="button" aria-label="Next outfit"><span aria-hidden="true">&darr;</span></button>
+    </div>
+    <div class="jm-figure__caption">
+        <p class="jm-figure__name">Jordan Moore</p>
+        <p class="jm-figure__role">Co-founder, Designer</p>
+    </div>
+</aside>
+<script>
+    // The remembered outfit and lighting must show from the first paint,
+    // not only after the wardrobe script catches up.
+    (function () {
+        var p = document.getElementById('jm-portrait');
+        if (!p) return;
+        var ids = ['hoodie', 'suit', 'blur', 'united', 'christmas'];
+        var names = ['charcoal hoodie', 'dishevelled suit', 'vintage Blur tee', 'Manchester United kit', 'Christmas jumper'];
+        var i = 0;
+        try { i = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
+        if (i < 0 || i >= ids.length) i = 0;
+        var dark = document.documentElement.dataset.theme === 'dark';
+        if (i !== 0 || dark) {
+            p.src = '/img/wardrobe/' + ids[i] + (dark ? '-night' : '') + '.webp';
+            p.alt = 'Jordan Moore wearing the ' + names[i];
+        }
+    })();
+</script>
+
+
+  <main class="jm-feed">
+    <article class="jm-post">
+        <header class="jm-post__header">
+            <h1>The Pursuit of Effortless Ease</h1>
+            <p class="jm-post__date"><time>
+                
+                October
+                24th,
+                2025
+            </time></p>
+        </header>
+        <div class="jm-post__content article-content">
+            <p><em>This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was incredible.</em></p>
 
 <p>I hit a realisation (which I’ll get to in a moment) during the Christmas break of 2024. Christmas, to me, is the peak of the year. It’s what every month has been building towards, and it’s a time to just unwind with friends and family, and as I tend to do each year: reflect. Unfortunately, last Christmas I got sick from Christmas Eve through to New Year’s Day and it sucked me immediately out of the Christmas spirit into a really sluggish, yucky feeling that persisted for too long during my break.</p>
 
@@ -66,7 +123,7 @@
 
 <p>About a week later I was curled up on the sofa falling into and out of sleep. The kids were getting along with Christmas around me so I was half thinking about if I was ever going to feel normal and connected back into reality again and half thinking about the guilt of being present but not there for them.</p>
 
-<p><img src="/img/cam.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/cam.png" alt="" /></p>
 
 <p>And then, as if I was letting something finally slip off the last remaining bit of grip on the tips of my fingers: I let go of trying to get Jordan back. “It’s been over a week now, what’s the point? This is the new mode, I guess.”</p>
 
@@ -84,45 +141,172 @@
 
 <p>There was no wishing it to be good, or fear of it being bad, there was just how it is with no need to steer it towards something better or away from something worse. <em>That is the effortless ease of childhood being</em>, and I have been spending much of my time looking to return to that way ever since, even though the act of pursuing it is to get in the way of it.</p>
 
-                </div>
-            </article>
         </div>
-        
-<section>
-    <footer>
-        <div class="container">
+    </article>
 
-
-            <div class="footer-col copyright">
-                <p><span>&copy; Jordan Moore 2025</span></p>
-            </div>
-
-            <nav>
-                <ul>
-                    <!-- <li><a href="#start" >&larr; Start</a></li> -->
-                    <!-- <li><a href="/bookshelf" >Bookshelf</a></li> -->
-                    <!-- <li><a href="/lab" >Projects</a></li> -->
-                    <li><a href="/now" >Now</a></li>
-                    <li><a href="https://www.x.com/jordanmoore">@jordanmoore</a></li>
-                    <!-- <li><a href="https://jordanmoore.substack.com/" class="substack-link">Substack</a></li> -->
-                    <li><a href="https://jordanm.co.uk/feed.xml" class="-rss nav-mb-hide"><i class="ico-rss"></i> Subscribe</a></li>
-                </ul>
-            </nav>
-        </div>
+    <footer class="jm-footer">
+        <p>&copy; Jordan Moore 2026</p>
     </footer>
-</section>
-<script type='text/javascript' src='//ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js?ver=1.3.2'></script>
-<script type='text/javascript' src='//cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js'></script>
-<script>
-$(document).ready(function() {
-$('html, body, *').mousewheel(function(e, delta) {
-this.scrollLeft -= (delta);
-e.preventDefault();
-});
-});
+</main>
 
+
+  <script>
+(function () {
+  var root = document.documentElement;
+
+  // --- Sounds -------------------------------------------------------------
+  // Cuelume cues (synthesized, MIT — see /js/cuelume/LICENSE), lazy-loaded
+  // on first use: "select" for outfit detents, "toggle" for the theme.
+  var cueLib = null;
+  function playCue(name) {
+    if (cueLib) {
+      cueLib.play(name);
+      return;
+    }
+    import('/js/cuelume/index.js').then(function (m) {
+      cueLib = m;
+      m.unlock();
+      m.play(name);
+    }).catch(function () {});
+  }
+
+  // --- Theme toggle -------------------------------------------------------
+  // Light is the default for everyone; the choice made here is remembered.
+  var toggle = document.querySelector('.jm-theme');
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      playCue('toggle');
+      applyTheme(next);
+      try { localStorage.setItem('jm-theme', next); } catch (e) {}
+    });
+  }
+  // --- Back to top --------------------------------------------------------
+  var backToTop = document.querySelector('[data-back-to-top]');
+  if (backToTop) {
+    backToTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // --- Wardrobe: outfit cycling on the portrait ---------------------------
+  var art = document.querySelector('.figure-art');
+  var portrait = document.getElementById('jm-portrait');
+  if (!art || !portrait) return;
+
+  var base = '/img/wardrobe/';
+  var looks = [
+    { id: 'hoodie', name: 'charcoal hoodie' },
+    { id: 'suit', name: 'dishevelled suit' },
+    { id: 'blur', name: 'vintage Blur tee' },
+    { id: 'united', name: 'Manchester United kit' },
+    { id: 'christmas', name: 'Christmas jumper' }
+  ];
+  // The chosen outfit follows you between pages.
+  var selection = 0;
+  try { selection = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
+  if (selection < 0 || selection >= looks.length) selection = 0;
+
+  function srcFor(look, theme) {
+    return base + look.id + (theme === 'dark' ? '-night' : '') + '.webp';
+  }
+
+  // Fetch AND decode each variant before it is ever shown, so swapping the
+  // portrait's src is seamless — never a blink while the next look loads.
+  var decodeCache = {};
+  function ensureDecoded(src) {
+    if (!decodeCache[src]) {
+      var img = new Image();
+      img.src = src;
+      var done = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      decodeCache[src] = { img: img, done: done };
+    }
+    return decodeCache[src].done;
+  }
+  function preloadTheme(theme) {
+    looks.forEach(function (look) {
+      ensureDecoded(srcFor(look, theme));
+    });
+  }
+
+  var swapToken = 0;
+  function updatePortrait() {
+    var src = srcFor(looks[selection], root.dataset.theme);
+    var alt = 'Jordan Moore wearing the ' + looks[selection].name;
+    var token = ++swapToken;
+    ensureDecoded(src).then(function () {
+      if (token !== swapToken) return;
+      portrait.src = src;
+      portrait.alt = alt;
+    });
+  }
+
+  function stepOutfit(direction) {
+    playCue('select');
+    selection = (selection + direction + looks.length) % looks.length;
+    try { localStorage.setItem('jm-outfit', String(selection)); } catch (e) {}
+    updatePortrait();
+    // The other lighting variant may be one toggle away.
+    preloadTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  }
+
+  // Sync the portrait with the theme on load (a dark-mode refresh must
+  // show the night variant immediately), then warm the current theme's
+  // set once the page is idle.
+  updatePortrait();
+  (window.requestIdleCallback || window.setTimeout)(function () {
+    preloadTheme(root.dataset.theme);
+  });
+
+  art.querySelectorAll('.outfit-step').forEach(function (button) {
+    button.addEventListener('click', function () {
+      stepOutfit(Number(button.dataset.step));
+    });
+  });
+  art.addEventListener('pointerenter', function () {
+    preloadTheme(root.dataset.theme);
+  });
+
+  // On the narrow layout the arrows are hidden and the small portrait
+  // itself is the control: a tap cycles to the next outfit.
+  var compact = window.matchMedia('(max-width: 1099px)');
+  art.addEventListener('click', function (e) {
+    if (e.target.closest('.outfit-step')) return;
+    if (!compact.matches) return;
+    stepOutfit(1);
+  });
+
+  // Up/down keys cycle outfits, but only while the portrait or its
+  // controls have focus, so the rest of the page keeps normal scrolling.
+  art.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      stepOutfit(e.key === 'ArrowUp' ? -1 : 1);
+    }
+  });
+
+  // Keep the portrait's lighting in step with the theme.
+  new MutationObserver(function () {
+    updatePortrait();
+    preloadTheme(root.dataset.theme);
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
 </script>
- <!-- Global site tag (gtag.js) - Google Analytics -->
+<script defer src="/wardrobe/wardrobe-egg.js"></script>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-46278682-2"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -132,5 +316,6 @@ e.preventDefault();
   gtag('config', 'UA-46278682-2');
 </script>
 
-    </body>
+</body>
+
 </html>

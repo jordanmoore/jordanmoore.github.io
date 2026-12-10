@@ -16,8 +16,7 @@ layout: homepage
                 </time></p>
             </header>
             <div class="jm-post__content article-content">
-                {{ post.excerpt }}
-                <p><a href="{{ post.url | prepend: site.baseurl }}">Continue reading&hellip;</a></p>
+                {{ post.content | replace: '<img ', '<img loading="lazy" decoding="async" ' }}
             </div>
         </article>
     {% endfor %}
