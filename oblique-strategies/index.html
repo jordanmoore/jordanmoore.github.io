@@ -2,15 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="apple-mobile-web-app-capable" content="no">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Oblique Strategies | Break through creative blocks</title>
-    <meta name="description" content="Break through creative blocks in any field with Oblique Strategies from Brian Eno and Peter Schmidt">
-
-
-    <!-- Primary Meta Tags -->
-    <title>Oblique Strategies</title>
-    <meta name="title" content="Oblique Strategies">
     <meta name="description" content="Break through creative blocks in any field with Oblique Strategies from Brian Eno and Peter Schmidt">
 
     <!-- Open Graph / Facebook -->
@@ -27,157 +20,1009 @@
     <meta property="twitter:description" content="Break through creative blocks in any field with Oblique Strategies from Brian Eno and Peter Schmidt">
     <meta property="twitter:image" content="https://jordanm.co.uk/img/ob-meta-card.png">
 
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville&family=Oswald:wght@300&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --room: #171412;
+            --card: #F6F2E8;
+            --card-edge: #E6DFCF;
+            --ink: #211D18;
+            --back: #100F0D;
+            --back-line: #2B2721;
+            --gold: #A58B52;
+            --muted: #6B645B;
+            --faint: #49433C;
+            --cw: min(82vw, 440px);
+            --ch: calc(var(--cw) * 0.72);
+        }
+
+        * { box-sizing: border-box; }
+
         html, body {
             height: 100%;
-        }
-        body {
-            background: #1A1817;
-            color: #FFFFFF;
-            line-height: 1.4;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-around;
-            -webkit-font-smoothing: antialised;
+            margin: 0;
             overflow: hidden;
         }
-        #strategy {
-            margin: 0 auto;
-            padding: 3.2em 0.5em 4.2em;
-            max-width: 640px;
-            font-style: normal;
-            font-weight: 700;
-            font-size: 2.625em;   
-            line-height: 1.1;
-        }
-        h1, p {
-            color: #525252;
-            font-size: 0.88em;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-        }
-        p a {
-            color: white;
-            opacity: 0.6;
-        }
-        .button {
-            display: inline-block;
-            background: rgba(0,0,0,0.9);
+
+        body {
+            background:
+                radial-gradient(120% 90% at 50% 36%, #201B16 0%, var(--room) 62%, #110F0D 100%);
             color: #fff;
-            font-family: Oswald, sans-serif;
-            text-transform: uppercase;
-            border-radius: 3em;
-            padding: 1em 2em;
-            letter-spacing: 0.3em;
-            font-size: 1em;
-            border-color: rgba(255,255,255,0.2);
-            text-decoration: none;
+            font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
+            display: flex;
+            flex-direction: column;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.4rem;
+            padding: 1rem;
+        }
+
+        .hint {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-style: italic;
+            transition: opacity 0.8s ease;
+        }
+        .hint.gone { opacity: 0; }
+
+        .table {
+            position: relative;
+            width: var(--cw);
+            height: var(--ch);
+            perspective: 1400px;
+        }
+
+        /* ---- Deck ---- */
+        .deck {
+            position: absolute;
+            inset: 0;
+            padding: 0;
+            border: 0;
+            background: none;
             cursor: pointer;
-            max-width: 560px;
-            margin: 0 auto;
+            border-radius: 10px;
+        }
+        .deck:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 6px;
+        }
+        .layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            background: var(--back);
+            box-shadow: inset 0 0 0 1px var(--back-line), 0 10px 24px rgba(0,0,0,0.45);
+        }
+        .layer.l3 { transform: translate(-2px, 7px) rotate(-0.8deg); background: #0C0B0A; }
+        .layer.l2 { transform: translate(3px, 4px) rotate(0.6deg); background: #0E0D0B; }
+        .layer.l1 {
+            display: grid;
+            place-items: center;
+        }
+        .back-brand {
+            font-style: italic;
+            color: var(--gold);
+            font-size: 1rem;
+            letter-spacing: 0.02em;
+            opacity: 0.85;
+        }
+
+        /* ---- Drawn card ---- */
+        .card {
+            position: absolute;
+            inset: 0;
+            touch-action: none;
             -webkit-user-select: none;
             user-select: none;
+            cursor: grab;
+            will-change: transform, opacity;
         }
-        .button.enabled {
-            display: inline-block;
+        .card.held { cursor: grabbing; }
+
+        .flip {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
         }
-        .button:hover {
-            border-color: white;
+
+        .face {
+            position: absolute;
+            inset: 0;
+            border-radius: 10px;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            display: grid;
+            place-items: center;
         }
-        .button:focus {
-            outline: none;
-            border-color: white;
+        .face.front {
+            background: var(--back);
+            box-shadow: inset 0 0 0 1px var(--back-line), 0 14px 30px rgba(0,0,0,0.5);
         }
-        body:before,
-        body:after {
-            /* content: ''; */
-            display: block;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            top: 0;
-            width: 5px;
-            height: 0;
-            background: white;
-            transition: all 0.6s ease;
+        .face.text {
+            transform: rotateY(180deg);
+            background: linear-gradient(160deg, #F8F4EA 0%, var(--card) 55%, var(--card-edge) 100%);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.7);
+            padding: 1.6em;
+            text-align: center;
         }
-        .charging:before,
-        .charging:after {
+        .face.text p {
+            margin: 0;
+            color: var(--ink);
+            font-size: clamp(1.05rem, 2.8vw + 0.4rem, 1.45rem);
+            line-height: 1.45;
+            text-wrap: balance;
+            max-width: 22ch;
+        }
+        .face.text canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
             height: 100%;
+            border-radius: 10px;
+            pointer-events: none;
         }
-        body:before {
-            left: auto;
-            right: 0;
+
+        /* ---- Status row ---- */
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 1.4rem;
+            min-height: 2.4rem;
+        }
+        .counter {
+            color: var(--faint);
+            font-size: 0.78rem;
+            font-variant-numeric: tabular-nums;
+        }
+        .mic {
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-style: italic;
+            color: var(--muted);
+            background: none;
+            border: 1px solid #332E28;
+            border-radius: 2em;
+            padding: 0.55em 1.2em;
+            cursor: pointer;
+            transition: border-color 0.25s ease, color 0.25s ease;
+        }
+        .mic:hover, .mic:focus-visible {
+            border-color: var(--gold);
+            color: var(--gold);
+            outline: none;
+        }
+        .mic.on {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+        .mic:disabled {
+            cursor: default;
+            opacity: 0.5;
+        }
+
+        footer {
+            padding: 1.4rem 1rem 1.8rem;
+            text-align: center;
+            color: var(--faint);
+            font-size: 0.75rem;
+            line-height: 1.7;
+        }
+        footer a {
+            color: var(--muted);
+            text-decoration-color: #3a352f;
+            text-underline-offset: 3px;
+        }
+        footer a:hover { color: var(--gold); }
+
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        @media (max-height: 560px) {
+            main { gap: 1.2rem; }
+            footer { padding-bottom: 1rem; }
         }
     </style>
 </head>
 <body>
 
-    <div id="strategy">
+    <main>
+        <p class="hint" id="hint">Tap the deck — or press space — to draw a card</p>
 
-        Blow into the mic for an Oblique Strategy
+        <div class="table" id="table">
+            <button class="deck" id="deck" aria-label="Draw a strategy card">
+                <span class="layer l3" aria-hidden="true"></span>
+                <span class="layer l2" aria-hidden="true"></span>
+                <span class="layer l1" aria-hidden="true">
+                    <span class="back-brand">Oblique Strategies</span>
+                </span>
+            </button>
+        </div>
 
-    </div>
-    
-    <p>Oblique Strategies by Brian Eno and Peter Schmidt.<br>Generator by <a href="https://twitter.com/jordanmoore">@jordanmoore</a></p>
+        <div class="status">
+            <span class="counter" id="counter"></span>
+            <button class="mic" id="mic">Blow the sand off</button>
+        </div>
+    </main>
+
+    <footer>
+        Oblique Strategies by Brian Eno and Peter Schmidt.<br>
+        Generator by <a href="https://twitter.com/jordanmoore">@jordanmoore</a>
+    </footer>
+
+    <div class="sr-only" aria-live="polite" id="announce"></div>
+
 <script>
-    $(function(){
-        const quotes = ["Abandon normal instruments", "Accept advice", "Accretion", "A line has two sides", "Allow an easement (an easement is the abandonment of a stricture)", "Are there sections? Consider transitions", "Ask people to work against their better judgement", "Ask your body", "Assemble some of the instruments in a group and treat the group", "Balance the consistency principle with the inconsistency principle", "Be dirty", "Breathe more deeply", "Build Bridges", "Burn Bridges", "Cascades", "Change instrument roles", "Change nothing and continue with immaculate consistency", "Children's voices speaking ", "Children's voices singing", "Cluster analysis", "Consider different fading systems", "Consult other sources promising", "Consult other sources unpromising", "Convert a melodic element into a rhythmic element", "Courage!", "Cut a vital connection", "Decorate, decorate", "Define an area as 'safe' and use it as an anchor", "Destroy nothing", "Destroy the most important thing", "Discard an axiom", "Disconnect from desire", "Discover the recipes you are using and abandon them", "Distorting time", "Do nothing for as long as possible", "Don't be afraid of things because they're easy to do", "Don't be frightened of cliches", "Don't be frightened to display your talents", "Don't break the silence", "Don't stress one thing more than another", "Do something boring", "Do the washing up", "Do the words need changing?", "Do we need holes?", "Emphasize differences", "Emphasize repetitions", "Emphasize the flaws", "Faced with a choice, do both (given by Dieter Rot)", "Feedback recordings into an acoustic situation", "Fill every beat with something", "Get your neck massaged", "Ghost echoes", "Give the game away", "Give way to your worst impulse", "Go slowly all the way round the outside", "Honor thy error as a hidden intention", "How would you have done it?", "Humanize something free of error", "Imagine the music as a moving chain or caterpillar", "Imagine the music as a set of disconnected events", "Infinitesimal gradations", "Intentions -credibility of", "Intentions -nobility of", "Intentions -humility of", "Into the impossible", "Is it finished?", "Is there something missing?", "Is the tuning appropriate?", "Just carry on", "Left channel, right channel, centre channel", "Listen in total darkness, or in a very large room, very quietly", "Listen to the quiet voice", "Look at a very small object, look at its centre", "Look at the order in which you do things", "Look closely at the most embarrassing details and amplify them", "Lowest common denominator check: single beat", "Lowest common denominator check: single note", "Lowest common denominator check: single riff", "Make a blank valuable by putting it in an exquisite frame", "Make an exhaustive list of everything you might do and do the last", "thing on the list", "Make a sudden, destructive unpredictable action; incorporate", "Mechanicalize something idiosyncratic", "Mute and continue", "Only one element of each kind", "(Organic) machinery", "Overtly resist change", "Put in earplugs", "Remember those quiet evenings", "Remove ambiguities and convert to specifics", "Remove specifics and convert to ambiguities", "Repetition is a form of change", "Reverse", "Short circuit (example: a man eating peas with the idea that they will", "improve his virility shovels them straight into his lap)", "Shut the door and listen from outside", "Simple subtraction", "Spectrum analysis", "Take a break", "Take away the elements in order of apparent non-importance", "Tape your mouth (given by Ritva Saarikko)", "The inconsistency principle", "The tape is now the music", "Think of the radio", "Tidy up", "Trust in the you of now", "Turn it upside down", "Twist the spine", "Use an old idea", "Use an unacceptable color", "Use fewer notes", "Use filters", "Use 'unqualified' people", "Water", "What are you really thinking about just now? Incorporate", "What is the reality of the situation?", "What mistakes did you make last time?", "What would your closest friend do?", "What wouldn't you do?", "Work at a different speed", "You are an engineer", "You can only make one dot at a time", "You don't have to be ashamed of using your own ideas"];
-    navigator.mediaDevices.getUserMedia({ audio: true })
-        .then(function(stream) {
-            audioContext = new AudioContext();
-            analyser = audioContext.createAnalyser();
-            microphone = audioContext.createMediaStreamSource(stream);
-            javascriptNode = audioContext.createScriptProcessor(2048, 1, 1);
-    
-            analyser.smoothingTimeConstant = 0.8;
-            analyser.fftSize = 1024;
-    
-            microphone.connect(analyser);
-            analyser.connect(javascriptNode);
-            javascriptNode.connect(audioContext.destination);
-    
-    
-            javascriptNode.onaudioprocess = function() {
-                var array = new Uint8Array(analyser.frequencyBinCount);
-                analyser.getByteFrequencyData(array);
-                var values = 0;
-    
-                var length = array.length;
-                for (var i = 0; i < length; i++) { values +=(array[i]); } 
-                var average=values / length; 
-                if (average> 70){
-                    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-                    $('#strategy').text(randomQuote)
-    
+(function () {
+    'use strict';
+
+    const STRATEGIES = [
+        "Abandon normal instruments",
+        "Accept advice",
+        "Accretion",
+        "A line has two sides",
+        "Allow an easement (an easement is the abandonment of a stricture)",
+        "Are there sections? Consider transitions",
+        "Ask people to work against their better judgement",
+        "Ask your body",
+        "Assemble some of the instruments in a group and treat the group",
+        "Balance the consistency principle with the inconsistency principle",
+        "Be dirty",
+        "Breathe more deeply",
+        "Build Bridges",
+        "Burn Bridges",
+        "Cascades",
+        "Change instrument roles",
+        "Change nothing and continue with immaculate consistency",
+        "Children's voices speaking",
+        "Children's voices singing",
+        "Cluster analysis",
+        "Consider different fading systems",
+        "Consult other sources promising",
+        "Consult other sources unpromising",
+        "Convert a melodic element into a rhythmic element",
+        "Courage!",
+        "Cut a vital connection",
+        "Decorate, decorate",
+        "Define an area as 'safe' and use it as an anchor",
+        "Destroy nothing",
+        "Destroy the most important thing",
+        "Discard an axiom",
+        "Disconnect from desire",
+        "Discover the recipes you are using and abandon them",
+        "Distorting time",
+        "Do nothing for as long as possible",
+        "Don't be afraid of things because they're easy to do",
+        "Don't be frightened of cliches",
+        "Don't be frightened to display your talents",
+        "Don't break the silence",
+        "Don't stress one thing more than another",
+        "Do something boring",
+        "Do the washing up",
+        "Do the words need changing?",
+        "Do we need holes?",
+        "Emphasize differences",
+        "Emphasize repetitions",
+        "Emphasize the flaws",
+        "Faced with a choice, do both (given by Dieter Rot)",
+        "Feedback recordings into an acoustic situation",
+        "Fill every beat with something",
+        "Get your neck massaged",
+        "Ghost echoes",
+        "Give the game away",
+        "Give way to your worst impulse",
+        "Go slowly all the way round the outside",
+        "Honor thy error as a hidden intention",
+        "How would you have done it?",
+        "Humanize something free of error",
+        "Imagine the music as a moving chain or caterpillar",
+        "Imagine the music as a set of disconnected events",
+        "Infinitesimal gradations",
+        "Intentions -credibility of",
+        "Intentions -nobility of",
+        "Intentions -humility of",
+        "Into the impossible",
+        "Is it finished?",
+        "Is there something missing?",
+        "Is the tuning appropriate?",
+        "Just carry on",
+        "Left channel, right channel, centre channel",
+        "Listen in total darkness, or in a very large room, very quietly",
+        "Listen to the quiet voice",
+        "Look at a very small object, look at its centre",
+        "Look at the order in which you do things",
+        "Look closely at the most embarrassing details and amplify them",
+        "Lowest common denominator check: single beat",
+        "Lowest common denominator check: single note",
+        "Lowest common denominator check: single riff",
+        "Make a blank valuable by putting it in an exquisite frame",
+        "Make an exhaustive list of everything you might do and do the last thing on the list",
+        "Make a sudden, destructive unpredictable action; incorporate",
+        "Mechanicalize something idiosyncratic",
+        "Mute and continue",
+        "Only one element of each kind",
+        "(Organic) machinery",
+        "Overtly resist change",
+        "Put in earplugs",
+        "Remember those quiet evenings",
+        "Remove ambiguities and convert to specifics",
+        "Remove specifics and convert to ambiguities",
+        "Repetition is a form of change",
+        "Reverse",
+        "Short circuit (example: a man eating peas with the idea that they will improve his virility shovels them straight into his lap)",
+        "Shut the door and listen from outside",
+        "Simple subtraction",
+        "Spectrum analysis",
+        "Take a break",
+        "Take away the elements in order of apparent non-importance",
+        "Tape your mouth (given by Ritva Saarikko)",
+        "The inconsistency principle",
+        "The tape is now the music",
+        "Think of the radio",
+        "Tidy up",
+        "Trust in the you of now",
+        "Turn it upside down",
+        "Twist the spine",
+        "Use an old idea",
+        "Use an unacceptable color",
+        "Use fewer notes",
+        "Use filters",
+        "Use 'unqualified' people",
+        "Water",
+        "What are you really thinking about just now? Incorporate",
+        "What is the reality of the situation?",
+        "What mistakes did you make last time?",
+        "What would your closest friend do?",
+        "What wouldn't you do?",
+        "Work at a different speed",
+        "You are an engineer",
+        "You can only make one dot at a time",
+        "You don't have to be ashamed of using your own ideas"
+    ];
+
+    const table = document.getElementById('table');
+    const deckBtn = document.getElementById('deck');
+    const hint = document.getElementById('hint');
+    const counter = document.getElementById('counter');
+    const micBtn = document.getElementById('mic');
+    const announce = document.getElementById('announce');
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DPR = Math.min(2, window.devicePixelRatio || 1);
+
+    /* ---- Deck order: draw without replacement, reshuffle when spent ---- */
+    let order = [];
+    let ptr = 0;
+
+    function shuffle() {
+        const last = order.length ? order[order.length - 1] : -1;
+        order = STRATEGIES.map(function (_, i) { return i; });
+        for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = order[i]; order[i] = order[j]; order[j] = t;
+        }
+        if (order.length > 1 && order[0] === last) {
+            const t = order[0]; order[0] = order[1]; order[1] = t;
+        }
+        ptr = 0;
+    }
+    shuffle();
+
+    function nextStrategy() {
+        if (ptr >= order.length) shuffle();
+        return STRATEGIES[order[ptr++]];
+    }
+
+    /* =====================================================================
+       Sand layer: a dense bed of sparkly black sand hiding the strategy.
+       Blowing (mic) or rubbing (pointer) erodes the bed; loosened grains
+       fly off the card and fade.
+       ===================================================================== */
+    function createSandLayer(canvas) {
+        const wCss = canvas.clientWidth || canvas.offsetWidth;
+        const hCss = canvas.clientHeight || canvas.offsetHeight;
+        const W = Math.max(2, Math.round(wCss * DPR));
+        const H = Math.max(2, Math.round(hCss * DPR));
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        /* --- bed raster: per-pixel grain noise with patchy density --- */
+        const bed = document.createElement('canvas');
+        bed.width = W; bed.height = H;
+        const bctx = bed.getContext('2d');
+        const img = bctx.createImageData(W, H);
+        const d = img.data;
+        function patch(x, y) {
+            // cheap value noise per 8px block, 0.72..1
+            const n = Math.sin((x >> 3) * 127.1 + (y >> 3) * 311.7) * 43758.5453;
+            return 0.72 + 0.28 * (n - Math.floor(n));
+        }
+        for (let y = 0; y < H; y++) {
+            for (let x = 0; x < W; x++) {
+                const i = (y * W + x) * 4;
+                const r = Math.random();
+                const p = patch(x, y);
+                if (r < 0.004) { // baked glint
+                    d[i] = 185; d[i + 1] = 155; d[i + 2] = 92; d[i + 3] = 255;
+                } else if (r < 0.012) { // catching the light
+                    const s = 55 + Math.random() * 45;
+                    d[i] = s; d[i + 1] = s * 0.96; d[i + 2] = s * 0.88; d[i + 3] = 255;
+                } else {
+                    // dense black bed, shade varies in patches like heaped sand
+                    const shade = 4 + Math.random() * 14 + (1 - p) * 22;
+                    d[i] = shade; d[i + 1] = shade * 0.95; d[i + 2] = shade * 0.85;
+                    d[i + 3] = 255;
                 }
-            } // end fn stream
-        })
-        .catch(function(err) {
-            console.log("The following error occured: " + err.name)
-            if(err.name == 'NotAllowedError') {
-                $('#strategy').text('You will need to use Chrome with microphone enabled to access the deck')
             }
+        }
+        bctx.putImageData(img, 0, 0);
+
+        /* --- erosion grid --- */
+        const CELL = Math.max(8, Math.round(12 * DPR));
+        const GW = Math.ceil(W / CELL);
+        const GH = Math.ceil(H / CELL);
+        const sand = new Float32Array(GW * GH).fill(1);
+        const total = GW * GH;
+        let sum = total;
+        const cx0 = W / 2, cy0 = H / 2;
+        const maxDist = Math.hypot(cx0, cy0);
+
+        /* --- flying grains --- */
+        const flyers = [];
+        const FLYER_COLORS = ['#141210', '#1E1B17', '#26221C', '#A58B52', '#CFC6B4'];
+
+        /* --- animated glints --- */
+        const glints = [];
+        for (let i = 0; i < 70; i++) {
+            glints.push({
+                x: Math.random() * W,
+                y: Math.random() * H,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.8 + Math.random() * 2.2,
+                color: Math.random() < 0.6 ? '201,174,112' : '222,214,196'
+            });
+        }
+
+        function cellSand(x, y) {
+            const gx = Math.min(GW - 1, Math.max(0, Math.floor(x / CELL)));
+            const gy = Math.min(GH - 1, Math.max(0, Math.floor(y / CELL)));
+            return sand[gy * GW + gx];
+        }
+
+        function erodeCell(gx, gy, amt, fvx, fvy, strength) {
+            const idx = gy * GW + gx;
+            const have = sand[idx];
+            if (have <= 0) return;
+            const take = Math.min(have, amt);
+            sand[idx] = have - take;
+            sum -= take;
+
+            const px = gx * CELL + CELL / 2;
+            const py = gy * CELL + CELL / 2;
+
+            // grain-by-grain erosion: speckled erase, not a soft wipe
+            bctx.globalCompositeOperation = 'destination-out';
+            bctx.fillStyle = 'rgba(0,0,0,0.92)';
+            const n = sand[idx] <= 0 ? 24 : Math.ceil(6 + take * 14);
+            for (let s = 0; s < n; s++) {
+                const ang = Math.random() * Math.PI * 2;
+                const rr = Math.sqrt(Math.random()) * CELL * 0.85;
+                const sx = px + Math.cos(ang) * rr;
+                const sy = py + Math.sin(ang) * rr;
+                const sr = (0.7 + Math.random() * 1.9) * DPR;
+                bctx.beginPath();
+                bctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                bctx.fill();
+            }
+            if (sand[idx] <= 0) {
+                // knock back what's left, leaving a few stray grains behind
+                const g = bctx.createRadialGradient(px, py, 0, px, py, CELL * 1.15);
+                g.addColorStop(0, 'rgba(0,0,0,0.85)');
+                g.addColorStop(1, 'rgba(0,0,0,0.2)');
+                bctx.fillStyle = g;
+                bctx.beginPath();
+                bctx.arc(px, py, CELL * 1.15, 0, Math.PI * 2);
+                bctx.fill();
+            }
+            bctx.globalCompositeOperation = 'source-over';
+
+            // loosened grains take flight
+            if (!reduceMotion && flyers.length < 420) {
+                const n = 1 + (Math.random() < strength ? 1 : 0);
+                for (let k = 0; k < n; k++) {
+                    flyers.push({
+                        x: px + (Math.random() - 0.5) * CELL,
+                        y: py + (Math.random() - 0.5) * CELL,
+                        vx: fvx + (Math.random() - 0.5) * 160 * DPR,
+                        vy: fvy + (Math.random() - 0.5) * 160 * DPR,
+                        life: 0.5 + Math.random() * 0.3,
+                        t: 0,
+                        size: (0.8 + Math.random() * 1.6) * DPR,
+                        color: FLYER_COLORS[Math.floor(Math.random() * FLYER_COLORS.length)]
+                    });
+                }
+            }
+        }
+
+        /* Blow: wind radiates out from the centre of the card. */
+        function blow(strength) {
+            const budget = Math.ceil(strength * strength * 16) + 2;
+            for (let i = 0; i < budget; i++) {
+                // pick the sandiest of a few random cells, biased toward the centre
+                let best = -1, bestScore = -1;
+                for (let k = 0; k < 4; k++) {
+                    const idx = Math.floor(Math.random() * total);
+                    if (sand[idx] <= 0) continue;
+                    const gx = idx % GW, gy = Math.floor(idx / GW);
+                    const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
+                    const dist = Math.hypot(px - cx0, py - cy0);
+                    const score = sand[idx] * (1 - (dist / maxDist) * 0.55) + Math.random() * 0.3;
+                    if (score > bestScore) { bestScore = score; best = idx; }
+                }
+                if (best < 0) continue;
+                const gx = best % GW, gy = Math.floor(best / GW);
+                const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
+                let dx = px - cx0, dy = py - cy0;
+                const len = Math.hypot(dx, dy) || 1;
+                dx /= len; dy /= len;
+                const speed = (160 + strength * 700) * DPR;
+                erodeCell(gx, gy, 0.14 + strength * 0.5, dx * speed, dy * speed, strength);
+            }
+        }
+
+        /* Rub: erode around a point, grains follow the stroke. */
+        function brushAt(x, y, dx, dy, radiusCss, amt) {
+            const radius = (radiusCss || 26) * DPR;
+            const g0x = Math.max(0, Math.floor((x - radius) / CELL));
+            const g1x = Math.min(GW - 1, Math.floor((x + radius) / CELL));
+            const g0y = Math.max(0, Math.floor((y - radius) / CELL));
+            const g1y = Math.min(GH - 1, Math.floor((y + radius) / CELL));
+            for (let gy = g0y; gy <= g1y; gy++) {
+                for (let gx = g0x; gx <= g1x; gx++) {
+                    const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
+                    const dist = Math.hypot(px - x, py - y);
+                    if (dist > radius) continue;
+                    const fall = 1 - dist / radius;
+                    erodeCell(gx, gy, (amt || 0.4) * fall,
+                        dx * 9 + (Math.random() - 0.5) * 120 * DPR,
+                        dy * 9 + (Math.random() - 0.5) * 120 * DPR,
+                        0.4);
+                }
+            }
+        }
+
+        /* A tap gives a little puff outward from the tap point. */
+        function puffAt(x, y) {
+            const radius = 36 * DPR;
+            const g0x = Math.max(0, Math.floor((x - radius) / CELL));
+            const g1x = Math.min(GW - 1, Math.floor((x + radius) / CELL));
+            const g0y = Math.max(0, Math.floor((y - radius) / CELL));
+            const g1y = Math.min(GH - 1, Math.floor((y + radius) / CELL));
+            for (let gy = g0y; gy <= g1y; gy++) {
+                for (let gx = g0x; gx <= g1x; gx++) {
+                    const px = gx * CELL + CELL / 2, py = gy * CELL + CELL / 2;
+                    const dist = Math.hypot(px - x, py - y);
+                    if (dist > radius) continue;
+                    let dx = (px - x) / (dist || 1), dy = (py - y) / (dist || 1);
+                    const fall = 1 - dist / radius;
+                    erodeCell(gx, gy, 0.5 * fall, dx * 320 * DPR, dy * 320 * DPR, 0.5);
+                }
+            }
+        }
+
+        /* --- render loop --- */
+        let destroyed = false;
+        let raf = null;
+        let lastT = performance.now();
+
+        function frame(now) {
+            if (destroyed) return;
+            const dt = Math.min(0.04, (now - lastT) / 1000);
+            lastT = now;
+
+            ctx.clearRect(0, 0, W, H);
+            ctx.drawImage(bed, 0, 0);
+
+            // twinkle
+            const t = now / 1000;
+            for (let i = 0; i < glints.length; i++) {
+                const gl = glints[i];
+                if (cellSand(gl.x, gl.y) < 0.35) continue;
+                const a = Math.sin(t * gl.speed + gl.phase);
+                if (a <= 0.1) continue;
+                ctx.fillStyle = 'rgba(' + gl.color + ',' + (a * 0.9).toFixed(2) + ')';
+                ctx.fillRect(gl.x, gl.y, 1.6 * DPR, 1.6 * DPR);
+            }
+
+            // flying grains
+            for (let i = flyers.length - 1; i >= 0; i--) {
+                const f = flyers[i];
+                f.t += dt;
+                if (f.t >= f.life) { flyers.splice(i, 1); continue; }
+                f.x += f.vx * dt;
+                f.y += f.vy * dt;
+                f.vx *= 0.985;
+                f.vy *= 0.985;
+                const alpha = 1 - f.t / f.life;
+                ctx.globalAlpha = alpha;
+                ctx.fillStyle = f.color;
+                ctx.fillRect(f.x, f.y, f.size, f.size);
+            }
+            ctx.globalAlpha = 1;
+
+            raf = requestAnimationFrame(frame);
+        }
+        raf = requestAnimationFrame(frame);
+
+        return {
+            remaining: function () { return sum / total; },
+            blow: blow,
+            brushClient: function (prevX, prevY, clientX, clientY, rect) {
+                // erode along the whole stroke so fast rubs leave no gaps
+                const ax = (prevX - rect.left) * DPR, ay = (prevY - rect.top) * DPR;
+                const bx = (clientX - rect.left) * DPR, by = (clientY - rect.top) * DPR;
+                const dx = clientX - prevX, dy = clientY - prevY;
+                const dist = Math.hypot(bx - ax, by - ay);
+                const steps = Math.max(1, Math.ceil(dist / (9 * DPR)));
+                for (let s = 0; s <= steps; s++) {
+                    const t = s / steps;
+                    brushAt(ax + (bx - ax) * t, ay + (by - ay) * t, dx, dy);
+                }
+            },
+            puffClient: function (clientX, clientY, rect) {
+                puffAt((clientX - rect.left) * DPR, (clientY - rect.top) * DPR);
+            },
+            destroy: function () {
+                destroyed = true;
+                if (raf) cancelAnimationFrame(raf);
+            }
+        };
+    }
+
+    /* ---- Drawing cards ---- */
+    let active = null;
+    let lastDraw = 0;
+    let sandHintShown = false;
+    let sandHintCleared = false;
+
+    function draw() {
+        const now = performance.now();
+        if (now - lastDraw < 350) return;
+        lastDraw = now;
+
+        if (active) {
+            active.fling(null);
+            active = null;
+        }
+
+        const text = nextStrategy();
+        spawnCard(text);
+        counter.textContent = ptr + ' of ' + STRATEGIES.length;
+        announce.textContent = text;
+
+        if (!sandHintShown) {
+            sandHintShown = true;
+            hint.textContent = 'Rub the sand away — or turn the mic on and blow';
+            hint.classList.remove('gone');
+        } else if (sandHintCleared) {
+            hint.classList.add('gone');
+        }
+    }
+
+    function spawnCard(text) {
+        const el = document.createElement('div');
+        el.className = 'card';
+        const baseRot = (Math.random() * 4 - 2);
+
+        const flip = document.createElement('div');
+        flip.className = 'flip';
+
+        const front = document.createElement('div');
+        front.className = 'face front';
+        const brand = document.createElement('span');
+        brand.className = 'back-brand';
+        brand.textContent = 'Oblique Strategies';
+        front.appendChild(brand);
+
+        const back = document.createElement('div');
+        back.className = 'face text';
+        const p = document.createElement('p');
+        p.textContent = text;
+        back.appendChild(p);
+        const sandCanvas = document.createElement('canvas');
+        back.appendChild(sandCanvas);
+
+        flip.appendChild(front);
+        flip.appendChild(back);
+        el.appendChild(flip);
+        table.appendChild(el);
+
+        el.style.transform = 'rotate(' + baseRot + 'deg)';
+
+        if (reduceMotion) {
+            flip.style.transform = 'rotateY(180deg)';
+            el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, fill: 'forwards' });
+        } else {
+            flip.style.transform = 'rotateY(180deg)';
+            flip.animate([
+                { transform: 'rotateY(0deg) translateY(0)' },
+                { transform: 'rotateY(90deg) translateY(-26px)', offset: 0.5 },
+                { transform: 'rotateY(180deg) translateY(0)' }
+            ], { duration: 520, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        }
+
+        active = makeDraggable(el, baseRot);
+        // Size is known once in the layout; pour the sand on
+        active.sand = createSandLayer(sandCanvas);
+        active.sandEl = back;
+    }
+
+    function sandRemaining(api) {
+        return api && api.sand ? api.sand.remaining() : 0;
+    }
+
+    function noteSandCleared() {
+        if (!sandHintCleared) {
+            sandHintCleared = true;
+            hint.classList.add('gone');
+        }
+    }
+
+    /* ---- Dragging: rub while sandy, drag/fling once revealed ---- */
+    function makeDraggable(el, baseRot) {
+        let x = 0, y = 0;
+        let vx = 0, vy = 0;
+        let dragging = false;
+        let brushing = false;
+        let dead = false;
+        let px = 0, py = 0, lastT = 0;
+        let startX = 0, startY = 0, downT = 0;
+        let faceRect = null;
+        let raf = null;
+
+        function setTransform() {
+            el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + (baseRot + x * 0.04) + 'deg)';
+        }
+
+        function stopRaf() {
+            if (raf) { cancelAnimationFrame(raf); raf = null; }
+        }
+
+        el.addEventListener('pointerdown', function (e) {
+            if (dead) return;
+            e.preventDefault();
+            el.setPointerCapture(e.pointerId);
+            dragging = true;
+            brushing = sandRemaining(api) > 0.15;
+            if (brushing && api.sandEl) faceRect = api.sandEl.getBoundingClientRect();
+            stopRaf();
+            px = startX = e.clientX;
+            py = startY = e.clientY;
+            lastT = downT = performance.now();
+            vx = vy = 0;
+            el.classList.add('held');
         });
+
+        el.addEventListener('pointermove', function (e) {
+            if (!dragging || dead) return;
+            const t = performance.now();
+            const dt = Math.max(1, t - lastT);
+            const dx = e.clientX - px;
+            const dy = e.clientY - py;
+
+            if (brushing) {
+                if (api.sand && faceRect) {
+                    api.sand.brushClient(px, py, e.clientX, e.clientY, faceRect);
+                    if (api.sand.remaining() < 0.5) noteSandCleared();
+                }
+                px = e.clientX; py = e.clientY; lastT = t;
+                return;
+            }
+
+            x += dx; y += dy;
+            vx = 0.8 * vx + 0.2 * (dx / dt * 1000);
+            vy = 0.8 * vy + 0.2 * (dy / dt * 1000);
+            px = e.clientX; py = e.clientY; lastT = t;
+            setTransform();
+        });
+
+        function release(e) {
+            if (!dragging || dead) return;
+            dragging = false;
+            el.classList.remove('held');
+
+            const moved = Math.hypot(e.clientX - startX, e.clientY - startY);
+            const tapped = moved < 6 && (performance.now() - downT) < 300;
+
+            if (brushing) {
+                brushing = false;
+                if (tapped && api.sand && api.sandEl) {
+                    // a tap on sandy card: a little puff
+                    api.sand.puffClient(e.clientX, e.clientY, api.sandEl.getBoundingClientRect());
+                    if (api.sand.remaining() < 0.5) noteSandCleared();
+                }
+                return;
+            }
+
+            if (tapped) {
+                x = y = 0;
+                setTransform();
+                draw();
+                return;
+            }
+
+            const dist = Math.hypot(x, y);
+            const speed = Math.hypot(vx, vy);
+            if (dist > 110 || speed > 700) {
+                fling({ vx: vx, vy: vy });
+                if (active === api) active = null;
+                setTimeout(draw, 130);
+            } else {
+                springBack();
+            }
+        }
+
+        el.addEventListener('pointerup', release);
+        el.addEventListener('pointercancel', release);
+
+        function springBack() {
+            const k = 170, c = 22;
+            let last = performance.now();
+            function step(now) {
+                const dt = Math.min(0.04, (now - last) / 1000);
+                last = now;
+                const ax = -k * x - c * vx;
+                const ay = -k * y - c * vy;
+                vx += ax * dt; vy += ay * dt;
+                x += vx * dt; y += vy * dt;
+                setTransform();
+                if (Math.abs(x) < 0.5 && Math.abs(y) < 0.5 && Math.abs(vx) < 20 && Math.abs(vy) < 20) {
+                    x = y = 0; vx = vy = 0;
+                    setTransform();
+                    raf = null;
+                    return;
+                }
+                raf = requestAnimationFrame(step);
+            }
+            raf = requestAnimationFrame(step);
+        }
+
+        function fling(vel) {
+            if (dead) return;
+            dead = true;
+            stopRaf();
+            el.style.pointerEvents = 'none';
+            if (api.sand) { api.sand.destroy(); api.sand = null; }
+
+            if (reduceMotion) {
+                el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: 'forwards' })
+                  .onfinish = function () { el.remove(); };
+                return;
+            }
+
+            let fvx, fvy;
+            if (vel && Math.hypot(vel.vx, vel.vy) > 300) {
+                fvx = vel.vx; fvy = vel.vy;
+            } else {
+                const ang = (Math.random() < 0.5 ? 1 : -1) * (0.2 + Math.random() * 0.5);
+                fvx = Math.cos(ang) * 1600 * (Math.random() < 0.5 ? -1 : 1);
+                fvy = Math.sin(ang) * 900;
+            }
+            const speed = Math.hypot(fvx, fvy);
+            if (speed < 900) { fvx *= 900 / speed; fvy *= 900 / speed; }
+
+            const spin = (fvx > 0 ? 1 : -1) * (120 + Math.random() * 120);
+            let rot = baseRot + x * 0.04;
+            let last = performance.now();
+            const t0 = last;
+            function step(now) {
+                const dt = Math.min(0.04, (now - last) / 1000);
+                last = now;
+                x += fvx * dt; y += fvy * dt;
+                rot += spin * dt;
+                const life = (now - t0) / 380;
+                el.style.opacity = String(Math.max(0, 1 - life));
+                el.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + rot + 'deg)';
+                if (life >= 1) { el.remove(); return; }
+                requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+        }
+
+        const api = { el: el, fling: fling, sand: null, sandEl: null };
+        return api;
+    }
+
+    /* ---- Inputs: deck, keyboard ---- */
+    deckBtn.addEventListener('click', function () { draw(); });
+
+    window.addEventListener('keydown', function (e) {
+        if (e.repeat) return;
+        const el = document.activeElement;
+        const onControl = el && (el.tagName === 'BUTTON' || el.tagName === 'A');
+        if ((e.code === 'Space' || e.code === 'Enter') && !onControl) {
+            e.preventDefault();
+            draw();
+        }
     });
-        // var pressTimer;  
-        // $(".button").on('touchend', function (e) {
-        // clearTimeout(pressTimer);
-        // }).on('touchstart', function (e) {
-        //     $('body').addClass('charging');
-        //     pressTimer = window.setTimeout(function () {
-        //         $('body').removeClass('charging');
-        //         const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
-        //         $('#strategy').text(randomQuote)
-        //     }, 600)
-        // });
-        </script>
+
+    /* ---- The wind: mic level clears sand; a strong blow on a clean card
+           draws the next one ---- */
+    let listening = false;
+    let audio = null;
+    let lastBlowDraw = 0;
+
+    micBtn.addEventListener('click', async function () {
+        if (listening) {
+            listening = false;
+            if (audio) {
+                audio.stream.getTracks().forEach(function (t) { t.stop(); });
+                audio.ctx.close();
+                audio = null;
+            }
+            micBtn.textContent = 'Blow the sand off';
+            micBtn.classList.remove('on');
+            return;
+        }
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            await ctx.resume();
+            const source = ctx.createMediaStreamSource(stream);
+            const analyser = ctx.createAnalyser();
+            analyser.fftSize = 1024;
+            analyser.smoothingTimeConstant = 0.75;
+            source.connect(analyser);
+            audio = { ctx: ctx, stream: stream, analyser: analyser };
+            listening = true;
+            micBtn.textContent = 'Listening — blow anytime';
+            micBtn.classList.add('on');
+
+            const buf = new Uint8Array(analyser.frequencyBinCount);
+            (function loop() {
+                if (!listening) return;
+                analyser.getByteFrequencyData(buf);
+                let sumv = 0;
+                for (let i = 0; i < buf.length; i++) sumv += buf[i];
+                const avg = sumv / buf.length;
+                const strength = Math.max(0, Math.min(1, (avg - 45) / 65));
+                const now = performance.now();
+
+                if (active && active.sand && active.sand.remaining() > 0.04) {
+                    if (strength > 0.06) {
+                        active.sand.blow(strength);
+                        if (active.sand.remaining() < 0.5) noteSandCleared();
+                    }
+                } else if (avg > 72 && now - lastBlowDraw > 1500) {
+                    lastBlowDraw = now;
+                    draw();
+                }
+                requestAnimationFrame(loop);
+            })();
+        } catch (err) {
+            micBtn.textContent = 'Mic unavailable';
+            micBtn.disabled = true;
+        }
+    });
+})();
+</script>
 </body>
 </html>

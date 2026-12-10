@@ -4,11 +4,11 @@
     <title>Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore</title>
     <description>Product designer, responsive web designer and UX designer in Belfast, Northern Ireland, specialising in user experience and accessible design
 </description>
-    <link>https://jordanm.co.uk/</link>
-    <atom:link href="https://jordanm.co.uk/feed.xml" rel="self" type="application/rss+xml"/>
-    <pubDate>Fri, 12 Jun 2026 17:00:48 +0100</pubDate>
-    <lastBuildDate>Fri, 12 Jun 2026 17:00:48 +0100</lastBuildDate>
-    <generator>Jekyll v3.9.2</generator>
+    <link>http://localhost:4100/</link>
+    <atom:link href="http://localhost:4100/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>Thu, 10 Dec 2026 09:16:41 +0000</pubDate>
+    <lastBuildDate>Thu, 10 Dec 2026 09:16:41 +0000</lastBuildDate>
+    <generator>Jekyll v3.10.0</generator>
     
       <item>
         <title>Loops and Where Creativity Goes Next</title>
@@ -49,8 +49,8 @@
 &lt;p&gt;I’ve used the word “creativity” a lot because I am speaking from my direct experience as a designer, but for me this extends to anyone who has created a company process, built a system, written code - it’s the same flavour of move from operator → producer. The creative decisions at that level are far more powerful than anything that you can do as an individual at the coalface. At least that’s how it feels to me: losing a walled garden, but gaining a kingdom.&lt;/p&gt;
 </description>
         <pubDate>Fri, 12 Jun 2026 01:00:00 +0100</pubDate>
-        <link>https://jordanm.co.uk/2026/06/12/loops.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2026/06/12/loops.html</guid>
+        <link>http://localhost:4100/2026/06/12/loops.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2026/06/12/loops.html</guid>
         
         
       </item>
@@ -100,8 +100,8 @@
 &lt;p&gt;The antidote to this technological and societal stagnation (if there is one), I imagine, is to dream about daring futures again and aim for the equivalent of playing jungle music to the ears of listeners yet to experience anything like that. Design isn’t feature-complete. There are plenty of alien ideas to be found that would break the spell of stagnation where design has stopped daring to define an era like the decades before the turn of the century. Software HAS swallowed the world, so user interface designers are well positioned to influence what the future looks like and excite people again. Users can handle it.&lt;/p&gt;
 </description>
         <pubDate>Thu, 21 May 2026 01:00:00 +0100</pubDate>
-        <link>https://jordanm.co.uk/2026/05/21/blandification.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2026/05/21/blandification.html</guid>
+        <link>http://localhost:4100/2026/05/21/blandification.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2026/05/21/blandification.html</guid>
         
         
       </item>
@@ -155,8 +155,8 @@
 &lt;p&gt;Let the brand become what it becomes in the minds of the people who encounter it. To me, that makes more sense than anything I’ve encountered after burning through many hours reading about the subject. It’s an incredibly hand-wavy topic and I have a whole new level of respect for the people who are really good at this.&lt;/p&gt;
 </description>
         <pubDate>Tue, 10 Mar 2026 00:00:00 +0000</pubDate>
-        <link>https://jordanm.co.uk/2026/03/10/dark-art-of-branding.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2026/03/10/dark-art-of-branding.html</guid>
+        <link>http://localhost:4100/2026/03/10/dark-art-of-branding.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2026/03/10/dark-art-of-branding.html</guid>
         
         
       </item>
@@ -194,8 +194,8 @@
 &lt;p&gt;There was no wishing it to be good, or fear of it being bad, there was just how it is with no need to steer it towards something better or away from something worse. &lt;em&gt;That is the effortless ease of childhood being&lt;/em&gt;, and I have been spending much of my time looking to return to that way ever since, even though the act of pursuing it is to get in the way of it.&lt;/p&gt;
 </description>
         <pubDate>Fri, 24 Oct 2025 01:00:00 +0100</pubDate>
-        <link>https://jordanm.co.uk/2025/10/24/the-pursuit-of-effortless-ease.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2025/10/24/the-pursuit-of-effortless-ease.html</guid>
+        <link>http://localhost:4100/2025/10/24/the-pursuit-of-effortless-ease.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2025/10/24/the-pursuit-of-effortless-ease.html</guid>
         
         
       </item>
@@ -300,8 +300,8 @@
 &lt;/div&gt;
 </description>
         <pubDate>Sat, 22 Feb 2025 00:00:00 +0000</pubDate>
-        <link>https://jordanm.co.uk/2025/02/22/moving-attention.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2025/02/22/moving-attention.html</guid>
+        <link>http://localhost:4100/2025/02/22/moving-attention.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2025/02/22/moving-attention.html</guid>
         
         
       </item>
@@ -416,8 +416,8 @@ Even though this suffers all of the afforementioned problems with downhill level
 &lt;/div&gt;
 </description>
         <pubDate>Wed, 26 Jun 2024 00:00:00 +0100</pubDate>
-        <link>https://jordanm.co.uk/2024/06/26/the-park-editor-made-me-do-it.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2024/06/26/the-park-editor-made-me-do-it.html</guid>
+        <link>http://localhost:4100/2024/06/26/the-park-editor-made-me-do-it.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2024/06/26/the-park-editor-made-me-do-it.html</guid>
         
         
       </item>
@@ -489,8 +489,8 @@ Even though this suffers all of the afforementioned problems with downhill level
 &lt;/div&gt;
 </description>
         <pubDate>Thu, 30 May 2024 00:00:00 +0100</pubDate>
-        <link>https://jordanm.co.uk/2024/05/30/digital-minimalism.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2024/05/30/digital-minimalism.html</guid>
+        <link>http://localhost:4100/2024/05/30/digital-minimalism.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2024/05/30/digital-minimalism.html</guid>
         
         
       </item>
@@ -592,8 +592,8 @@ Even though this suffers all of the afforementioned problems with downhill level
 &lt;/div&gt;
 </description>
         <pubDate>Sat, 25 Feb 2023 23:00:00 +0000</pubDate>
-        <link>https://jordanm.co.uk/2023/02/25/the-illusory-internet.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2023/02/25/the-illusory-internet.html</guid>
+        <link>http://localhost:4100/2023/02/25/the-illusory-internet.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2023/02/25/the-illusory-internet.html</guid>
         
         
       </item>
@@ -650,8 +650,8 @@ The student returned to the next class looking shellshocked as she handed in a f
 &lt;p&gt;I have come to learn over time that most of the art of staying in creative flow is just getting obstacles out of the way to let the process unfold on its own. Robert M. Pirsig has provided us with an incredibly effective tool for not only removing these obstacles, but one that also has the added benefit of opening up new ways of thinking and looking at things deeply in the abyss with the intention of bringing new value and insights up to the surface.&lt;/p&gt;
 </description>
         <pubDate>Tue, 14 Feb 2023 23:00:00 +0000</pubDate>
-        <link>https://jordanm.co.uk/2023/02/14/how-to-dismantle-a-creative-wall.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2023/02/14/how-to-dismantle-a-creative-wall.html</guid>
+        <link>http://localhost:4100/2023/02/14/how-to-dismantle-a-creative-wall.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2023/02/14/how-to-dismantle-a-creative-wall.html</guid>
         
         
       </item>
@@ -749,8 +749,8 @@ The student returned to the next class looking shellshocked as she handed in a f
 &lt;p&gt;I have also started to become comfortable with the idea that “it’ll never work” is a good indication that I’m on the right track towards creating new value. “It’ll never work” simply means that it doesn’t exist (yet) and you’re firmly in working backwards from magic territory. Your possibility space is infinitely bigger.&lt;/p&gt;
 </description>
         <pubDate>Mon, 19 Sep 2022 00:00:00 +0100</pubDate>
-        <link>https://jordanm.co.uk/2022/09/19/working-backwards-from-magic.html</link>
-        <guid isPermaLink="true">https://jordanm.co.uk/2022/09/19/working-backwards-from-magic.html</guid>
+        <link>http://localhost:4100/2022/09/19/working-backwards-from-magic.html</link>
+        <guid isPermaLink="true">http://localhost:4100/2022/09/19/working-backwards-from-magic.html</guid>
         
         
       </item>

@@ -7,11 +7,16 @@
   <meta name="description" content="Product designer, responsive web designer and UX designer in Belfast, Northern Ireland, specialising in user experience and accessible design
 ">
 
-  <link rel="stylesheet" href="https://jordanm.co.uk/css/main.css">
-  <link rel="canonical" href="https://jordanm.co.uk/">
-  <link rel="alternate" type="application/rss+xml" title="Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore" href="https://jordanm.co.uk/feed.xml" />
+  <link rel="preconnect" href="https://rsms.me">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow&family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="canonical" href="http://localhost:4100/">
+  <link rel="alternate" type="application/rss+xml" title="Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore" href="http://localhost:4100/feed.xml" />
 
-  <link rel="icon" href="https://jordanm.co.uk/img/favicon.png" type="image/png">
+  <link rel="icon" href="https://jordanm.co.uk/img/favicon.png?v=3" type="image/png">
 
   <meta name="theme-color" content="#2e2626" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#000" media="(prefers-color-scheme: dark)">
@@ -23,47 +28,98 @@
   <meta property="og:title" content="Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore">
   <meta property="og:description" content="Product designer, responsive web designer and UX designer in Belfast, Northern Ireland, specialising in user experience and accessible design
 ">
-  <meta property="og:image" content="https://jordanm.co.uk/img/apple-touch-icon-precomposed.png">
+  <meta property="og:image" content="https://jordanm.co.uk/img/share-card.jpg">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="800">
 
   <meta property="twitter:title" content="Product Design, Responsive Web Design, UX Design, Belfast Northern Ireland | Jordan Moore">
   <meta property="twitter:description" content="Product designer, responsive web designer and UX designer in Belfast, Northern Ireland, specialising in user experience and accessible design
 ">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:image" content="https://jordanm.co.uk/img/apple-touch-icon-precomposed.png">
+  <meta name="twitter:image" content="https://jordanm.co.uk/img/share-card.jpg">
   <meta name="twitter:site" content="@jordanmoore">
   <meta name="twitter:creator" content="@jordanmoore">
 </head>
 
-<body class="homepage">
+<body class="homepage" id="top">
+  <script>
+    (function () {
+      // Light by default for everyone; dark only once chosen here.
+      try {
+        var saved = localStorage.getItem('jm-theme');
+        document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light';
+      }
+    })();
+  </script>
 
-  <div class="blog-posts-wrapper">
-      <div class="blog-posts">
-          <header>
-              
+  
 
-<h1 class="logo">
-	<a href="/"></a>
-	<div>
-		<span class="name">Jordan Moore</span>
-		<span class="role">Intuition-led Designer</span>
-	</div>
-</h1>
-          </header>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2026/06/12/loops.html"><h1 class="article-header">Loops and Where Creativity Goes Next</h1></a>
-                  <p class="date"><time>
-                      
-                      June
-                      12th,
-                      2026
-                    </time></p>
-                  <p>Every new AI model upgrade seems to be accompanied by a general sense of amazement and unease. You get the inevitable flooding of social feeds with increasingly compelling “one-shots” that leave an unsettling pang of this incredible technology eating into what you do for a living, which - not to be too dramatic - feels like a significant part of our identity.</p>
+<header class="jm-header">
+    <nav class="jm-nav" aria-label="Site">
+        
+        <a href="#top" data-back-to-top><span class="jm-nav__full">Back to Top</span><span class="jm-nav__compact">Top</span></a>
+        
+        <a href="/now">Now</a>
+        <a href="/lab">Lab</a>
+        <a href="https://www.x.com/jordanmoore">X</a>
+    </nav>
+    <button class="jm-theme" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="jm-theme__knob"></span>
+    </button>
+</header>
+
+<aside class="jm-figure">
+    <div class="figure-art" tabindex="-1">
+        <img class="figure-art__layer" src="/img/wardrobe/shadow.webp" alt="" width="690" height="1312" decoding="async">
+        <img class="figure-art__layer" id="jm-portrait" src="/img/wardrobe/hoodie.webp" alt="Jordan Moore wearing the charcoal hoodie" width="690" height="1312" decoding="async">
+        <button class="outfit-step" data-step="-1" type="button" aria-label="Previous outfit"><span aria-hidden="true">&uarr;</span></button>
+        <button class="outfit-step" data-step="1" type="button" aria-label="Next outfit"><span aria-hidden="true">&darr;</span></button>
+    </div>
+    <div class="jm-figure__caption">
+        <p class="jm-figure__name">Jordan Moore</p>
+        <p class="jm-figure__role">Co-founder, Designer</p>
+    </div>
+</aside>
+<script>
+    // The remembered outfit and lighting must show from the first paint,
+    // not only after the wardrobe script catches up.
+    (function () {
+        var p = document.getElementById('jm-portrait');
+        if (!p) return;
+        var ids = ['hoodie', 'suit', 'blur', 'united', 'christmas'];
+        var names = ['charcoal hoodie', 'dishevelled suit', 'vintage Blur tee', 'Manchester United kit', 'Christmas jumper'];
+        var i = 0;
+        try { i = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
+        if (i < 0 || i >= ids.length) i = 0;
+        var dark = document.documentElement.dataset.theme === 'dark';
+        if (i !== 0 || dark) {
+            p.src = '/img/wardrobe/' + ids[i] + (dark ? '-night' : '') + '.webp';
+            p.alt = 'Jordan Moore wearing the ' + names[i];
+        }
+    })();
+</script>
+
+
+  <main class="jm-feed">
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2026/06/12/loops.html"><h1>Loops and Where Creativity Goes Next</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    June
+                    12th,
+                    2026
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p>Every new AI model upgrade seems to be accompanied by a general sense of amazement and unease. You get the inevitable flooding of social feeds with increasingly compelling “one-shots” that leave an unsettling pang of this incredible technology eating into what you do for a living, which - not to be too dramatic - feels like a significant part of our identity.</p>
 
 <p>We’ve probably all asked ourselves some form of a question like “what do I do when AI can do everything I do?” Especially considering that there are fewer and fewer corners of what we do to retreat to when this technology becomes more and more capable, and doesn’t require 8+ hours of sleep every night, and isn’t as distracted by the snacks drawer… mmm.</p>
 
-<p><img src="/img/mfa.jpg" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/mfa.jpg" alt="" /></p>
 
 <p>Anyway, it was a regular Wednesday when I loaded up my “1001 Albums You Must Hear Before You Die” daily challenge and it was one I had heard a few things about but never properly listened through - the definitive ambient music album: Brian Eno’s Music For Airports. It was a nice listen. Good background music for my usual rummage around Wikipedia to learn more about the album of the day. I was reading through the facts about how the album was made and I couldn’t help but notice that Eno, in 1978, made a move that I feel maps the direction and purpose of creative work in this current unmapped era of creativity.</p>
 
@@ -95,19 +151,21 @@
 
 <p>I’ve used the word “creativity” a lot because I am speaking from my direct experience as a designer, but for me this extends to anyone who has created a company process, built a system, written code - it’s the same flavour of move from operator → producer. The creative decisions at that level are far more powerful than anything that you can do as an individual at the coalface. At least that’s how it feels to me: losing a walled garden, but gaining a kingdom.</p>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2026/05/21/blandification.html"><h1 class="article-header">User Interfaces and "Blandification"</h1></a>
-                  <p class="date"><time>
-                      
-                      May
-                      21st,
-                      2026
-                    </time></p>
-                  <p>Here’s a thought exercise: if you grew up in the 80s, 90s, or early 00s, put yourself back in the mind of the younger version of yourself and ask <strong>“what would the world look like 20/30/40 years from now in 2026?”</strong> I’d bet that any impressions you had of 2026 from growing up as a kid in those time periods were vastly different to the extremely ordinary reality around us.</p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2026/05/21/blandification.html"><h1>User Interfaces and "Blandification"</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    May
+                    21st,
+                    2026
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p>Here’s a thought exercise: if you grew up in the 80s, 90s, or early 00s, put yourself back in the mind of the younger version of yourself and ask <strong>“what would the world look like 20/30/40 years from now in 2026?”</strong> I’d bet that any impressions you had of 2026 from growing up as a kid in those time periods were vastly different to the extremely ordinary reality around us.</p>
 
 <p>Music is a great example of how creativity has entered a bizarre phase of blandification. If you’re asked to imagine what music from the ’90s sounds like, you’ll likely jump between genres like grunge, Britpop, electronica, jungle, drum and bass etc. The ’80s sound is defined by synths, ’70s - hard rock, folk, disco, and the ’60s has its own concrete, definitive idea of what it was. Mark Fisher captures this perfectly in his writings on the Slow Cancellation of the Future:</p>
 
@@ -123,17 +181,17 @@
 
 <p>Take a look at the original Xbox menu (2001). It’s wonderfully alien - which is a quality that used to be present throughout visions of the future - the fact that it is alien to everything we are familiar with now, but it then becomes normal and pushes things forward.</p>
 
-<p><img src="/img/xbox.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/xbox.png" alt="" /></p>
 
 <p>Compare that with the blandified menu as of 2026 and all of a sudden that sense of awe is gone. Sure, it’ll have been A/B tested for efficiency within an inch of its life, and it will pass any number of usability tests, but for all those measurable upsides, it leaves a felt sense of emptiness in contrast to the ambition of the original interface.</p>
 
-<p><img src="/img/xbox-today.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/xbox-today.png" alt="" /></p>
 
 <p>This is almost universally true across any digital interface you could come into contact with whether it be on the web, in gaming, a mobile OS, a desktop OS, the display in your car, on your fridge - they all speak the same visual language and that is: in place of alien, you have this safe, soft-edged, muted, predictable, bland interface which, as a side note, is almost hilariously easy for AI to replicate precisely because of all of the aforementioned descriptions.</p>
 
 <p>Modern interfaces have a tendency to baby their users. I feel that they underestimate their user’s capability of being able to handle more information, or even their capability of handling anything radical or surprising. Compare that to how k10k presented itself to its users in 2003:</p>
 
-<p><img src="/img/k10k.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/k10k.png" alt="" /></p>
 
 <p>In another bizarre reverse trend, the only reason sites like k10k didn’t increase the information density and design detail further was because screen resolutions were limited at the time. So weirdly, smaller screen resolutions had more ambitious designs than today’s extremely high resolution screens that house basic, bland designs.</p>
 
@@ -143,31 +201,33 @@
 
 <p>Another reason that is difficult to avoid is the over-systemisation of interface design where component libraries and design systems are championed over the artistry of interface design - basically scaling at the cost of craft and meaning. Essentially the McDonalds template of serving food fast to the masses versus the independent restaurateur who isn’t interested hellbent on scale and throughput.</p>
 
-<p><img src="/img/arc.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/arc.png" alt="" /></p>
 
 <p>I love nothing more than finding things that break this spell. Arc did this in a big way in 2023 and amassed a userbase of obsessives who were fiercely loyal to a web browser of all things. Arc broke a number of conventions both functional and aesthetic, and it was a breath of fresh air in a stale browser marketplace. Linear achieved the same with their craft-heavy approach to their (groundbreaking at the time but now often imitated) landing pages.</p>
 
 <p>The antidote to this technological and societal stagnation (if there is one), I imagine, is to dream about daring futures again and aim for the equivalent of playing jungle music to the ears of listeners yet to experience anything like that. Design isn’t feature-complete. There are plenty of alien ideas to be found that would break the spell of stagnation where design has stopped daring to define an era like the decades before the turn of the century. Software HAS swallowed the world, so user interface designers are well positioned to influence what the future looks like and excite people again. Users can handle it.</p>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2026/03/10/dark-art-of-branding.html"><h1 class="article-header">The Dark Art of Branding</h1></a>
-                  <p class="date"><time>
-                      
-                      March
-                      10th,
-                      2026
-                    </time></p>
-                  <p>As I write this, I’m about half a year deep into rebranding my company. Hugely frustrated because I’m almost sure I’m accidentally on a second lap of the hero’s journey for this whole project.</p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2026/03/10/dark-art-of-branding.html"><h1>The Dark Art of Branding</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    March
+                    10th,
+                    2026
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p>As I write this, I’m about half a year deep into rebranding my company. Hugely frustrated because I’m almost sure I’m accidentally on a second lap of the hero’s journey for this whole project.</p>
 
 <p>To distill the whole thing down for a second: my company is undergoing a long overdue rebrand to transition to where the company is today away from the stall we set out to the world back in 2016. As a designer, I mistakenly sleepwalk into branding exercises because it looks ridiculously easy, and I fall for it every time. One really simple question seemed to wedge open the whole topic of branding for me…</p>
 
 <p><em>How come brands like Nike and Apple feel colossally different to the brand I’m trying to build from scratch?</em></p>
 
-<p><img src="/img/mj.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/mj.png" alt="" /></p>
 
 <p>I asked myself this question out of frustration staring at a bustling Figma file full of logo sets that I spent a lot of time dreaming up, the typeface that I finally settled on after weeks of meaning-making to marry it up with this new direction, colour palettes, slogans etc - and here’s the egotistical thing that I know anyone reading this will scoff at, but let me make my case: the assets I was creating weren’t any worse than Apple or Nike - in places, I felt I was doing typography better than Nike, and, in fact, I was almost sure that if I had no idea who Nike or Apple were, that on the first encounter of my new logo alongside Nike and Apple’s, there’s a good chance that my logo was as good, if not better than both of theirs.</p>
 
@@ -183,7 +243,7 @@
 
 <p>In all of the branding books that I devoured during this process, Marty Neumeier came closest in The Brand Gap when he said “a brand is not what you say it is, it’s what they say it is”, which is true, but there is something even deeper going on. Branding, as far as my little interface designer brain can understand, consists largely of inferences that happen on a subconscious level from other people who encounter your brand.</p>
 
-<p><img src="/img/sj.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/sj.png" alt="" /></p>
 
 <p>You can give them all of the pieces: logos, ad campaigns, all of those assets I mentioned earlier and more, but the <em>rightness</em> of a brand sits solely in the subconscious of the people you’re trying to reach. So when people think about Nike and Apple - they’re not <strong><em>really</em></strong> thinking “just do it!”, “think different!”, “a geometrically-pleasing apple icon”, in fact, they’d struggle to tell you what they’re thinking about either of those brands because it’s happening subconsciously!</p>
 
@@ -207,19 +267,21 @@
 
 <p>Let the brand become what it becomes in the minds of the people who encounter it. To me, that makes more sense than anything I’ve encountered after burning through many hours reading about the subject. It’s an incredibly hand-wavy topic and I have a whole new level of respect for the people who are really good at this.</p>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2025/10/24/the-pursuit-of-effortless-ease.html"><h1 class="article-header">The Pursuit of Effortless Ease</h1></a>
-                  <p class="date"><time>
-                      
-                      October
-                      24th,
-                      2025
-                    </time></p>
-                  <p><em>This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was incredible.</em></p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2025/10/24/the-pursuit-of-effortless-ease.html"><h1>The Pursuit of Effortless Ease</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    October
+                    24th,
+                    2025
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><em>This is an attempt to throw words around an experience that I had months ago and I still struggle to articulate what it was and what it meant. But it was incredible.</em></p>
 
 <p>I hit a realisation (which I’ll get to in a moment) during the Christmas break of 2024. Christmas, to me, is the peak of the year. It’s what every month has been building towards, and it’s a time to just unwind with friends and family, and as I tend to do each year: reflect. Unfortunately, last Christmas I got sick from Christmas Eve through to New Year’s Day and it sucked me immediately out of the Christmas spirit into a really sluggish, yucky feeling that persisted for too long during my break.</p>
 
@@ -231,7 +293,7 @@
 
 <p>About a week later I was curled up on the sofa falling into and out of sleep. The kids were getting along with Christmas around me so I was half thinking about if I was ever going to feel normal and connected back into reality again and half thinking about the guilt of being present but not there for them.</p>
 
-<p><img src="/img/cam.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/cam.png" alt="" /></p>
 
 <p>And then, as if I was letting something finally slip off the last remaining bit of grip on the tips of my fingers: I let go of trying to get Jordan back. “It’s been over a week now, what’s the point? This is the new mode, I guess.”</p>
 
@@ -249,21 +311,23 @@
 
 <p>There was no wishing it to be good, or fear of it being bad, there was just how it is with no need to steer it towards something better or away from something worse. <em>That is the effortless ease of childhood being</em>, and I have been spending much of my time looking to return to that way ever since, even though the act of pursuing it is to get in the way of it.</p>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2025/02/22/moving-attention.html"><h1 class="article-header">Moving Attention and the Effortless Ease of Childhood Being</h1></a>
-                  <p class="date"><time>
-                      
-                      February
-                      22nd,
-                      2025
-                    </time></p>
-                  <p>I need to be upfront about a couple of things: the first is that <a href="https://x.com/Morphenius/status/1862836057278206400">Michael Smith’s thread on Letting Go</a> left such a huge impression on me in terms of being able to throw words around something unwordable which, in turn, made it more accessible to people and inspired me to do something similar and adjacent. The second is that, after years and years of on/off practicing meditation and reading Eastern philosophy, <u>I think that I’ve been going in the wrong direction due to a series of misunderstandings that I want to talk about here because it might be helpful for people similarly confused as to the utility of a lot of this stuff</u>.</p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2025/02/22/moving-attention.html"><h1>Moving Attention and the Effortless Ease of Childhood Being</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    February
+                    22nd,
+                    2025
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p>I need to be upfront about a couple of things: the first is that <a href="https://x.com/Morphenius/status/1862836057278206400">Michael Smith’s thread on Letting Go</a> left such a huge impression on me in terms of being able to throw words around something unwordable which, in turn, made it more accessible to people and inspired me to do something similar and adjacent. The second is that, after years and years of on/off practicing meditation and reading Eastern philosophy, <u>I think that I’ve been going in the wrong direction due to a series of misunderstandings that I want to talk about here because it might be helpful for people similarly confused as to the utility of a lot of this stuff</u>.</p>
 
-<p><img src="/img/koi.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/koi.png" alt="" /></p>
 
 <h2 id="what-do-they-mean-by-attention">What do they mean by “Attention”?</h2>
 
@@ -299,7 +363,7 @@
 
 <p>In short: focusing on the breath simply didn’t work for me. It doesn’t help that I’m a ridiculously shallow breather also. What has only recently clicked, and I could be colossally wrong but right in the placebo sense that it seems to work for me, is that <u>this flavour meditation is the practice of moving that ball of attention from being solely anchored on thinking (which can only ever ruminate backwards or project forwards, it can’t do “now”) and move it to anchor that is <em>nowing</em> like the breath</u>, or in my case, picking an anchor like the sensation of your hands.</p>
 
-<p><img src="/img/hands.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/hands.png" alt="" /></p>
 
 <h2 id="why-move-attention-elsewhere-why-not-stay-in-thought">Why Move Attention Elsewhere? Why Not Stay in Thought?</h2>
 
@@ -339,7 +403,7 @@
 
 <p>Flow always made sense to me experientially when I get lost in a task and lose a sense of identity in that I’m only focused on doing the thing at hand for the pure sake of doing the thing with no other agenda. Now that I have this ball of attention analogy to play with, I’m also able to connect the dots and see how the 99.5% of attention that wanted to roost up in my thinking brain because it was busy creating problems where there weren’t any moves elsewhere to attend to the task.</p>
 
-<p><img src="/img/flowing.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/flowing.png" alt="" /></p>
 
 <h2 id="reflections">Reflections</h2>
 
@@ -358,19 +422,21 @@
   </ol>
 </div>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2024/06/26/the-park-editor-made-me-do-it.html"><h1 class="article-header">The Park Editor Made Me Do It</h1></a>
-                  <p class="date"><time>
-                      
-                      June
-                      26th,
-                      2024
-                    </time></p>
-                  <p><img src="/img/park.png" alt="" /></p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2024/06/26/the-park-editor-made-me-do-it.html"><h1>The Park Editor Made Me Do It</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    June
+                    26th,
+                    2024
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><img loading="lazy" decoding="async" src="/img/park.png" alt="" /></p>
 
 <p>We tend to build a story out of past events to make sense of the present, with varying degrees of accuracy, but I’m almost certain that I can attribute my career path to the skatepark editor from Tony Hawk’s Pro Skater 2 on PC. This is my short ode to a game that I believe changed the course of my life.</p>
 
@@ -392,7 +458,7 @@
 
 <p>Then I wanted to share the map AND the texture pack with the world which meant that I needed to build my first website. Thankfully, the early web had Geocities - the tool that launched a million careers in the industry. I had no idea what I was doing at the time (which is still true in what I do today), and I had no idea that there was even a career path in making web things with digital tools.</p>
 
-<p><img src="/img/skater.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/skater.png" alt="" /></p>
 
 <p>Many people talk about how the Pro Skater series created paradigm shifts in terms of openness to different music genres, which it did for me too, but my shift looked like discovering an entirely new hobby, building upon new web design skills through tutorial sites like <a href="https://web.archive.org/web/20010210135632/http://www.pinoy7.com/psptutorials/pipe-joints.htm">Pinoy7</a><sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup> to try and replicate a lot of the wonderfully overly-skeuomorphic interfaces of the time period.</p>
 
@@ -420,7 +486,7 @@
 
 <p>What I’m trying to say is: I feel like I owe a lot to this game. There are probably even more subtle subconscious shifts induced by the game that I haven’t recognised yet, and I can’t say for certain that the developers intended all of this by design, but I can say with some degree of certainty that if I hadn’t played this game, I wouldn’t have ventured near Paint Shop Pro, then explored Photoshop for some additional power, or had any reason to create a website on Geocities and try to improve it for a small audience.</p>
 
-<p><img src="/img/ramp.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/ramp.png" alt="" /></p>
 
 <h3 id="bonus-a-few-of-my-favourite-levels">Bonus: A Few of My Favourite Levels</h3>
 
@@ -477,19 +543,21 @@ Even though this suffers all of the afforementioned problems with downhill level
   </ol>
 </div>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2024/05/30/digital-minimalism.html"><h1 class="article-header">Digital Minimalism</h1></a>
-                  <p class="date"><time>
-                      
-                      May
-                      30th,
-                      2024
-                    </time></p>
-                  <p><img src="/img/digital-min.png" alt="" /></p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2024/05/30/digital-minimalism.html"><h1>Digital Minimalism</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    May
+                    30th,
+                    2024
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><img loading="lazy" decoding="async" src="/img/digital-min.png" alt="" /></p>
 
 <p>My brother bought me a copy of Cal Newport’s book, <a href="https://calnewport.com/writing/#books">Digital Minimalism</a>, a few years ago—long before I realised it was an unexpected antidote to a nagging feeling that I’ve had for quite some time now: the feeling that the colours, vibrancy, and general aliveness of life and everything in it seemed brighter when I was younger.</p>
 
@@ -526,7 +594,7 @@ Even though this suffers all of the afforementioned problems with downhill level
 
 <p>During the first few weeks, I found myself reaching for my phone even when it wasn’t in my pocket, which really hammered home the fact that I had some unhealthy, unconscious addictive behaviours associated with my phone that I wasn’t fully aware of until I stopped using it. This happened a lot when I found myself waiting for something.</p>
 
-<p><img src="/img/separator-1.png" alt="" class="separator tree" /></p>
+<p><img loading="lazy" decoding="async" src="/img/separator-1.png" alt="" class="separator tree" /></p>
 
 <p>To remedy this particularly tricky habit, instead of trying to use willpower to stop the action, I bought a nice soft cover A6 notebook that fits neatly in my pocket. Now when I reach for my phone, I pull the notebook out instead and write. And I’ll shamefully admit, I have got significant mileage out of doing the judgey thing of looking at others in a waiting situation with their heads craned down and locked on their device—it gives me a little kick of feeling superior which further helps my integration. The books don’t tell you that part, and I shouldn’t have told you that part, but I’ll admit it here because it works for me and my fragile ego and it might help break the spell for you too.</p>
 
@@ -553,19 +621,21 @@ Even though this suffers all of the afforementioned problems with downhill level
   </ol>
 </div>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2023/02/25/the-illusory-internet.html"><h1 class="article-header">The Illusory Internet</h1></a>
-                  <p class="date"><time>
-                      
-                      February
-                      25th,
-                      2023
-                    </time></p>
-                  <p><img src="/img/internet.png" alt="" /></p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2023/02/25/the-illusory-internet.html"><h1>The Illusory Internet</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    February
+                    25th,
+                    2023
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><img loading="lazy" decoding="async" src="/img/internet.png" alt="" /></p>
 
 <p>I have been using Twitter less frequently than I used to, and now I find myself in a situation where I’m torn between not wanting to engage with the platform at all, and experiencing a sense of loss aversion that Twitter seems to evoke through its various psychological design levers it enjoys pulling (I have a hunch that they do an awful lot more than dopamine spiking through engagement buttons).</p>
 
@@ -613,7 +683,7 @@ Even though this suffers all of the afforementioned problems with downhill level
 
 <p>To summarise: consensus can be manufactured and propagated into the collective networked mind of social media, which will then proceed to reward those who echo the sentiment back into the network, reciting their predefined opinions.</p>
 
-<p><img src="/img/internet-2.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/internet-2.png" alt="" /></p>
 
 <p>I genuinely set out without the intention of talking about ChatGPT because everybody has it well covered. And we’ve done so well to get to this point in a piece like this without a clichéd nod to it, but we have to at this point, because no doubt you’ve drawn those conclusions already - the “oh dear God, what happens when we let that become part of this?” type of conclusion. It turns out, there is already a subreddit populated purely by ChatGPT both in terms of posts and replies to itself. The two things that worried me the most about that were learning that:</p>
 
@@ -659,19 +729,21 @@ Even though this suffers all of the afforementioned problems with downhill level
   </ol>
 </div>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2023/02/14/how-to-dismantle-a-creative-wall.html"><h1 class="article-header">How to Dismantle a Creative Wall</h1></a>
-                  <p class="date"><time>
-                      
-                      February
-                      14th,
-                      2023
-                    </time></p>
-                  <p>Zen and the Art of Motorcycle Maintenance by Robert M. Pirsig is one of those books, like Self-Renewal by John Gardner, where I come away from it receiving a completely different message from the author than most of the people I talk to about the piece.</p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2023/02/14/how-to-dismantle-a-creative-wall.html"><h1>How to Dismantle a Creative Wall</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    February
+                    14th,
+                    2023
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p>Zen and the Art of Motorcycle Maintenance by Robert M. Pirsig is one of those books, like Self-Renewal by John Gardner, where I come away from it receiving a completely different message from the author than most of the people I talk to about the piece.</p>
 
 <p>The centrepiece of the book, for me, happens around a relatively obscure passage around the halfway point of the book where Pirsig’s character, Phaedrus, grows increasingly agitated with one of his students who was struggling to complete a 500 word assignment about the United States.</p>
 
@@ -686,7 +758,7 @@ Even though this suffers all of the afforementioned problems with downhill level
 <p>“Narrow it down to the front of one building on the main street of Bozeman. The Opera House. Start with the upper left-hand brick.”
 The student returned to the next class looking shellshocked as she handed in a five thousand word essay.</p>
 
-<p><img src="/img/brick.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/brick.png" alt="" /></p>
 
 <h2 id="pirsigs-brick">Pirsig’s Brick</h2>
 
@@ -720,19 +792,21 @@ The student returned to the next class looking shellshocked as she handed in a f
 
 <p>I have come to learn over time that most of the art of staying in creative flow is just getting obstacles out of the way to let the process unfold on its own. Robert M. Pirsig has provided us with an incredibly effective tool for not only removing these obstacles, but one that also has the added benefit of opening up new ways of thinking and looking at things deeply in the abyss with the intention of bringing new value and insights up to the surface.</p>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2022/09/19/working-backwards-from-magic.html"><h1 class="article-header">Working Backwards from Magic</h1></a>
-                  <p class="date"><time>
-                      
-                      September
-                      19th,
-                      2022
-                    </time></p>
-                  <p><img src="/img/wbfm.png" alt="" /></p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2022/09/19/working-backwards-from-magic.html"><h1>Working Backwards from Magic</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    September
+                    19th,
+                    2022
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><img loading="lazy" decoding="async" src="/img/wbfm.png" alt="" /></p>
 
 <p>I have wanted to write about working backwards from magic for quite a while now, partially from a place of laying claim to the idea as <a href="https://twitter.com/jordanmoore/status/1480897225333133317?s=20&amp;t=Gtc62GVa9EhQ302FHzA0LA">some smart minds are taking note of the idea</a>, but I didn’t want to rush out a half-baked take on a concept that I truly believe has the power to change the world.</p>
 
@@ -762,7 +836,7 @@ The student returned to the next class looking shellshocked as she handed in a f
 
 <p>By moving all of the limitations out of the way (current understanding of how taxis work, technical limitations, society’s expectations of what a taxi does), Uber was able to create something new and of significantly greater value than the existing solutions to the problem.</p>
 
-<p><img src="/img/taxi.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/taxi.png" alt="" /></p>
 
 <p>The world is full of secrets like this left to discover. We’re lucky we are in software because most of the hardware secrets have been discovered. The web is just getting started and there are millions of life-changing ideas in waiting.</p>
 
@@ -822,19 +896,21 @@ The student returned to the next class looking shellshocked as she handed in a f
 
 <p>I have also started to become comfortable with the idea that “it’ll never work” is a good indication that I’m on the right track towards creating new value. “It’ll never work” simply means that it doesn’t exist (yet) and you’re firmly in working backwards from magic territory. Your possibility space is infinitely bigger.</p>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2020/02/07/intentional-and-emergent-design-systems-ii-copy.html"><h1 class="article-header">Intentional and Emergent Design Systems II</h1></a>
-                  <p class="date"><time>
-                      
-                      February
-                      7th,
-                      2020
-                    </time></p>
-                  <p><img src="/img/intentional-2.png" alt="" /></p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2020/02/07/intentional-and-emergent-design-systems-ii-copy.html"><h1>Intentional and Emergent Design Systems II</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    February
+                    7th,
+                    2020
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><img loading="lazy" decoding="async" src="/img/intentional-2.png" alt="" /></p>
 
 <p>I believe Robin Rendle’s <a href="https://www.robinrendle.com/essays/systems-mistakes-and-the-sea">Systems, Mistakes, and the Sea</a> was a catalyst for several enjoyable articles on design systems since the beginning of the year. Notably Jeremy Keith’s <a href="https://adactio.com/journal/16342">Web standards, dictionaries, and design systems</a>, Frank Chimero’s <a href="https://frankchimero.com/blog/2020/gardening-vs-architecture/">Gardening vs Architecture</a>, a subsequent, deeper dive in Jeremy’s <a href="https://adactio.com/journal/16369">Architects, gardeners, and design systems</a>, and Dave Rupert’s <a href="https://daverupert.com/2020/01/the-web-is-industrialized-and-i-helped-industrialize-it/">The Web is Industrialized and I helped industrialize it</a>.</p>
 
@@ -864,7 +940,7 @@ The student returned to the next class looking shellshocked as she handed in a f
 
 <p>Although not a like-for-like comparison, it’s interesting to see that the same voices who would bemoan libraries such as jQuery and Bootstrap - two libraries full to the brim of conjectural bloat - haven’t noticed the hypocrisy in advocating for design system first approaches before building up to more complex components. The same voices who evangelise for accessibility damning jQuery for adverse effects on performance and page weight are happy to tax users for a speculative design system<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup>.</p>
 
-<p><img src="/img/intentional-3.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/intentional-3.png" alt="" /></p>
 
 <p>In contrast, emergent design systems require only accepting evidence-based patterns and components into its system. It flips everything on its head asking the parts to prove themselves to be replicable and have sufficient utility. They need <a href="https://frankchimero.com/blog/2020/gardening-vs-architecture/">the gardeners Frank Chimero alluded to</a>.</p>
 
@@ -923,7 +999,7 @@ The student returned to the next class looking shellshocked as she handed in a f
 
 <p><strong>Do design systems limit creativity?</strong> The answer rests on what type of system you subscribe to.</p>
 
-<p><img src="/img/intentional-4.png" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/intentional-4.png" alt="" /></p>
 
 <p>The worst incarnation of a design system designs designers out of the picture. If I were building an AI tool to displace designers, I’d point them towards an all-encompassing, intentional design system. I fear that we’re blindly running towards automation and we’re giving the algorithms the template our jobs. It’s not hard to imagine a world where No Code technology complements No Design. By contrast, the best incarnation of a design system leaves room for creativity, invention, the <strong>human</strong> elements.</p>
 
@@ -965,19 +1041,21 @@ The student returned to the next class looking shellshocked as she handed in a f
   </ol>
 </div>
 
-                </div>
-              </article>
-          
-              <article>  
-                <div class="article-content">
-                  <a class="post-link" href="/2019/07/30/intentional-and-emergent-design-systems.html"><h1 class="article-header">Intentional and Emergent Design Systems</h1></a>
-                  <p class="date"><time>
-                      
-                      July
-                      30th,
-                      2019
-                    </time></p>
-                  <p>There are two competing approaches in designing design systems. I’m going to call these approaches intentional design systems and emergent design systems to create a clear distinction between both.</p>
+            </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2019/07/30/intentional-and-emergent-design-systems.html"><h1>Intentional and Emergent Design Systems</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    July
+                    30th,
+                    2019
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p>There are two competing approaches in designing design systems. I’m going to call these approaches intentional design systems and emergent design systems to create a clear distinction between both.</p>
 
 <h3 id="an-intentional-design-system">An intentional design system</h3>
 
@@ -986,13 +1064,13 @@ The student returned to the next class looking shellshocked as she handed in a f
 <p>I have a few concerns with this way of working with design systems. Front-loading design and/or build with the pieces you believe you’ll eventually need to arrive at a solution creates a limited set of outcomes. Any attempt to create more pieces in anticipation of generating a greater number of outcomes results in conjectural bloat – a cost offset to the user paid for in unnecessary data and time.</p>
 
 <!-- <figure>
-    <img src="https://jordanm.co.uk/img/intentionalds.jpg">
+    <img loading="lazy" decoding="async" src="http://localhost:4100/img/intentionalds.jpg">
     <figcaption>Simplified flow of an intentional design system (building blocks first)</figcaption>
 </figure> -->
 
 <p>Assuming the pieces will arrange themselves into answers means that you begin by painting yourself into a corner with something yet to prove its worth. This variety of design systems thinking usually finds its authors and gatekeepers consulting with the system over answers rather than thinking from first principles. Intentional design system advocates focus primarily on the what and how rather than the why.</p>
 
-<p><img src="/img/Gospers_glider_gun.gif" alt="" /></p>
+<p><img loading="lazy" decoding="async" src="/img/Gospers_glider_gun.gif" alt="" /></p>
 
 <h3 id="an-emergent-design-system">An emergent design system</h3>
 
@@ -1001,7 +1079,7 @@ The student returned to the next class looking shellshocked as she handed in a f
 <p>This approach is much closer to the user needs end of the scale by beginning with creative solutions before deriving patterns and systems (i.e the system emerges from real, coded scenarios).</p>
 
 <!-- <figure>
-    <img src="https://jordanm.co.uk/img/emergentds.jpg">
+    <img loading="lazy" decoding="async" src="http://localhost:4100/img/emergentds.jpg">
     <figcaption>Simplified flow of an emergent design system (solution first, derive systems)</figcaption>
 </figure> -->
 
@@ -1011,50 +1089,197 @@ The student returned to the next class looking shellshocked as she handed in a f
 
 <p>Waiting for systems to emerge, through a continuous process of building and deconstructing, goes some way towards remedying the assumptions of the alternative technique.</p>
 
-                </div>
-              </article>
-          
-    
-      <!-- /.container -->
-    </div>
-  </div>
-
-
-  
-<section>
-    <footer>
-        <div class="container">
-
-
-            <div class="footer-col copyright">
-                <p><span>&copy; Jordan Moore 2025</span></p>
             </div>
+        </article>
+    
+        <article class="jm-post">
+            <header class="jm-post__header">
+                <a class="post-link" href="/2019/04/13/idea-friction.html"><h1>Idea Friction</h1></a>
+                <p class="jm-post__date"><time>
+                    
+                    April
+                    13th,
+                    2019
+                </time></p>
+            </header>
+            <div class="jm-post__content article-content">
+                <p><span class="small-caps">Noun</span> <em>The time between idea cogitation in the mind to manifestation in a sharable form.</em></p>
 
-            <nav>
-                <ul>
-                    <!-- <li><a href="#start" >&larr; Start</a></li> -->
-                    <!-- <li><a href="/bookshelf" >Bookshelf</a></li> -->
-                    <!-- <li><a href="/lab" >Projects</a></li> -->
-                    <li><a href="/now" >Now</a></li>
-                    <li><a href="https://www.x.com/jordanmoore">@jordanmoore</a></li>
-                    <!-- <li><a href="https://jordanmoore.substack.com/" class="substack-link">Substack</a></li> -->
-                    <li><a href="https://jordanm.co.uk/feed.xml" class="-rss nav-mb-hide"><i class="ico-rss"></i> Subscribe</a></li>
-                </ul>
-            </nav>
-        </div>
+<p>One of the biggest challenges in any creative endeavour is manifesting ideas as close to the speed they form in the mind as possible. Ideas tend to have a half-life in that the longer we hold on to them without expressing or capturing them, the more fragmented they become from the original concept.</p>
+
+<p>In general, the faster you can express and capture ideas, the more they stay true and intact. Therefore, verbalising your ideas is the fastest route to expressing and capturing them. It’s the current benchmark.</p>
+
+<p>Writing down ideas, whether by pen or by typing, increases idea friction but enjoys the retrieval benefit of finding them again at a later point in time. Sketching, drawing or visualising through design tools has a much greater rate of idea friction but enjoys the benefit of higher fidelity than other methods.</p>
+
+<p>Idea friction is especially true of any <strong>collaborative</strong> endeavour where you have an exchange of ideas. If the ideas are being discussed verbally you need to bank your idea, wait your turn, listen and understand ideas from other parties, contribute, notice how it affects your idea, then communicate.</p>
+
+<p>It is therefore desirable where possible to reduce idea friction by shortening the time between idea conception internally and manifestation externally so ideas can be captured and acted upon.</p>
+
+            </div>
+        </article>
+    
+
+    <footer class="jm-footer">
+        <p>&copy; Jordan Moore 2026</p>
     </footer>
-</section>
-<script type='text/javascript' src='//ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js?ver=1.3.2'></script>
-<script type='text/javascript' src='//cdnjs.cloudflare.com/ajax/libs/jquery-mousewheel/3.1.13/jquery.mousewheel.min.js'></script>
-<script>
-$(document).ready(function() {
-$('html, body, *').mousewheel(function(e, delta) {
-this.scrollLeft -= (delta);
-e.preventDefault();
-});
-});
+</main>
 
+
+  <script>
+(function () {
+  var root = document.documentElement;
+
+  // --- Sounds -------------------------------------------------------------
+  // Cuelume cues (synthesized, MIT — see /js/cuelume/LICENSE), lazy-loaded
+  // on first use: "select" for outfit detents, "toggle" for the theme.
+  var cueLib = null;
+  function playCue(name) {
+    if (cueLib) {
+      cueLib.play(name);
+      return;
+    }
+    import('/js/cuelume/index.js').then(function (m) {
+      cueLib = m;
+      m.unlock();
+      m.play(name);
+    }).catch(function () {});
+  }
+
+  // --- Theme toggle -------------------------------------------------------
+  // Light is the default for everyone; the choice made here is remembered.
+  var toggle = document.querySelector('.jm-theme');
+
+  function applyTheme(theme) {
+    root.dataset.theme = theme;
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', String(theme === 'dark'));
+      toggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+  }
+  applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
+
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      playCue('toggle');
+      applyTheme(next);
+      try { localStorage.setItem('jm-theme', next); } catch (e) {}
+    });
+  }
+  // --- Back to top --------------------------------------------------------
+  var backToTop = document.querySelector('[data-back-to-top]');
+  if (backToTop) {
+    backToTop.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // --- Wardrobe: outfit cycling on the portrait ---------------------------
+  var art = document.querySelector('.figure-art');
+  var portrait = document.getElementById('jm-portrait');
+  if (!art || !portrait) return;
+
+  var base = '/img/wardrobe/';
+  var looks = [
+    { id: 'hoodie', name: 'charcoal hoodie' },
+    { id: 'suit', name: 'dishevelled suit' },
+    { id: 'blur', name: 'vintage Blur tee' },
+    { id: 'united', name: 'Manchester United kit' },
+    { id: 'christmas', name: 'Christmas jumper' }
+  ];
+  // The chosen outfit follows you between pages.
+  var selection = 0;
+  try { selection = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}
+  if (selection < 0 || selection >= looks.length) selection = 0;
+
+  function srcFor(look, theme) {
+    return base + look.id + (theme === 'dark' ? '-night' : '') + '.webp';
+  }
+
+  // Fetch AND decode each variant before it is ever shown, so swapping the
+  // portrait's src is seamless — never a blink while the next look loads.
+  var decodeCache = {};
+  function ensureDecoded(src) {
+    if (!decodeCache[src]) {
+      var img = new Image();
+      img.src = src;
+      var done = img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      decodeCache[src] = { img: img, done: done };
+    }
+    return decodeCache[src].done;
+  }
+  function preloadTheme(theme) {
+    looks.forEach(function (look) {
+      ensureDecoded(srcFor(look, theme));
+    });
+  }
+
+  var swapToken = 0;
+  function updatePortrait() {
+    var src = srcFor(looks[selection], root.dataset.theme);
+    var alt = 'Jordan Moore wearing the ' + looks[selection].name;
+    var token = ++swapToken;
+    ensureDecoded(src).then(function () {
+      if (token !== swapToken) return;
+      portrait.src = src;
+      portrait.alt = alt;
+    });
+  }
+
+  function stepOutfit(direction) {
+    playCue('select');
+    selection = (selection + direction + looks.length) % looks.length;
+    try { localStorage.setItem('jm-outfit', String(selection)); } catch (e) {}
+    updatePortrait();
+    // The other lighting variant may be one toggle away.
+    preloadTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+  }
+
+  // Sync the portrait with the theme on load (a dark-mode refresh must
+  // show the night variant immediately), then warm the current theme's
+  // set once the page is idle.
+  updatePortrait();
+  (window.requestIdleCallback || window.setTimeout)(function () {
+    preloadTheme(root.dataset.theme);
+  });
+
+  art.querySelectorAll('.outfit-step').forEach(function (button) {
+    button.addEventListener('click', function () {
+      stepOutfit(Number(button.dataset.step));
+    });
+  });
+  art.addEventListener('pointerenter', function () {
+    preloadTheme(root.dataset.theme);
+  });
+
+  // On the narrow layout the arrows are hidden and the small portrait
+  // itself is the control: a tap cycles to the next outfit.
+  var compact = window.matchMedia('(max-width: 1099px)');
+  art.addEventListener('click', function (e) {
+    if (e.target.closest('.outfit-step')) return;
+    if (!compact.matches) return;
+    stepOutfit(1);
+  });
+
+  // Up/down keys cycle outfits, but only while the portrait or its
+  // controls have focus, so the rest of the page keeps normal scrolling.
+  art.addEventListener('keydown', function (e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      stepOutfit(e.key === 'ArrowUp' ? -1 : 1);
+    }
+  });
+
+  // Keep the portrait's lighting in step with the theme.
+  new MutationObserver(function () {
+    updatePortrait();
+    preloadTheme(root.dataset.theme);
+  }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+})();
 </script>
+<script defer src="/wardrobe/wardrobe-egg.js"></script>
 
   <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-46278682-2"></script>
