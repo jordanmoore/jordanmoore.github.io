@@ -5,13 +5,18 @@
 <body class="homepage" id="top">
   <script>
     (function () {
-      // Light by default for everyone; dark only once chosen here.
       try {
         var saved = localStorage.getItem('jm-theme');
         document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
       } catch (e) {
         document.documentElement.dataset.theme = 'light';
       }
+      {%- if page.url == "/" or page.url == "/index.html" %}
+      try {
+        if (sessionStorage.getItem('jm-home-seen')) document.documentElement.dataset.returning = '';
+        else sessionStorage.setItem('jm-home-seen', '1');
+      } catch (e) {}
+      {%- endif %}
     })();
   </script>
 

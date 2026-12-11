@@ -28,7 +28,7 @@ layout: homepage
         <h2 class="jm-writing-heading">Writing</h2>
         <ul class="jm-writing">
             {% for post in site.posts %}
-            <li>
+            <li style="--i: {{ forloop.index0 }}">
                 <a href="{{ post.url | prepend: site.baseurl }}">
                     <span class="jm-writing__title">{{ post.title }}</span>
                     <time class="jm-writing__date">{{ post.date | date: "%b %Y" }}</time>

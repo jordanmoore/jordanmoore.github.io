@@ -1,3 +1,4 @@
+<div class="jm-tint"></div>
 <header class="jm-header">
     <nav class="jm-nav" aria-label="Site">
         <a href="/">Home</a>
@@ -23,15 +24,11 @@
     </div>
 </aside>
 <script>
-    // The remembered outfit and lighting must show from the first paint,
-    // not only after the wardrobe script catches up.
     (function () {
         var p = document.getElementById('jm-portrait');
         if (!p) return;
         var ids = ['hoodie', 'suit', 'blur', 'united', 'beach'];
         var names = ['charcoal hoodie', 'dishevelled suit', 'vintage Blur tee', 'Manchester United kit', 'Hawaiian shirt'];
-        // December only, ahead of the Hawaiian shirt; must match the
-        // wardrobe list in home-footer.html.
         if (new Date().getMonth() === 11) { ids.splice(4, 0, 'christmas'); names.splice(4, 0, 'Christmas jumper'); }
         var i = 0;
         try { i = parseInt(localStorage.getItem('jm-outfit'), 10) || 0; } catch (e) {}

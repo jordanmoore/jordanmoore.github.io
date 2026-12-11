@@ -1,15 +1,11 @@
 ---
 ---
 
-// Web fonts are loaded via <link> tags in _includes/head.html so they
-// download in parallel with this stylesheet instead of chaining after it.
-
 @import "variables";
 @import "typography";
 @import "bookshelf";
 @import "headerfooter";
 
-// Global Styles
 * {
     box-sizing: border-box;
 }
@@ -49,7 +45,6 @@ img {
     height: auto;
 }
 
-// Utility Classes
 .textAlign-center {
     text-align: center;
 }
@@ -68,7 +63,6 @@ img {
     padding: 0;
 }
 
-// Container Styles
 .container {
     max-width: 907px;
     margin-left: auto;
@@ -88,7 +82,6 @@ img {
     }
 }
 
-// Header and Navigation Styles
 header {
     margin-bottom: 3.2em;
     width: 100%;
@@ -101,7 +94,6 @@ header {
     }
 }
 
-// Button Styles
 .button {
     background: $red;
     background-image: linear-gradient(179deg, $red 0%, $dark-red 100%);
@@ -626,7 +618,7 @@ img.separator {
                 to bottom,
                 $dark-20,
                 transparent
-            ); /* Gradient background */
+            );
             pointer-events: none;
             z-index: 1;
         }
@@ -744,15 +736,7 @@ img.separator {
     }
 }
 
-// ---------------------------------------------------------------------------
-// Homepage: continuous vertical scroll with a fixed gradient header, dark
-// mode, and the wardrobe portrait in the left margin. Layout, typography,
-// colours and letter-spacing come from the Figma reference (576px column
-// centred in the viewport; Inter Variable throughout).
-// ---------------------------------------------------------------------------
-
 body.homepage {
-    // Theme
     --paper: #ffffff;
     --ink: #131213;
     --ink-40: rgba(19, 18, 19, 0.4);
@@ -769,8 +753,6 @@ body.homepage {
     font-family: "InterVariable", "Inter var", "Inter", -apple-system,
         BlinkMacSystemFont, sans-serif;
     font-optical-sizing: auto;
-    // The old horizontal design set these globally; the homepage is a
-    // normal vertical page again.
     white-space: normal;
     overflow-x: hidden;
 }
@@ -789,13 +771,12 @@ html[data-theme="dark"] body.homepage {
 }
 
 body.homepage {
-    // Fixed header: fades the page out beneath it as you scroll.
     .jm-header {
+        --overhang: 120vh;
         position: fixed;
-        top: 0;
+        top: calc(-1 * var(--overhang));
         left: 0;
         right: 0;
-        // Reset the site-wide header { width: 100%; max-width } rule.
         width: auto;
         max-width: none;
         margin: 0;
@@ -804,18 +785,15 @@ body.homepage {
         align-items: center;
         justify-content: space-between;
         gap: 26px;
-        padding: 25px max(20px, calc(50vw - 288px)) 30px;
+        padding: calc(var(--overhang) + 25px) max(20px, calc(50vw - 288px)) 30px;
         pointer-events: none;
 
-        // The fade: a tall paper-coloured sheet hanging above the window,
-        // solid behind the nav, fading out evenly along its bottom edge so
-        // scrolled text slips under at the same rate across the full width.
         &::before {
             content: "";
             position: absolute;
             z-index: -1;
             left: 50%;
-            top: -400px;
+            top: calc(var(--overhang) - 400px);
             transform: translateX(-50%);
             width: 100vw;
             height: 500px;
@@ -827,6 +805,17 @@ body.homepage {
         }
     }
 
+    .jm-tint {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 12px;
+        z-index: 11;
+        background-color: var(--paper);
+        pointer-events: none;
+    }
+
     .jm-nav {
         display: flex;
         align-items: center;
@@ -834,7 +823,6 @@ body.homepage {
         font-size: 12px;
         font-weight: 400;
         line-height: 1.5;
-        // Reset the site-wide nav { color: $white; text-align: right } rule.
         color: var(--ink);
         text-align: left;
 
@@ -850,8 +838,6 @@ body.homepage {
         }
     }
 
-    // Dark mode switch, sized from the Figma reference (25 x 15 track,
-    // 11px knob).
     .jm-theme {
         flex: 0 0 auto;
         width: 25px;
@@ -886,22 +872,14 @@ body.homepage {
         transform: translateX(10px);
     }
 
-    // The wardrobe portrait, fixed in the left margin. The margin is capped
-    // at the Figma frame's 576px, so on very wide windows the figure stays
-    // locked beside the column instead of drifting towards the window edge.
     .jm-figure {
         position: fixed;
         left: max(0px, calc(50vw - 864px));
-        // The top of the head tracks the first headline (feed text starts at
-        // 35vh; Figma puts the head at 32.5vh). The artwork canvas has 24px
-        // of air above the head at its 1312px height, subtracted here.
         top: calc(32.5vh - var(--art-w) * 24 / 690);
         width: min(calc(50vw - 288px), 576px);
         display: flex;
         flex-direction: column;
         align-items: center;
-        // Proportions from the Figma reference's second pass: the figure
-        // sits ~18% smaller and a touch lower.
         --art-w: min(
             calc(min(calc(50vw - 288px), 576px) * 0.53),
             calc(46vh * 690 / 1312),
@@ -955,7 +933,6 @@ body.homepage {
         }
     }
 
-    // Arrows appear on hover or focus; touch users see them immediately.
     @media (hover: hover) and (pointer: fine) {
         .figure-art:not(:hover):not(:has(:focus-visible)) .outfit-step {
             opacity: 0;
@@ -965,8 +942,6 @@ body.homepage {
 
     .jm-figure__caption {
         width: var(--art-w);
-        // The name's left edge lines up with the front leg of the figure
-        // (x=195 of the 690-wide artwork), at any size.
         padding-left: calc(var(--art-w) * 0.283);
         margin-top: 17px;
     }
@@ -985,8 +960,6 @@ body.homepage {
         margin: -1px 0 0;
     }
 
-    // The legacy Now page rules push the content 5.2em down; here the
-    // date lines up with where body text starts on the homepage.
     .jm-post__content.now-content {
         margin-top: 0;
         padding-bottom: 0;
@@ -1007,13 +980,10 @@ body.homepage {
         border-radius: 38px;
     }
 
-    // The latest post's hook sits closer to the rule than full feed
-    // posts sit to each other.
     .jm-post.jm-post--hook {
         margin-bottom: 48px;
     }
 
-    // The divider between the latest post's hook and the writing index.
     .jm-rule {
         border: 0;
         border-top: 1px solid var(--track);
@@ -1053,8 +1023,6 @@ body.homepage {
         overflow: hidden;
     }
 
-    // The homepage writing index: quiet title and date rows under the
-    // latest post, no bio paragraph anywhere.
     .jm-writing-heading {
         font-size: 16px;
         font-weight: 500;
@@ -1068,12 +1036,26 @@ body.homepage {
     }
 
     .jm-writing {
+        --spread: 300ms;
+        --drop: 6px;
         list-style: none;
         margin: 0;
         padding: 0;
 
         li {
             margin: 0 0 14px;
+
+            html:not([data-returning]) & {
+                @media (prefers-reduced-motion: no-preference) {
+                    --t: calc(min(var(--i, 0), 8) / 8);
+                    animation: jm-drop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+                    animation-delay: calc(var(--spread) * var(--t) * (2 - var(--t)));
+                }
+
+                @media (prefers-reduced-motion: reduce) {
+                    animation: jm-fade 0.2s ease;
+                }
+            }
         }
 
         a {
@@ -1108,8 +1090,6 @@ body.homepage {
         }
     }
 
-    // The 404 page (Figma 96-297): no portrait sidebar, giant numerals
-    // with me sitting glumly at their feet.
     .jm-404 {
         min-height: 100vh;
         display: flex;
@@ -1121,7 +1101,6 @@ body.homepage {
 
         .jm-404__hero {
             position: relative;
-            // 404px at the Figma frame width, shrinking with the window.
             font-size: clamp(96px, 30vw, 404px);
         }
 
@@ -1129,7 +1108,6 @@ body.homepage {
             font-size: 1em;
             font-weight: 900;
             line-height: 1.5;
-            // -36.36px over 404px in the Figma text.
             letter-spacing: -0.09em;
             color: var(--ink);
             margin: 0;
@@ -1141,7 +1119,6 @@ body.homepage {
             left: 50%;
             bottom: 0.025em;
             transform: translateX(-50%);
-            // 277px wide against the 404px numerals.
             width: 0.686em;
             height: auto;
         }
@@ -1160,11 +1137,7 @@ body.homepage {
         display: none;
     }
 
-    // The Lab list: thumbnail left, title and description right.
     .lab-list {
-        // A hard-edged box reads higher than text at the same y (text
-        // carries ~4px of leading above its cap), so the first tile
-        // drops 4px to sit on the same optical line.
         padding-top: 4px;
 
         .lab-item {
@@ -1178,8 +1151,6 @@ body.homepage {
                 color: var(--link);
             }
 
-            // Like the dark mode switch's hover hint, a touch stronger
-            // (+8%) since the thumbnails are bigger.
             &:hover .lab-item__thumb {
                 border-color: var(--track-hover-strong);
             }
@@ -1188,10 +1159,7 @@ body.homepage {
         .lab-item__thumb {
             flex: 0 0 148px;
             width: 148px;
-            // The ratio of the Figma-exported tiles (166 x 101).
             aspect-ratio: 166 / 101;
-            // Border values hand-picked in Figma (--track is
-            // rgba(19, 18, 19, 0.1) in light mode).
             border: 1px solid var(--track);
             border-radius: 6px;
             overflow: hidden;
@@ -1215,7 +1183,6 @@ body.homepage {
             margin: 2px 0 -1px;
         }
 
-        // Section heading after the hr, a step below the 22px page h1.
         .lab-section__heading {
             font-size: 16px;
             font-weight: 500;
@@ -1231,8 +1198,6 @@ body.homepage {
             margin: 0 0 24px;
         }
 
-        // The old nav pill treatment, sized up a touch to sit beside
-        // the 14px item titles.
         .lab-item__badge {
             display: inline-block;
             vertical-align: 1px;
@@ -1254,7 +1219,6 @@ body.homepage {
         }
     }
 
-    // The feed: a single centred 576px column.
     .jm-feed {
         max-width: calc(576px + 40px);
         margin: 0 auto;
@@ -1352,7 +1316,6 @@ body.homepage {
             border-left: 1px solid var(--line);
         }
 
-        // Now-page furniture, restyled to match the feed.
         .date-tag {
             color: var(--ink);
             opacity: 0.4;
@@ -1365,7 +1328,6 @@ body.homepage {
             border-top: 1px solid var(--track);
             margin: 48px 0;
 
-            // The site-wide hr adds a "• • •" ornament; here the line alone.
             &:after {
                 display: none;
             }
@@ -1405,12 +1367,10 @@ html[data-theme="dark"] body.homepage .figure-art::before {
     );
 }
 
-// Narrow screens: the portrait joins the flow above the feed.
 @media (max-width: 1099px) {
     body.homepage {
-        // Header and byline share the feed's centred 576px column.
         .jm-header {
-            padding: 16px max(20px, calc(50vw - 288px)) 24px;
+            padding: calc(var(--overhang) + 16px) max(20px, calc(50vw - 288px)) 24px;
             gap: 16px;
         }
 
@@ -1419,8 +1379,6 @@ html[data-theme="dark"] body.homepage .figure-art::before {
             flex-wrap: wrap;
         }
 
-        // Compact byline row (per the Figma mobile node): a tiny portrait
-        // beside the name; tapping the portrait cycles the outfits.
         .jm-figure {
             position: static;
             transform: none;
@@ -1440,8 +1398,6 @@ html[data-theme="dark"] body.homepage .figure-art::before {
             -webkit-tap-highlight-color: transparent;
         }
 
-        // The arrows stay for keyboard and assistive tech, but visually
-        // the tap target is the portrait itself.
         .outfit-step {
             position: absolute;
             width: 1px;
@@ -1464,8 +1420,6 @@ html[data-theme="dark"] body.homepage .figure-art::before {
     }
 }
 
-// Phones: shorter nav labels ("Top", "Soon"), tighter gaps and no divider
-// so the whole menu fits one row.
 @media (max-width: 599px) {
     body.homepage {
         .jm-header {
@@ -1554,4 +1508,17 @@ footer {
     color: white;
     font-size: 1.2em;
     font-weight: 600;
+}
+
+@keyframes jm-drop-in {
+    from {
+        opacity: 0;
+        transform: translateY(calc(-1 * var(--drop)));
+    }
+}
+
+@keyframes jm-fade {
+    from {
+        opacity: 0;
+    }
 }
