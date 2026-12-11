@@ -746,6 +746,7 @@ body.homepage {
     --track-hover-strong: rgba(19, 18, 19, 0.18);
     --hairline: rgba(19, 18, 19, 0.16);
     --track: rgba(19, 18, 19, 0.1);
+    --key-fill: rgba(19, 18, 19, 0.05);
     --link: #ef0300;
 
     background: var(--paper);
@@ -767,6 +768,7 @@ html[data-theme="dark"] body.homepage {
     --track-hover-strong: rgba(228, 230, 233, 0.22);
     --hairline: rgba(228, 230, 233, 0.25);
     --track: rgba(228, 230, 233, 0.14);
+    --key-fill: rgba(228, 230, 233, 0.07);
     --link: #ff7a73;
 }
 
@@ -1216,6 +1218,33 @@ body.homepage {
             font-size: 13px;
             line-height: 1.5;
             color: var(--ink-40);
+        }
+
+        .lab-keys {
+            display: inline-flex;
+            gap: 2px;
+            margin-left: 1px;
+            vertical-align: 1px;
+            white-space: nowrap;
+
+            kbd {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 16px;
+                height: 16px;
+                padding: 0 4px;
+                border: 1px solid var(--track);
+                border-radius: 4px;
+                box-shadow: 0 0.5px 0 var(--track);
+                background: var(--key-fill);
+                color: var(--ink-50);
+                font-family: inherit;
+                font-size: 10px;
+                font-weight: 500;
+                line-height: 1;
+                letter-spacing: 0.1px;
+            }
         }
     }
 
