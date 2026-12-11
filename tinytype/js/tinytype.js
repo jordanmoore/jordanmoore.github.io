@@ -1,4 +1,3 @@
-/* tinytype — renders data/fonts.json and checks which fonts this device has. */
 (async function () {
   'use strict';
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -25,17 +24,15 @@
   const byName = Object.fromEntries(fonts.map(f => [f.name, f]));
   const scripts = data.scripts || {};
 
-  // ---- Theme switch: follows the system until clicked ---------------------
   const themeBtn = $('#theme');
   themeBtn.addEventListener('click', () => {
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     const current = document.documentElement.dataset.theme || (dark ? 'dark' : 'light');
     const next = current === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+    try { localStorage.setItem('theme', next); } catch (e) {}
   });
 
-  // ---- Which platform is this? -------------------------------------------
   const here = detectPlatform();
   function detectPlatform() {
     const ua = navigator.userAgent;
@@ -52,12 +49,11 @@
     $(`th[data-platform="${here}"]`).classList.add('mine');
   }
 
-  // ---- Is a font on this device? -----------------------------------------
   const ctx = document.createElement('canvas').getContext('2d');
   const baseWidths = {};
   function width(family, text) { ctx.font = `72px ${family}`; return ctx.measureText(text).width; }
   function probe(font) {
-    if (font.style === 'emoji') return null; // every platform substitutes its own emoji
+    if (font.style === 'emoji') return null;
     const text = sampleFor(font);
     const q = `"${font.name.replace(/"/g, '')}"`;
     for (const g of ['monospace', 'serif', 'sans-serif']) {
@@ -76,7 +72,6 @@
   }
   const quote = f => /^[a-zA-Z-]+$/.test(f) ? f : `"${f}"`;
 
-  // ---- The table ----------------------------------------------------------
   const tbody = $('#rows');
   const rowOf = {};
   for (const f of fonts) {
@@ -117,7 +112,6 @@
     tr.dataset.here = has ? 'yes' : 'no';
     cell.innerHTML = has ? `<span class="yes here" role="img" aria-label="On this device"></span>` : `<span class="visually-hidden">Not found</span>`;
   }
-  // Probe in slices so the page stays responsive on slow devices.
   let i = 0;
   (function slice() {
     const end = Math.min(i + 40, fonts.length);
@@ -125,7 +119,6 @@
     if (i < fonts.length) requestAnimationFrame(slice);
   })();
 
-  // Chromium can list installed fonts exactly, with permission.
   if ('queryLocalFonts' in window) {
     const btn = $('#exact');
     btn.hidden = false;
@@ -142,12 +135,10 @@
     });
   }
 
-  // ---- Filters ------------------------------------------------------------
   const q = $('#q'), tScripts = $('#toggle-scripts'), tDesktop = $('#toggle-desktop');
   const params = new URLSearchParams(location.hash.slice(1));
   q.value = params.get('q') || '';
 
-  // Style chips, in a fixed order, only for styles the data actually has.
   const STYLE_ORDER = ['sans', 'serif', 'mono', 'display', 'handwriting', 'symbol', 'emoji'];
   const present = new Set(fonts.map(f => f.style).filter(Boolean));
   const stylesEl = $('#styles');
@@ -161,7 +152,6 @@
     stylesEl.appendChild(b);
   }
   tScripts.checked = params.get('scripts') === 'all';
-  // Desktop visitors see all four platforms; phones start with iOS and Android.
   const desktopDefault = !(here === 'ios' || here === 'android');
   tDesktop.checked = params.has('platforms') ? params.get('platforms') === 'all' : desktopDefault;
 
@@ -192,7 +182,6 @@
   tDesktop.addEventListener('change', apply);
   apply();
 
-  // ---- Stacks -------------------------------------------------------------
   const both = fonts.filter(f => f.ios && f.android).map(f => f.name);
   $('#stacks-intro').textContent = `Only ${both.length} fonts ship on both iOS and Android (${listWords(both)}), ` +
     `so these stacks pair fonts by role instead of by name. Copy one, or build your own below.`;
@@ -232,7 +221,6 @@
     list.appendChild(li);
   }
 
-  // ---- Builder ------------------------------------------------------------
   const grid = $('#builder-grid');
   const picks = {};
   for (const p of PLATFORMS) {
@@ -269,7 +257,6 @@
   }
   build();
 
-  // ---- Copy buttons -------------------------------------------------------
   document.addEventListener('click', async e => {
     const btn = e.target.closest('.copy');
     if (!btn) return;
@@ -286,7 +273,6 @@
     }
   });
 
-  // ---- Footer -------------------------------------------------------------
   const d = new Date(data.checked + 'T00:00:00');
   $('#checked').textContent = `Lists last checked ${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.`;
 

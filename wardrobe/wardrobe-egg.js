@@ -1,6 +1,3 @@
-// Put this script beside wardrobe.html and include it on the host page.
-// Type "wardrobe", or activate an element with the data-wardrobe-open attribute.
-// The viewer is loaded only when opened. Override the path with data-viewer.
 (() => {
   const script = document.currentScript;
   if (!script || document.querySelector('dialog[data-jm-wardrobe]')) return;

@@ -6,14 +6,12 @@
     <title>Oblique Strategies | Break through creative blocks</title>
     <meta name="description" content="Break through creative blocks in any field with Oblique Strategies from Brian Eno and Peter Schmidt">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jordanm.co.uk/oblique-strategies/">
     <meta property="og:title" content="Oblique Strategies">
     <meta property="og:description" content="Break through creative blocks in any field with Oblique Strategies from Brian Eno and Peter Schmidt">
     <meta property="og:image" content="https://jordanm.co.uk/img/ob-meta-card.png">
 
-    <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://jordanm.co.uk/oblique-strategies/">
     <meta property="twitter:title" content="Oblique Strategies">
@@ -70,7 +68,6 @@
             perspective: 1500px;
         }
 
-        /* ---- Deck ---- */
         .deck {
             position: absolute;
             inset: 0;
@@ -95,7 +92,6 @@
         .layer.l3 { transform: translate(-2px, 7px) rotate(-0.8deg); background: #E8E1CF; }
         .layer.l2 { transform: translate(3px, 4px) rotate(0.6deg); background: #EFE9D9; }
 
-        /* ---- Drawn card ---- */
         .card {
             position: absolute;
             inset: 0;
@@ -106,7 +102,6 @@
             cursor: grab;
             will-change: transform, opacity;
             transform-style: preserve-3d;
-            /* tilt variables, driven from JS */
             --rx: 0deg;
             --ry: 0deg;
             --mx: 50%;
@@ -119,7 +114,6 @@
         .card.held { cursor: grabbing; z-index: 60; }
         .card.under { z-index: 15; pointer-events: none; }
         .card.thrown { z-index: 40; }
-        /* A card in the hand sits above everything on the desk */
         .card.lifted { z-index: 60; }
         .card.scattered {
             z-index: 10;
@@ -184,8 +178,6 @@
             --pointer-y: var(--my);
             --card-opacity: var(--fo);
         }
-        /* Glitter: flecks of foil caught by the light, masked by a
-           generated starfield so they read as tiny sparkles */
         .glitter {
             position: absolute;
             inset: 0;
@@ -201,7 +193,7 @@
             background-position: calc(((50% - var(--bgx)) * 1.8) + 50%) calc(((50% - var(--bgy)) * 2.2) + 50%);
             mix-blend-mode: color-dodge;
             filter: saturate(1.2) brightness(0.98);
-            opacity: var(--card-opacity); /* 0.85 + the asked-for 20% ≈ full */
+            opacity: var(--card-opacity);
             -webkit-mask-size: 300px 300px;
             mask-size: 300px 300px;
             -webkit-mask-repeat: repeat;
@@ -223,14 +215,12 @@
             mix-blend-mode: hard-light;
             filter: brightness(.9) contrast(1.75);
         }
-        /* Adaptation (not in the original): softened for cream stock */
         body:not(.dark) .glare {
             mix-blend-mode: overlay;
             opacity: calc(var(--card-opacity) * 0.14);
             filter: brightness(1) contrast(1.2);
         }
 
-        /* ---- Dark stock: the holo reads through the ink itself ---- */
         body.dark .face.front,
         body.dark .layer {
             background: linear-gradient(160deg, #1A2032 0%, #131829 55%, #0E152E 100%);
@@ -243,11 +233,10 @@
             box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
         body.dark .face.text p {
-            position: static; /* beneath the glitter, so sparkles sit over the type */
+            position: static;
             color: #E9E2D0;
         }
 
-        /* ---- Status row ---- */
         .status {
             display: flex;
             align-items: center;
@@ -450,7 +439,6 @@
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    /* ---- Deck order: draw without replacement, reshuffle when spent ---- */
     let order = [];
     let ptr = 0;
 
@@ -468,7 +456,6 @@
     }
     shuffle();
 
-    // dev: /?skip=N fast-forwards the deck to test depletion
     const params = new URLSearchParams(location.search);
     const skipParam = parseInt(params.get('skip'), 10);
     if (skipParam > 0) ptr = Math.min(skipParam, order.length);
@@ -479,8 +466,6 @@
         return STRATEGIES[order[ptr++]];
     }
 
-    /* ---- Starfield texture for the glitter mask: generated once, tiles
-           seamlessly, so the sparkles sit in the same place per card ---- */
     let starfieldURL = null;
     function starfield() {
         if (starfieldURL) return starfieldURL;
@@ -489,7 +474,6 @@
         c.width = S; c.height = S;
         const g = c.getContext('2d');
         function dot(x, y, r, a) {
-            // draw with wrapped copies so the tile has no seams
             for (let dx = -S; dx <= S; dx += S) {
                 for (let dy = -S; dy <= S; dy += S) {
                     const px = x + dx, py = y + dy;
@@ -533,9 +517,6 @@
         return starfieldURL;
     }
 
-    /* ---- The desk: thrown cards slide, bump and nudge each other.
-           Each card is two circles (a capsule), one shared loop ticks
-           only while something is moving. ---- */
     const deskBodies = [];
     const pile = [];
     let deskRaf = null;
@@ -566,7 +547,7 @@
 
     function wakeBody(b) {
         b.restingState = false;
-        b.k = 6; // nudged cards lose their energy quickly
+        b.k = 6;
     }
 
     function capsule(b, off) {
@@ -605,7 +586,6 @@
         return best;
     }
 
-    /* The deck is solid: cards bounce off it and never rest beneath it */
     function collideDeck(b) {
         const best = capsuleHit(b, deckBody);
         if (!best) return false;
@@ -625,10 +605,6 @@
         const best = capsuleHit(A, B);
         if (!best) return;
 
-        // Feather contacts are ignored: cards may lie touching in a pile.
-        // Without this gate a slow overlap wakes, nudges and re-settles
-        // every frame, and the pair twitches forever. A resting card
-        // needs a harder hit still before it wakes.
         const speedA = Math.hypot(A.vx, A.vy);
         const speedB = Math.hypot(B.vx, B.vy);
         const rvx0 = A.vx - B.vx, rvy0 = A.vy - B.vy;
@@ -639,8 +615,6 @@
         if (B.restingState) wakeBody(B);
         if (A.restingState) wakeBody(A);
 
-        // Piled cards may overlap generously; only deep overlap is
-        // shaved off, softly, so a pile never ricochets apart
         const excess = best.overlap - best.rr * 0.55;
         if (excess > 0) {
             const push = Math.min(excess * 0.25, 3) / 2;
@@ -648,14 +622,12 @@
             B.x += best.nx * push; B.y += best.ny * push;
         }
 
-        // impulse along the contact normal, if approaching
         const rvx = A.vx - B.vx, rvy = A.vy - B.vy;
         const vn = rvx * best.nx + rvy * best.ny;
         if (vn > 0) {
             const j = vn * 0.8;
             B.vx += best.nx * j * 0.55; B.vy += best.ny * j * 0.55;
             A.vx -= best.nx * j * 0.45; A.vy -= best.ny * j * 0.45;
-            // off-centre hits add a little spin
             const obx = best.cx - B.x, oby = best.cy - B.y;
             B.spin += (obx * best.ny - oby * best.nx) * j * -0.0025;
             A.spin *= 0.9;
@@ -710,12 +682,9 @@
         }
     }
 
-    /* ---- Drawing cards ---- */
     let active = null;
     let lastDraw = 0;
 
-    /* The deck thins honestly as you work through it: by the last card
-       there is bare desk beneath, until the next tap reshuffles */
     const layers = {
         l1: deckBtn.querySelector('.l1'),
         l2: deckBtn.querySelector('.l2'),
@@ -739,7 +708,6 @@
         }
 
         if (!promoteUnder()) {
-            // the deck was spent: this tap reshuffles and deals afresh
             const text = nextStrategy();
             const el = buildCardEl(text);
             const baseRot = (Math.random() * 4 - 2);
@@ -786,7 +754,6 @@
         tiltEl.appendChild(flip);
         el.appendChild(tiltEl);
 
-        // The face is up from the start: no flip
         flip.style.transform = 'rotateY(180deg)';
         return el;
     }
@@ -798,8 +765,6 @@
         announce.textContent = text;
     }
 
-    /* One card of honest lookahead: the next card already lies beneath
-       the active one, slightly askew, its text printed all along */
     let underCard = null;
 
     function spawnUnder() {
@@ -833,26 +798,23 @@
         return true;
     }
 
-    /* ---- Tilt: the card leans toward the pointer; foil and glare follow ---- */
     function attachTilt(api, el) {
         if (!canHover || reduceMotion) return;
 
-        const MAX = 8; // degrees: landscape cards warp hard at the corners, so keep it gentle
-        let tx = 0, ty = 0;        // target rotation
-        let tdx = 0, tdy = 0;      // target drift (the card is nudged toward the finger)
-        let cx = 50, cy = 50;      // target pointer %
-        let cbx = 50, cby = 50;    // target holo-band position (remapped range)
-        let tgo = 0, tfo = 0;      // target layer opacities
-        let ts = 1, tts = 1;       // lift
+        const MAX = 8;
+        let tx = 0, ty = 0;
+        let tdx = 0, tdy = 0;
+        let cx = 50, cy = 50;
+        let cbx = 50, cby = 50;
+        let tgo = 0, tfo = 0;
+        let ts = 1, tts = 1;
         let rx = 0, ry = 0, dx = 0, dy = 0, mx = 50, my = 50, bgx = 50, bgy = 50, go = 0, fo = 0;
-        let vrx = 0, vry = 0;      // rotation velocity: the card has inertia
+        let vrx = 0, vry = 0;
         let hovering = false;
         let rect = null;
         let raf = null;
         let lastT = 0;
 
-        // under-damped spring: the card leans with a beat of lag and a
-        // whisper of settle, like paper balanced on a fingertip
         const K = 130;
         const DAMP = 2 * Math.sqrt(K) * 0.8;
 
@@ -897,8 +859,6 @@
             if (!raf) { lastT = 0; raf = requestAnimationFrame(loop); }
         }
 
-        // sub-linear response: pressing near the middle of a card barely
-        // moves it; the edges are where it tips
         function lean(v) {
             return v * Math.sqrt(Math.abs(v * 2));
         }
@@ -953,7 +913,6 @@
         };
     }
 
-    /* ---- Dragging: 1:1 tracking, spring back or fling off ---- */
     function makeDraggable(el, baseRot) {
         let x = 0, y = 0;
         let vx = 0, vy = 0;
@@ -1071,8 +1030,6 @@
             let speed = Math.hypot(fvx, fvy);
             if (speed < 900) { fvx *= 900 / speed; fvy *= 900 / speed; speed = 900; }
 
-            // Slide along the desk: friction tuned so the card comes to
-            // rest a readable distance away, still on the table
             const maxR = Math.min(window.innerWidth * 0.42, 560);
             const target = Math.max(280, Math.min(speed * 0.26, maxR));
 
@@ -1105,7 +1062,6 @@
         return api;
     }
 
-    /* ---- Inputs: deck, keyboard ---- */
     deckBtn.addEventListener('click', function () { draw(); });
 
     window.addEventListener('keydown', function (e) {
@@ -1118,7 +1074,6 @@
         }
     });
 
-    /* ---- A card is already waiting when you arrive ---- */
     setTimeout(function () {
         if (!active && ptr === 0) draw();
     }, 450);
