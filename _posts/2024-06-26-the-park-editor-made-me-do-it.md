@@ -1,6 +1,6 @@
 ---
 layout: article
-title: The Park Editor Made Me Do It
+title: The park editor made me do it
 date: '2024-06-26T00:00:00+01:00'
 ---
 
@@ -44,7 +44,7 @@ Sounds fancy, but it's exactly how the world looks through the eyes of a skater.
 
 It is quite literally a paradigm shift, i.e a change in how you view the world around you. Everything becomes remarkable and new again because you notice the new potential in the environment. The game, skating in real life, and just walking around looking at things becomes borderline meditative. It's hard to think of any other game in gaming history that achieves a similar effect.
 
-I like to think this helps stimulate the creative mind. Rodney Mullen's TED talk that contains the previous quote was actually aimed an audience comprising of people from the tech industry. "Connecting disparate information and bringing it together in unexpected ways" is firmly in the realm of [working backwards from magic](/2022/09/19/working-backwards-from-magic.html) and creating new value.
+I like to think this helps stimulate the creative mind. Rodney Mullen's TED talk that contains the previous quote was actually aimed an audience comprising of people from the tech industry. "Connecting disparate information and bringing it together in unexpected ways" is firmly in the realm of [working backwards from magic]({% post_url 2022-09-19-working-backwards-from-magic %}) and creating new value.
 
 What I'm trying to say is: I feel like I owe a lot to this game. There are probably even more subtle subconscious shifts induced by the game that I haven't recognised yet, and I can't say for certain that the developers intended all of this by design, but I can say with some degree of certainty that if I hadn't played this game, I wouldn't have ventured near Paint Shop Pro, then explored Photoshop for some additional power, or had any reason to create a website on Geocities and try to improve it for a small audience.
 

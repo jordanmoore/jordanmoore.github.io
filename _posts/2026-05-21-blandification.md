@@ -1,6 +1,6 @@
 ---
 layout: article
-title: User Interfaces and "Blandification"
+title: Blandification
 date: '2026-05-21T01:00:00+01:00'
 ---
 

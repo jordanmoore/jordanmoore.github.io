@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Digital Minimalism
+title: Real-time nostalgia
 date: '2024-05-30T00:00:00+01:00'
 ---
 

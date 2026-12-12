@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Moving Attention and the Effortless Ease of Childhood Being
+title: Moving attention and the effortless ease of childhood being
 date: '2025-02-22T01:00:00+01:00'
 ---
 

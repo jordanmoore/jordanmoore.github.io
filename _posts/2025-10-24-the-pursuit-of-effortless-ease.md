@@ -1,6 +1,6 @@
 ---
 layout: article
-title: The Pursuit of Effortless Ease
+title: The pursuit of effortless ease
 date: '2025-10-24T01:00:00+01:00'
 ---
 

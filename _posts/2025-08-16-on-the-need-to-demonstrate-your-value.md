@@ -1,6 +1,6 @@
 ---
 layout: article
-title: On the Need to Demonstrate Your Value
+title: On the need to demonstrate your value
 date: '2025-08-16T01:00:00+01:00'
 ---
 

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Working Backwards from Magic
+title: Working backwards from magic
 date: '2022-09-19T00:00:00+01:00'
 
 ---

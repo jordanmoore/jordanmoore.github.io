@@ -1,6 +1,6 @@
 ---
 layout: article
-title: How to Dismantle a Creative Wall
+title: How to dismantle a creative wall
 date: '2023-02-15T00:00:00+01:00'
 
 ---

@@ -1,6 +1,6 @@
 ---
 layout: article
-title: The Dark Art of Branding
+title: A brand is what people infer
 date: '2026-03-10T01:00:00+01:00'
 ---
 
