@@ -1,6 +1,6 @@
 ---
 layout: article
-title: A brand is what people infer
+title: A Brand is What People Infer
 date: '2026-03-10T01:00:00+01:00'
 ---
 

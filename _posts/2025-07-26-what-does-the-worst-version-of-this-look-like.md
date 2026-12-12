@@ -1,6 +1,6 @@
 ---
 layout: article
-title: What does the worst version of this look like?
+title: What Does the Worst Version of This Look Like?
 date: '2025-07-26T01:00:00+01:00'
 ---
 

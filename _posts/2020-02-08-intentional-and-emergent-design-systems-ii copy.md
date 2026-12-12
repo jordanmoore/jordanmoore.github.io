@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Intentional and emergent design systems II
+title: Intentional and Emergent Design Systems II
 date: '2020-02-07T00:00:01+00:00'
 
 ---

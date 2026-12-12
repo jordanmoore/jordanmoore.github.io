@@ -1,6 +1,6 @@
 ---
 layout: article
-title: The illusory internet
+title: The Illusory Internet
 date: '2023-02-26T00:00:00+01:00'
 
 ---
