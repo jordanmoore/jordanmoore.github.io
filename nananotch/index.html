@@ -35,11 +35,10 @@ header{top:0;height:94px}
 .logo{display:inline-flex;align-items:center;font-size:1.15rem;font-weight:660;letter-spacing:-.05em;gap:9px}
 .banana{font:normal 20px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji;letter-spacing:normal}
 .logo .banana{font-size:30px}
-.mini{--w:192px;--h:37px;--ear:0px;position:absolute;top:0;right:calc(50% - var(--w)/2);width:calc(var(--w) + var(--ear));height:var(--h);background:#000;border-radius:0 0 15px 15px;transition:height .25s,width 500ms var(--spring-resize)}
+.mini{--w:192px;--h:37px;--ear:0px;position:absolute;top:0;left:50%;translate:-50% 0;width:calc(var(--w) + var(--ear));height:var(--h);background:#000;border-radius:0 0 15px 15px;transition:height .25s,width 500ms var(--spring-resize)}
 [data-state=working]{--ear:68px}
 [data-state=waiting],[data-state=finished]{--ear:30px}
 .ear{position:absolute;left:0;top:0;width:var(--ear,0px);height:var(--h,100%);display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;white-space:nowrap}
-.mini .lens{left:auto;right:calc(var(--w)/2);transform:translateX(50%)}
 .block{flex:none;width:11px;height:7px;border-radius:2px;background:rgba(255,255,255,.92)}
 .clock{font:600 12px/1 Inter,sans-serif;letter-spacing:0;color:#fff;font-variant-numeric:tabular-nums}
 .nana{display:inline-block;font:normal 12.5px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji;letter-spacing:normal}
@@ -90,9 +89,9 @@ h2{font-size:1.55rem;letter-spacing:-.045em;font-weight:610;line-height:1.2}
 [hidden]{display:none!important}
 .notch{position:relative;z-index:2;transform-origin:top center}
 .panel{position:relative;width:min(400px,86%);background:#000;border-radius:0 0 16px 16px;color:rgba(255,255,255,.92);margin:0 auto;text-align:left;box-shadow:0 8px 32px rgba(0,0,0,.32);font:500 12px/1.25 Inter,sans-serif;letter-spacing:0}
-.panel[data-view=closed]{--h:32px;width:calc(185px + var(--ear,0px));margin-left:calc(50% - 92.5px - var(--ear,0px));border-radius:0 0 10px 10px;box-shadow:none}
+.panel[data-view=closed]{--h:32px;width:calc(185px + var(--ear,0px));border-radius:0 0 10px 10px;box-shadow:none}
 .panel .rest{display:block;position:relative;width:100%;height:32px}
-.rest .lens{top:11px;left:auto;right:92.5px;transform:translateX(50%)}
+.rest .lens{top:11px}
 .panel button:focus-visible{outline-offset:0;outline-color:var(--yellow)}
 .clip{border-radius:inherit}
 .panel.moving .clip{overflow:hidden;height:100%}
@@ -564,7 +563,7 @@ function drawNotch(){
   panel.dataset.state=state
   rest.querySelector('.ear').innerHTML=state==='finished'?marks.unread:''
   if(view!=='closed'||state===before||calm.matches)return
-  panel.animate({width:[from+'px',panel.offsetWidth+'px'],marginLeft:['calc(50% - '+(92.5+earWidth(before))+'px)','calc(50% - '+(92.5+earWidth(state))+'px)']},{duration:500,easing:springResize})
+  panel.animate({width:[from+'px',panel.offsetWidth+'px']},{duration:500,easing:springResize})
 }
 function strip(){
   const done=overall()==='finished'
@@ -600,12 +599,12 @@ function grow(from,how){
   panel.style.setProperty('--pw',width+'px')
   panel.classList.add('moving')
   const a=panel.animate([
-    {width:from.width+'px',height:from.height+'px',translate:-from.ear/2+'px 0',borderRadius:'0 0 10px 10px'},
-    {width:width+'px',height:height+'px',translate:'0 0',borderRadius:'0 0 16px 16px'}
+    {width:from.width+'px',height:from.height+'px',borderRadius:'0 0 10px 10px'},
+    {width:width+'px',height:height+'px',borderRadius:'0 0 16px 16px'}
   ],timing)
   a.onfinish=a.oncancel=release
   if(from.mark&&mark&&mark.firstChild){
-    const dx=(from.mark.left+from.mark.width/2-to.left-to.width/2)/scale+from.ear/2
+    const dx=(from.mark.left+from.mark.width/2-to.left-to.width/2)/scale
     const dy=(from.mark.top+from.mark.height/2-to.top-to.height/2)/scale
     mark.animate({translate:[dx+'px '+dy+'px','0 0']},timing)
   }
@@ -657,8 +656,8 @@ function closeNotch(how='pointer'){
   panel.style.setProperty('--pw',width+'px')
   panel.classList.add('moving')
   closing=panel.animate([
-    {width:width+'px',height:height+'px',translate:'0 0',borderRadius:'0 0 16px 16px'},
-    {width:185+ear+'px',height:'32px',translate:-ear/2+'px 0',borderRadius:'0 0 10px 10px'}
+    {width:width+'px',height:height+'px',borderRadius:'0 0 16px 16px'},
+    {width:185+ear+'px',height:'32px',borderRadius:'0 0 10px 10px'}
   ],{duration:how==='keys'?100:180,easing:easeOut,fill:'forwards'})
   closing.onfinish=()=>{stopClosing();update('closed')}
 }
