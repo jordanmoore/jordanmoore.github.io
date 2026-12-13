@@ -41,7 +41,7 @@ header{top:0;height:94px}
 .ear{position:absolute;left:0;top:0;width:var(--ear,0px);height:var(--h,100%);display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;white-space:nowrap}
 .mini .lens{left:auto;right:calc(var(--w)/2);transform:translateX(50%)}
 .block{flex:none;width:11px;height:7px;border-radius:2px;background:rgba(255,255,255,.92)}
-.clock{font:500 12px/1 Inter,sans-serif;letter-spacing:0;color:rgba(255,255,255,.74);font-variant-numeric:tabular-nums}
+.clock{font:600 12px/1 Inter,sans-serif;letter-spacing:0;color:#fff;font-variant-numeric:tabular-nums}
 .nana{display:inline-block;font:normal 12.5px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",emoji;letter-spacing:normal}
 .nana.arriving{animation:banana-pop 800ms var(--spring-pop) both,banana-fade 60ms linear both}
 @keyframes banana-pop{from{scale:.4}to{scale:1}}
@@ -64,13 +64,12 @@ h1 img{width:100%;display:block}
 #fruit{position:absolute;top:50%;left:50%;height:152%;width:auto;aspect-ratio:1;translate:-50% -50%;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 13px 10px #733e002f) drop-shadow(0 3px 2px #7c490019);opacity:0;transition:opacity .15s;clip-path:ellipse(46% 46% at 50% 50%)}
 #fruit:focus-visible{outline-offset:-6em;border-radius:50%}
 #fruit:active{cursor:grabbing}
-.center>p{font-size:clamp(1.25rem,1.6vw,1.7rem);line-height:1.35;letter-spacing:-.04em;font-weight:480;position:relative;margin:clamp(24px,3.5svh,56px) 0 23px}
+.center>p{font-size:clamp(1.45rem,1.95vw,2.05rem);line-height:1.35;letter-spacing:-.04em;font-weight:480;position:relative;margin:clamp(24px,3.5svh,56px) 0 23px}
 .cta{background:linear-gradient(#252525,#0d0d0d);color:white;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:50px;letter-spacing:-.025em;font-size:1rem;font-weight:550;line-height:1.25;box-shadow:0 1px 1px #0002,0 3px 6px #0001,inset 0 0 0 1px #0008;position:relative;transition:transform .18s}
 .cta:hover{transform:translateY(-2px)}
 .cta:active{transform:scale(.98)}
 .cta svg{width:18px;height:18px;margin-top:-2px}
-.center>.lead{margin-bottom:8px;padding:0 24px;text-wrap:balance}
-.center>.sub{font-size:clamp(1rem,1.25vw,1.3rem);line-height:1.4;letter-spacing:-.03em;font-weight:450;margin:0 0 23px;padding:0 24px;max-width:36em;text-wrap:balance}
+.center>.lead{padding:0 24px;text-wrap:balance}
 .center>.terms,.note .terms{font-size:.88rem;line-height:1.4;letter-spacing:-.018em;font-weight:450;margin:16px 0 0;opacity:.72}
 .note .cta{background:var(--ink);color:var(--paper)}
 .note .terms{color:var(--ink)}
@@ -132,17 +131,7 @@ h2{font-size:1.55rem;letter-spacing:-.045em;font-weight:610;line-height:1.2}
 .more:hover{color:rgba(255,255,255,.48)}
 .results:has(+.more[hidden]){margin-bottom:10px}
 .empty{margin:0;padding:10px;color:rgba(255,255,255,.4)}
-.request{padding:8px 20px 0;font:400 12px/1.45 Inter,sans-serif}
-.request small{font-size:11px;color:rgba(255,255,255,.38)}
-.request strong{display:block;font-weight:500}
-.request p{margin:8px 0 10px;color:rgba(255,255,255,.64)}
-.choices{display:grid;gap:6px;padding:4px 20px 14px}
-.choices button{height:26px;padding:0 12px;background:rgba(255,255,255,.1);color:rgba(255,255,255,.92);font:500 12px/1 Inter,sans-serif;border-radius:6px;transition:background 90ms ease-out,scale 100ms ease-out}
-.choices button:hover{background:rgba(255,255,255,.16)}
-.choices button.primary{background:rgba(255,255,255,.92);color:#000}
-.choices button.primary:hover{background:#fff}
-.choices button:active,.more:active,.panelTitle button:active{scale:.97}
-.choices button:focus-visible{outline-width:1px}
+.more:active,.panelTitle button:active{scale:.97}
 #trigger{position:absolute;top:50%;left:50%;translate:-50% -50%;display:flex;gap:16px;padding:10px 12px 10px 20px;align-items:center;border-radius:16px;background:#141414d9;color:#fff;backdrop-filter:blur(16px);box-shadow:0 3px 18px #0003,inset 0 0 0 1px #ffffff1f;font-size:15px;white-space:nowrap;font-weight:500;transition:background .2s}
 #trigger:hover{background:#000}
 .demo-tools{display:flex;align-items:center;gap:12px}
@@ -199,8 +188,7 @@ nav.open,.menu{display:flex;flex-direction:column}
 .menu[aria-expanded=true] i:last-child{transform:translateY(-3.3px) rotate(-45deg)}
 .stage{width:94vw;height:min(68vw,48svh)}
 #fruit{height:124%;left:48%}
-.center>p{font-size:clamp(1rem,4.65vw,1.3rem);margin-top:30px}
-.center>.sub{font-size:.94rem;margin-top:0}
+.center>p{font-size:clamp(1.15rem,5.4vw,1.5rem);margin-top:30px}
 .how{padding-top:70px}
 .intro{margin-bottom:30px}
 .intro h2{font-size:1.95rem}
@@ -254,7 +242,6 @@ footer div{gap:5px}
 
   </div>
   <p class="lead">Claude writes the code. You press yes. You get a banana.</p>
-  <p class="sub">A wave in your Mac’s notch while Claude Code is working, a button when it needs a decision and a banana when it’s done.</p>
   <button type="button" class="cta" data-download aria-haspopup="dialog"><svg><use href="#apple"/></svg>Download for Mac</button>
   <p class="terms">Free and <a href="https://github.com/jordanmoore/nananotch">open source</a>. macOS 14 or later.</p>
 </div>
@@ -276,7 +263,7 @@ footer div{gap:5px}
 </div>
 </div>
 <div class="caption">
-  <div class="demo-tools"><button id="open" aria-label="Open or cycle sessions"><kbd>⌥</kbd><kbd>Tab</kbd></button><span id="instruction">Open the notch and choose the first session to try a question.</span></div>
+  <div class="demo-tools"><button id="open" aria-label="Open or cycle sessions"><kbd>⌥</kbd><kbd>Tab</kbd></button><span id="instruction">Open the notch to see the sample sessions.</span></div>
   <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8.5 8.5 0 1 1 .5 6M4 4v6h6"/></svg>Reset demo</button>
 </div>
 <div class="sr" aria-live="polite" id="announce"></div>
@@ -306,7 +293,7 @@ footer div{gap:5px}
 <h2>Frequently asked questions</h2>
 <div class="rows">
 <details><summary>What does the banana mean?</summary><p>Claude Code has finished and is waiting for you to look. A drifting orange wave means it’s still working, and a small white block means it has stopped to ask you something.</p></details>
-<details><summary>Can I answer Claude Code from the notch?</summary><p>Yes. When Claude Code asks a multiple-choice question, pick an answer in the notch. Try the <a href="#demo" data-example="0">dashboard question</a> in the demo. A request for permission appears on that session’s row with Allow and Deny. Press Return to allow, or Tab to move to another answer first.</p></details>
+<details><summary>Can I answer Claude Code from the notch?</summary><p>Yes. When Claude Code asks a multiple-choice question, pick an answer in the notch. A request for permission appears on that session’s row with Allow and Deny. Press Return to allow, or Tab to move to another answer first.</p></details>
 <details><summary>Where’s the ⌥ key?</summary><p>It’s Option, next to Command.</p></details>
 <details><summary>Is it free?</summary><p>Yes.</p></details>
 <details><summary>Which version of macOS do I need?</summary><p>macOS 14 or later.</p></details>
@@ -534,9 +521,9 @@ const easing=name=>{
 }
 const easeOut=easing('--ease-out'), springOpen=easing('--spring-open'), springResize=easing('--spring-resize')
 const sessions=[
-  ['Build a sales dashboard','analytics-app','Which time range should the dashboard show by default?'],
+  ['Build a sales dashboard','analytics-app','The sales dashboard is ready.','now'],
   ['Polish the checkout flow','storefront','The checkout preview is ready.','2m ago'],
-  ['Update the homepage copy','marketing-site','Allow Claude Code to edit homepage.md?'],
+  ['Update the homepage copy','marketing-site','Updated homepage.md.','5m ago'],
   ['Improve search results','docs-site','Exact title matches now appear first.','8m ago'],
   ['Add calendar filters','team-planner','You can now filter events by team.','21m ago'],
   ['Fix the mobile menu','portfolio','The menu closes when you follow a link.','1h ago'],
@@ -546,7 +533,6 @@ const sessions=[
   ['Review the sign-in form','customer-portal','All fields now have accessible labels.'],
   ['Optimise image loading','photo-gallery','Images below the fold now load on demand.']
 ]
-const prompts={0:['Today','Last 7 days','Last 30 days'],2:['Deny','Allow']}
 function wavePath(from,to){
   let d=''
   for(let x=from;x<=to;x+=.25){
@@ -558,41 +544,29 @@ function wavePath(from,to){
 const wave='<svg class="wave" viewBox="0 0 14 10" aria-hidden="true"><path d="'+wavePath(-12,26)+'"/></svg>'
 const marks={waiting:'<span class="block"></span>',working:wave,unread:'<span class="nana">🍌</span>',read:'<span class="dot"></span>',idle:'<span class="ring"></span>'}
 let view='closed',selected=0,current=1,previous=0,expanded=false,query='',results=[],alt=false,latched=false,recentKey=false
-let answers={},started={},finished={},seen={},turns={},fresh=null,highlighted=false,pending=null,closing=null,byHover=false
+let seen={},highlighted=false,pending=null,closing=null,byHover=false
 function status(id){
-  if(prompts[id]&&!answers[id])return 'waiting'
-  if(started[id]&&!finished[id])return 'working'
-  if(finished[id]||id===1)return seen[id]?'read':'unread'
+  if(id===0)return seen[0]?'read':'unread'
   return id<7?'read':'idle'
 }
-function overall(){
-  const all=sessions.map((s,id)=>status(id))
-  return all.includes('waiting')?'waiting':all.includes('working')?'working':all.includes('unread')?'finished':'quiet'
-}
+function overall(){return sessions.some((s,id)=>status(id)==='unread')?'finished':'quiet'}
 function elapsed(since){
   const seconds=Math.max(0,Math.floor((Date.now()-since)/1000))
   return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
 }
 function clock(since){return '<time class="clock" data-since="'+since+'">'+elapsed(since)+'</time>'}
 setInterval(()=>document.querySelectorAll('[data-since]').forEach(el=>{el.textContent=elapsed(+el.dataset.since)}),1000)
-function lastMessage(id){
-  if(id===0&&answers[0])return 'The dashboard now defaults to '+answers[0].toLowerCase()+'.'
-  if(id===2&&answers[2])return answers[2]==='Allow'?'Updated homepage.md.':'No changes were made.'
-  return sessions[id][2]
-}
 function earWidth(state){return state==='working'?68:state==='waiting'||state==='finished'?30:0}
-function drawNotch(arriving){
+function drawNotch(){
   const state=overall(),before=panel.dataset.state||'quiet',from=panel.offsetWidth
   panel.dataset.state=state
-  const active=sessions.findIndex((s,id)=>status(id)==='working')
-  rest.querySelector('.ear').innerHTML=state==='working'?wave+clock(started[active]):state==='waiting'?marks.waiting:state==='finished'?'<span class="nana'+(arriving?' arriving':'')+'">🍌</span>':''
+  rest.querySelector('.ear').innerHTML=state==='finished'?marks.unread:''
   if(view!=='closed'||state===before||calm.matches)return
   panel.animate({width:[from+'px',panel.offsetWidth+'px'],marginLeft:['calc(50% - '+(92.5+earWidth(before))+'px)','calc(50% - '+(92.5+earWidth(state))+'px)']},{duration:500,easing:springResize})
 }
 function strip(){
-  const state=overall(),word={working:'Working',finished:'Finished',quiet:'All quiet'}[state]
-  const mark={waiting:marks.waiting,working:wave,finished:marks.unread,quiet:''}[state]
-  return '<button data-act="close" aria-label="Close session switcher"><span class="mark">'+mark+'</span>'+(word?'<span class="word'+(state==='quiet'?' quiet':'')+'">'+word+'</span>':'')+'</button>'
+  const done=overall()==='finished'
+  return '<button data-act="close" aria-label="Close session switcher"><span class="mark">'+(done?marks.unread:'')+'</span><span class="word'+(done?'':' quiet')+'">'+(done?'Finished':'All quiet')+'</span></button>'
 }
 function announce(text){find('#announce').textContent=text}
 function visible(){
@@ -634,7 +608,7 @@ function grow(from,how){
     mark.animate({translate:[dx+'px '+dy+'px','0 0']},timing)
   }
   if(quick)return
-  sheet.querySelectorAll('.panelTitle>*>:not(.mark),.panelTitle>:not([data-act=close]),.filter,.results,.more,.request,.choices').forEach(el=>{
+  sheet.querySelectorAll('.panelTitle .word,.filter,.results,.more').forEach(el=>{
     el.animate({opacity:[0,1]},{duration:200,delay:60,easing:easeOut,fill:'backwards'})
   })
 }
@@ -669,7 +643,7 @@ function update(viewName,content='',how='pointer'){
   if(hidden){byHover=false;drawNotch()}
   if(view!=='list')latched=false
   find('#open').hidden=hidden
-  instruction.textContent=hidden?'Open the notch and choose the first session to try a question.':'Press Esc to return to your sessions.'
+  if(hidden)instruction.textContent='Open the notch to see the sample sessions.'
   refreshKeys()
 }
 function closeNotch(how='pointer'){
@@ -687,25 +661,11 @@ function closeNotch(how='pointer'){
   closing.onfinish=()=>{stopClosing();update('closed')}
 }
 function reset(){
-  selected=0;current=1;previous=0;answers={};started={};finished={};seen={};turns={};alt=false
+  selected=0;current=1;previous=0;seen={};alt=false
   stopClosing()
   panel.getAnimations().forEach(a=>a.cancel())
   query='';expanded=false;recentKey=false
   update('closed');announce('Demo reset')
-}
-function answer(id,value){
-  const turn=turns[id]=(turns[id]||0)+1
-  answers[id]=value
-  started[id]=Date.now()
-  setTimeout(()=>{
-    if(turns[id]!==turn)return
-    finished[id]=true
-    fresh=id
-    if(view==='list'){find('.panelTitle').innerHTML=strip();renderRows(highlighted)}
-    else if(view==='detail'&&current===id)details(id)
-    else if(view==='closed')drawNotch(true)
-    fresh=null
-  },3200)
 }
 function list(clear=false,how){
   if(clear){query='';selected=0;expanded=false}
@@ -730,9 +690,9 @@ function renderRows(highlight){
   const box=find('.results')
   box.innerHTML=results.map((id,i)=>{
     const [name,project]=sessions[id],state=status(id)
-    const detail=state==='waiting'?(id===0?'Has a question for you':'Waiting for your approval'):state==='working'||state==='idle'?project:lastMessage(id)
-    const end=state==='working'?clock(started[id]):state==='unread'||state==='read'?'<time>'+(finished[id]?'now':sessions[id][3])+'</time>':''
-    const mark=state==='unread'&&id===fresh?'<span class="nana arriving">🍌</span>':marks[state]
+    const detail=state==='idle'?project:sessions[id][2]
+    const end=state==='idle'?'':'<time>'+sessions[id][3]+'</time>'
+    const mark=marks[state]
     return `<div class="session ${state}${highlight&&i===selected?' selected':''}">
       <span class="sessionMarker">
         ${i<9?'<kbd>'+(i+1)+'</kbd>':''}
@@ -755,26 +715,16 @@ function renderRows(highlight){
     if(picked.offsetTop+picked.offsetHeight>box.scrollTop+box.clientHeight)box.scrollTop=picked.offsetTop+picked.offsetHeight-box.clientHeight
   }else box.scrollTop=0
 }
-function details(id,how){
+function visit(id,how){
   if(id===undefined)return
   if(current!==id){previous=current;current=id}
-  if(status(id)==='unread')seen[id]=true
-  const [name,project]=sessions[id],choice=answers[id]
-  const options=prompts[id]
-  let message=lastMessage(id)
-  if(choice)message=id===0?'You chose “'+choice+'”.':choice==='Allow'?'Allowed. Claude Code updated homepage.md.':'Denied. No changes were made.'
-  const first=id===2?1:0
-  const actions=options&&!choice?options.map((title,i)=>'<button data-choice="'+i+'"'+(i===first?' class="primary"':'')+'>'+title+'</button>').join(''):'<button data-act="back">All sessions</button>'
-  update('detail',`<div class="panelTitle"><span>${status(id)==='working'?wave:''}Claude Code</span><button data-act="back">Back</button></div>
-    <div class="request"><small>${project}</small><strong>${name}</strong><p>${message}</p></div><div class="choices">${actions}</div>`,how)
-  announce(name+'. '+message)
-  ;(find('.choices .primary')||find('.choices button')).focus({preventScroll:true})
-  after()
+  seen[id]=true
+  announce('Opened '+sessions[id][0])
+  closeNotch(how)
 }
 function needsYou(){
-  const order=sessions.map((s,id)=>id)
-  const id=order.find(id=>status(id)==='waiting')??order.find(id=>status(id)==='unread')
-  return id??previous
+  const id=sessions.findIndex((s,id)=>status(id)==='unread')
+  return id<0?previous:id
 }
 function selectNext(step){
   if(!results.length)return
@@ -814,29 +764,26 @@ find('#open').onclick=()=>cycle()
 find('#cycle').onclick=shortcut(cycle)
 find('#numbered').onclick=shortcut(numbers)
 find('#lookup').onclick=shortcut(focusSearch)
-find('#jump').onclick=shortcut(()=>details(needsYou()))
+find('#jump').onclick=shortcut(()=>{
+  if(view==='list'){visit(needsYou(),'keys');return}
+  list(true,'keys')
+  selected=Math.max(0,results.indexOf(needsYou()));renderRows(true)
+})
 find('#reset').onclick=shortcut(reset)
 sheet.onclick=e=>{
   const b=e.target.closest('button')
   if(!b)return
   byHover=false
-  const {choice,act}=b.dataset
-  if(choice!==undefined){answer(current,prompts[current][+choice]);details(current)}
-  else if(act==='more'){
+  const {act}=b.dataset
+  if(act==='more'){
     const height=panel.offsetHeight
     expanded=!expanded;selected=expanded?5:0;renderRows(true)
     if(!calm.matches)resize(height)
   }
   else if(act==='close')closeNotch()
-  else if(act==='back')list()
 }
 document.querySelectorAll('a[href="#demo"]').forEach(link=>link.addEventListener('click',()=>{
-  if(link.dataset.example!==undefined){
-    const id=+link.dataset.example
-    turns[id]=(turns[id]||0)+1
-    delete answers[id];delete started[id];delete finished[id]
-    details(+link.dataset.example)
-  }else if(view!=='closed')closeNotch()
+  if(view!=='closed')closeNotch()
 }))
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape')showMenu(false)
@@ -848,14 +795,13 @@ document.addEventListener('keydown',e=>{
     else if(!e.repeat)closeNotch('keys')
     return
   }
-  if(e.altKey&&e.code==='Space'&&(recentKey||view==='list')){
-    e.preventDefault();if(!e.repeat)details(needsYou(),'keys');return
+  if(e.code==='Space'&&view==='list'&&!query){
+    e.preventDefault();if(!e.repeat&&view==='list')visit(highlighted?results[selected]:needsYou(),'keys');return
   }
   if(view==='closed')return
   if(e.key==='Escape'){
     e.preventDefault()
-    if(view!=='list')list()
-    else if(query)list(true)
+    if(query)list(true)
     else closeNotch('keys')
     return
   }
@@ -864,7 +810,7 @@ document.addEventListener('keydown',e=>{
     e.preventDefault()
     const i=Number(e.code.slice(-1))-1
     if(i>=results.length&&!query){expanded=true;renderRows(false)}
-    details(results[i]);return
+    visit(results[i],'keys');return
   }
   if(e.altKey||alt)return
   const search=find('.filter input')
@@ -874,7 +820,7 @@ document.addEventListener('keydown',e=>{
     if(!back&&selected===4&&!expanded&&!query){expanded=true;renderRows(false)}
     selectNext(back?-1:1);search.focus({preventScroll:true})
   }else if(e.key==='Enter'&&(e.target===search||e.target===document.body||e.target===find('#open')||e.target===find('#cycle')||e.target===find('#numbered'))){
-    e.preventDefault();details(results[selected])
+    e.preventDefault();visit(results[selected],'keys')
   }else if(e.target!==search&&e.key.length===1&&e.key!==' '){
     e.preventDefault();latched=false;focusSearch()
     if(e.key!=='/'){search.value+=e.key;search.oninput()}
