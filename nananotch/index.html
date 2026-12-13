@@ -60,7 +60,8 @@ nav a:hover,footer a:hover{opacity:.64}
 .center{display:flex;flex-direction:column;align-items:center;text-align:center}
 .stage{position:relative;width:min(89vw,171svh,1980px);height:min(53svh,50vw,730px);display:grid;align-items:center}
 h1{font-size:0}
-h1 img{width:100%;display:block}
+h1 img{width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
+.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #fruit{position:absolute;top:50%;left:50%;height:152%;width:auto;aspect-ratio:1;translate:-50% -50%;cursor:grab;touch-action:pan-y;filter:drop-shadow(0 13px 10px #733e002f) drop-shadow(0 3px 2px #7c490019);opacity:0;transition:opacity .15s;clip-path:ellipse(46% 46% at 50% 50%)}
 #fruit:focus-visible{outline-offset:-6em;border-radius:50%}
 #fruit:active{cursor:grabbing}
@@ -249,8 +250,8 @@ footer div{gap:5px}
 <main>
 <section id="how" class="how">
 <div class="intro">
-<h2>Claude Code kept stopping to ask me something and I kept missing it</h2>
-<p>So now a button shows up in the notch when it needs a decision. You can answer it or approve the edit from there - try it with the sample sessions below.</p>
+<h2>Quickly jump between your active Claude Code sessions. Follow the banana.</h2>
+<p>Tokenmaxx in multiple Claude Code sessions without losing track. ⌥Tab to find your most recent windows from anywhere.</p>
 </div>
 <div class="device" id="demo">
 <div class="screen">
@@ -432,6 +433,7 @@ async function init(){
   function start(){if(!raf)raf=requestAnimationFrame(loop)}
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)start()}).observe(stage)
   let startX
+  canvas.onselectstart=canvas.ondragstart=e=>e.preventDefault()
   canvas.onpointerdown=e=>{down=true;travel=0;startX=e.clientX;canvas.setPointerCapture(e.pointerId);start()}
   canvas.onpointermove=e=>{if(!down)return;let dx=e.clientX-startX;startX=e.clientX;travel+=Math.abs(dx);goal+=dx*.022}
   canvas.onlostpointercapture=()=>{if(!down)return;down=false;goal=Math.round(goal/(2*Math.PI))*(2*Math.PI)+(travel<5?(2*Math.PI):0);start()}
