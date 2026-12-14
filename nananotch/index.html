@@ -77,7 +77,8 @@ h1 img{width:100%;display:block;pointer-events:none;-webkit-user-drag:none}
 .terms a,footer span a{text-decoration:underline;text-underline-offset:3px}
 .caption button,footer>*,footer{display:flex;align-items:center;gap:7px}
 main,footer{width:min(924px,100% - 48px);margin:auto}
-.how{padding:100px 0 0}
+.goop{--h:clamp(52px,4.5vw,70px);height:var(--h);height:round(var(--h),1px);margin-top:-1px;pointer-events:none;background:var(--yellow);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 80'%3E%3Cpath d='M-2 16H0C32 16 34 37 64 37C86 37 89 24 107 24C123 24 129 35 129 51C129 67 138 77 153 77C168 77 177 66 177 51C177 36 185 29 197 29C213 29 215 42 234 42C263 42 262 9 301 9C341 9 339 54 368 54C393 54 392 20 418 20C438 20 444 37 469 37C490 37 494 26 508 26C519 26 524 33 525 46C526 59 533 66 545 66C557 66 565 57 565 45C565 35 570 30 578 30C589 30 589 41 600 41C617 41 614 16 640 16H642V-2H-2Z'/%3E%3C/svg%3E") center top/auto 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 80'%3E%3Cpath d='M-2 16H0C32 16 34 37 64 37C86 37 89 24 107 24C123 24 129 35 129 51C129 67 138 77 153 77C168 77 177 66 177 51C177 36 185 29 197 29C213 29 215 42 234 42C263 42 262 9 301 9C341 9 339 54 368 54C393 54 392 20 418 20C438 20 444 37 469 37C490 37 494 26 508 26C519 26 524 33 525 46C526 59 533 66 545 66C557 66 565 57 565 45C565 35 570 30 578 30C589 30 589 41 600 41C617 41 614 16 640 16H642V-2H-2Z'/%3E%3C/svg%3E") center top/auto 100% repeat-x}
+.how{padding:56px 0 0}
 .intro{text-align:center;max-width:800px;margin:0 auto 40px;text-wrap:balance}
 h2{font-size:1.55rem;letter-spacing:-.045em;font-weight:610;line-height:1.2}
 .intro h2{max-width:16em;margin-inline:auto;font-size:clamp(2.1rem,3vw,3.2rem);letter-spacing:-.055em;font-weight:630}
@@ -189,7 +190,7 @@ nav.open,.menu{display:flex;flex-direction:column}
 .stage{width:94vw;height:min(68vw,48svh)}
 #fruit{height:124%;left:48%}
 .center>p{font-size:clamp(1.15rem,5.4vw,1.5rem);margin-top:30px}
-.how{padding-top:70px}
+.how{padding-top:40px}
 .intro{margin-bottom:30px}
 .intro h2{font-size:1.95rem}
 .screen{min-height:394px;border-radius:16px}
@@ -246,6 +247,7 @@ footer div{gap:5px}
   <p class="terms">Free and <a href="https://github.com/jordanmoore/nananotch">open source</a>. macOS 14 or later.</p>
 </div>
 </section>
+<div class="goop" aria-hidden="true"></div>
 <main>
 <section id="how" class="how">
 <div class="intro">
