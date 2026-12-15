@@ -11,11 +11,11 @@ What follows is a contribution to this discussion. I'm still unpacking it but it
 
 I believe that we are collectively tapping into something important within the design system discourse. Something felt, but difficult to uncover and put into words. However, it is gaining shape with some common themes around the role of **humans and machines**, **order and chaos**, **industry and liberty**.
 
-I'm going to dive deeper into the conversation through the framing I believe helps me most by elaborating on [Intentional and Emergent Design Systems](http://jordanm.co.uk/2019/07/30/intentional-and-emergent-design-systems.html).
+I'm going to dive deeper into the conversation through the framing I believe helps me most by elaborating on [Intentional and Emergent Design Systems](http://jordanm.co.uk/2019/07/30/intentional-and-emergent-design-systems).
 
 ## Recapping Intentional and Emergent Design Systems
 
-It helps to read [the original, short article first](http://jordanm.co.uk/2019/07/30/intentional-and-emergent-design-systems.html), but as a brief summary:
+It helps to read [the original, short article first](http://jordanm.co.uk/2019/07/30/intentional-and-emergent-design-systems), but as a brief summary:
 
 **Intentional** design systems are the typical approach to building design systems: design system first → design/build solutions from the system, i.e intentionally designing a system regardless of the solution.
 

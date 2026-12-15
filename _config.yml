@@ -20,6 +20,11 @@ plugins:
 
 defaults:
   - scope:
+      path: ""
+      type: "posts"
+    values:
+      permalink: /:year/:month/:day/:title
+  - scope:
       path: "post"
     values:
       sitemap: false
