@@ -1,11 +1,45 @@
-// Things: a grid of objects, and the full-screen viewer each one opens into.
+// Things: a grid of objects that can each be picked up and turned in place.
 // Captions share the name + role style of the portrait (see main.scss).
 
-html:has(.thing-viewer[open]) {
-    overflow: hidden;
-}
-
 body.homepage {
+    .things-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 16px;
+        align-items: baseline;
+        max-width: none; // headers are capped to the text column everywhere else
+
+        h1 {
+            grid-column: 1 / -1;
+        }
+    }
+
+    // Says the things can be turned, then becomes the way to put them back.
+    .things-hint,
+    .things-reset {
+        margin: 2px 0 0;
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--ink);
+        opacity: 0.4;
+    }
+
+    .things-reset {
+        appearance: none;
+        margin: -6px -10px -8px;
+        padding: 8px 10px;
+        border: 0;
+        background: none;
+        font-family: inherit;
+        cursor: pointer;
+        transition: opacity 0.16s ease;
+
+        &:hover,
+        &:focus-visible {
+            opacity: 1;
+        }
+    }
+
     .things {
         list-style: none;
         margin: 0;
@@ -16,205 +50,60 @@ body.homepage {
     }
 
     .thing {
-        display: block;
-        color: var(--ink);
         text-align: center;
-        text-decoration: none;
         text-wrap: balance;
+        scroll-margin-top: 96px;
+    }
+
+    .thing__stage {
+        position: relative;
+        aspect-ratio: 860 / 900;
+        margin-bottom: 4px;
+        border-radius: 8px;
+        outline: none;
+        user-select: none;
+        -webkit-user-select: none;
+        -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
 
-        &:hover .thing__name {
-            color: var(--link);
+        &:focus-visible {
+            outline: 1px solid var(--line);
         }
     }
 
-    .thing__art {
+    // The poster, and the canvas the model is drawn into once it is in use.
+    .thing__art,
+    .thing__live {
+        position: absolute;
+        inset: 0;
         display: block;
         width: 100%;
-        height: auto;
-        margin-bottom: 4px;
-        transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        height: 100%;
     }
 
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-        .thing:hover .thing__art {
-            transform: scale(1.04);
-        }
+    .thing[data-live] .thing__art {
+        visibility: hidden;
     }
 
-    .thing__name,
-    .thing__meta {
-        display: block;
-    }
-
-    .thing-viewer {
-        position: fixed;
-        inset: 0;
-        width: auto;
-        height: auto;
-        max-width: none;
-        max-height: none;
-        margin: 0;
-        padding: 0;
-        border: 0;
-        overflow: hidden;
-        background: var(--paper);
-        color: var(--ink);
-
-        &[open] {
-            display: grid;
-            grid-template-rows: auto minmax(0, 1fr) auto;
-        }
-
-        &::backdrop {
-            background: none;
-        }
-
-        button {
-            appearance: none;
-            margin: -10px;
-            padding: 10px;
-            border: 0;
-            background: none;
-            font: inherit;
-            font-size: 12px;
-            line-height: 1.5;
-            color: var(--ink);
-            opacity: 0.4;
-            cursor: pointer;
-            transition: opacity 0.16s ease;
-
-            &:hover,
-            &:focus-visible {
-                opacity: 1;
-            }
-        }
-    }
-
-    .thing-viewer__bar,
-    .thing-viewer__foot {
-        display: flex;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 0 max(20px, calc(50vw - 288px));
-    }
-
-    .thing-viewer__bar {
-        align-items: center;
-        padding-top: 25px;
-        padding-bottom: 12px;
-    }
-
-    .thing-viewer__foot {
-        align-items: flex-end;
-        padding-top: 12px;
-        padding-bottom: 30px;
-    }
-
-    // Only offered once the model is live and there is something to drag.
-    .thing-viewer__hint {
-        margin: 0;
-        font-size: 12px;
-        line-height: 1.5;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-
-    .thing-viewer[data-live] .thing-viewer__hint {
-        opacity: 0.4;
-    }
-
-    .thing-viewer[data-still] .thing-viewer__reset {
+    .thing:not([data-live]) .thing__live {
         display: none;
     }
 
-    .thing-viewer__stage {
-        position: relative;
-        min-height: 0;
-        overflow: hidden;
-        outline: none;
-    }
+    // Set by things.js once it knows this browser can draw them in 3D.
+    // Up and down still scroll the page under a finger; across turns the thing.
+    .things[data-ready] .thing__stage {
+        cursor: grab;
+        touch-action: pan-y pinch-zoom;
 
-    .thing-viewer__poster {
-        position: absolute;
-        left: 50%;
-        top: 50%;
-        max-width: none;
-        transform: translate(-50%, -50%);
-        pointer-events: none;
-        user-select: none;
-    }
-
-    .thing-viewer__frame {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        // Matches the viewer's own scheme. Without it, a browser in dark mode
-        // gives the frame a solid background and the paper stops showing through.
-        color-scheme: light dark;
-        opacity: 0;
-        pointer-events: none;
-    }
-
-    .thing-viewer[data-live] {
-        .thing-viewer__frame {
-            opacity: 1;
-            pointer-events: auto;
+        &[data-held] {
+            cursor: grabbing;
         }
-
-        .thing-viewer__poster {
-            visibility: hidden;
-        }
-    }
-
-    .thing-viewer__caption {
-        min-width: 0;
-    }
-
-    .thing-viewer__steps {
-        flex: none;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
-
-    .thing-viewer__count {
-        font-size: 12px;
-        line-height: 1.5;
-        opacity: 0.4;
-        font-variant-numeric: tabular-nums;
-    }
-}
-
-@media (max-width: 1099px) {
-    body.homepage .thing-viewer__bar {
-        padding-top: 16px;
     }
 }
 
 @media (max-width: 599px) {
-    body.homepage {
-        .things {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 26px 12px;
-        }
-
-        .thing-viewer__bar,
-        .thing-viewer__foot {
-            padding-left: 16px;
-            padding-right: 16px;
-        }
-
-        .thing-viewer__foot {
-            padding-bottom: 24px;
-        }
+    body.homepage .things {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 26px 12px;
     }
-}
-
-// The picture travelling between the grid and the stage (see things.js).
-::view-transition-group(thing) {
-    animation-duration: 0.45s;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }

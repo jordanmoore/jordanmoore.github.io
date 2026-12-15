@@ -1,0 +1,14 @@
+{
+  "name": "things",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild things.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outfile=../things.js"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1"
+  }
+}

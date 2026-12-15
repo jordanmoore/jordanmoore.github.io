@@ -5,21 +5,24 @@ layout: homepage
 
 <main class="jm-feed">
     <article class="jm-post">
-        <header class="jm-post__header">
+        <header class="jm-post__header things-header">
             <h1>Things</h1>
-            <p class="jm-post__date">Books, gadgets and other objects, in 3D</p>
+            <p class="jm-post__date">Some stuff I like</p>
+            <p class="things-hint" hidden>Drag to turn</p>
+            <button class="things-reset" type="button" hidden>Reset</button>
         </header>
         <ul class="things">
             {% for thing in site.data.things %}
-            <li>
-                <a class="thing" href="#{{ thing.id }}" data-thing="{{ thing.id }}">
-                    <img class="thing__art" src="/things/viewer/posters/{{ thing.id }}.webp" alt="" width="860" height="900" {% if forloop.index > 6 %}loading="lazy" {% endif %}decoding="async">
-                    <span class="thing__name">{{ thing.name }}</span>
-                    <span class="thing__meta">{{ thing.meta }}</span>
-                </a>
+            <li class="thing" id="{{ thing.id }}" data-thing="{{ thing.id }}">
+                <div class="thing__stage">
+                    <img class="thing__art" src="/things/viewer/posters/{{ thing.id }}.webp" alt="" width="860" height="900" draggable="false" {% if forloop.index > 6 %}loading="lazy" {% endif %}decoding="async">
+                </div>
+                <p class="thing__name" id="{{ thing.id }}-name">{{ thing.name }}</p>
+                <p class="thing__meta" id="{{ thing.id }}-meta">{{ thing.meta }}</p>
             </li>
             {% endfor %}
         </ul>
+        <p id="things-help" hidden>Drag, or use the arrow keys, to turn it. Home puts it back.</p>
     </article>
 
     <footer class="jm-footer">
@@ -27,26 +30,4 @@ layout: homepage
     </footer>
 </main>
 
-<dialog class="thing-viewer" aria-labelledby="thing-viewer-name" aria-describedby="thing-viewer-meta">
-    <div class="thing-viewer__bar">
-        <button class="thing-viewer__close" type="button" aria-label="Back to Things"><span aria-hidden="true">&larr;</span> Things</button>
-        <p class="thing-viewer__hint">Drag to turn</p>
-        <button class="thing-viewer__reset" type="button" hidden>Reset</button>
-    </div>
-    <div class="thing-viewer__stage" tabindex="-1">
-        <img class="thing-viewer__poster" alt="" width="860" height="900" decoding="async">
-    </div>
-    <div class="thing-viewer__foot">
-        <div class="thing-viewer__caption" aria-live="polite">
-            <p class="thing__name" id="thing-viewer-name"></p>
-            <p class="thing__meta" id="thing-viewer-meta"></p>
-        </div>
-        <div class="thing-viewer__steps">
-            <button type="button" data-step="-1" aria-label="Previous thing"><span aria-hidden="true">&larr;</span></button>
-            <span class="thing-viewer__count" aria-hidden="true"></span>
-            <button type="button" data-step="1" aria-label="Next thing"><span aria-hidden="true">&rarr;</span></button>
-        </div>
-    </div>
-</dialog>
-<link rel="prefetch" href="/things/viewer/index.html?embed">
 <script defer src="/things/things.js"></script>
