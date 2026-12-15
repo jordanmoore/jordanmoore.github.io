@@ -11,7 +11,7 @@ excerpt: "Computers got faster and thinner, and the way work happens on computer
 
 That line has stuck with me for years. Eno said it thirty years ago and I think it's still true for most people - computers got faster and thinner, and the way work happens on computers is changing by the week, yet the way we sit hunched over them hasn't changed at all.
 
-What has changed, at least for me, is the input. Over the last few months I've mostly stopped typing prompts (which feels like walking through quicksand any time I go back to it) and started speaking things into existence using Superwhisper. The funny thing was though, I was still doing all of that talking from the same office chair with the same posture craning over the same keyboard and mouse. It didn't add up that the work itself has fundamentally changed but the literal physical shape of it hasn't.
+What has changed, at least for me, is the input. Over the last few months I've mostly stopped typing prompts (which feels like walking through quicksand any time I go back to it) and started speaking things into existence using [Superwhisper](https://superwhisper.com). The funny thing was though, I was still doing all of that talking from the same office chair with the same posture craning over the same keyboard and mouse. It didn't add up that the work itself has fundamentally changed but the literal physical shape of it hasn't.
 
 A lot of my ideas tend to come when I'm walking, or pacing a room, or sat in a coffee shop. I get some sort of clarity from movement that I don't get at a desk. I bought a standing desk two years ago and it went some way towards fixing it, but it wasn't _quite_ the solution because it's still motionless work just in a different posture.
 
