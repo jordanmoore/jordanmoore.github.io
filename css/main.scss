@@ -1344,6 +1344,26 @@ body.homepage {
             border-left: 1px solid var(--line);
         }
 
+        .clicker {
+            position: relative;
+            margin: 36px 0;
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+                border-radius: 0;
+            }
+        }
+
+        .clicker__labels {
+            position: absolute;
+            inset: 0;
+            background: var(--ink);
+            -webkit-mask: url("/img/clicker-labels.svg") center / 100% 100% no-repeat;
+            mask: url("/img/clicker-labels.svg") center / 100% 100% no-repeat;
+        }
+
         .date-tag {
             color: var(--ink);
             opacity: 0.4;
