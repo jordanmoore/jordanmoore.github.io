@@ -948,14 +948,16 @@ body.homepage {
         margin-top: 17px;
     }
 
-    .jm-figure__name {
+    .jm-figure__name,
+    .thing__name {
         font-size: 14px;
         font-weight: 500;
         line-height: 1.5;
         margin: 0;
     }
 
-    .jm-figure__role {
+    .jm-figure__role,
+    .thing__meta {
         font-size: 12px;
         line-height: 1.5;
         opacity: 0.4;
@@ -1570,3 +1572,5 @@ footer {
         opacity: 0;
     }
 }
+
+@import "things";

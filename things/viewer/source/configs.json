@@ -1,0 +1,152 @@
+{
+  "ipod": [
+    "iPod classic",
+    "Apple · 6th generation · Silver",
+    0,
+    0,
+    0.136,
+    0.102,
+    22,
+    8
+  ],
+  "midori": [
+    "MD Notebook",
+    "Midori · A5 · Cream",
+    0,
+    -0.007,
+    0.281,
+    0.213,
+    -26,
+    12
+  ],
+  "anbernic": [
+    "RG35XX Pro",
+    "Anbernic · White",
+    0,
+    0,
+    0.171,
+    0.126,
+    24,
+    11
+  ],
+  "nes": [
+    "NES Mini",
+    "Nintendo · Classic Mini",
+    0,
+    0,
+    0.165,
+    0.227,
+    30,
+    28
+  ],
+  "snes": [
+    "SNES Mini",
+    "Nintendo · Classic Mini · PAL",
+    0,
+    0,
+    0.201,
+    0.228,
+    -26,
+    42
+  ],
+  "ipad": [
+    "iPad Pro",
+    "Apple · M4 · 13-inch · Space Black",
+    0,
+    0,
+    0.36,
+    0.308,
+    -31,
+    11
+  ],
+  "po33": [
+    "Pocket Operator K.O!",
+    "Teenage Engineering · PO-33",
+    0,
+    0,
+    0.276,
+    0.166,
+    27,
+    9
+  ],
+  "xm6": [
+    "WH-1000XM6",
+    "Sony · Black",
+    0,
+    0,
+    0.25,
+    0.223,
+    51,
+    -2
+  ],
+  "milky": [
+    "Milky",
+    "Blur · Hyde Park · 2012",
+    0,
+    0,
+    0.192,
+    0.142,
+    25,
+    10
+  ],
+  "iamthat": [
+    "I Am That",
+    "Sri Nisargadatta Maharaj",
+    0,
+    0,
+    0.291,
+    0.21,
+    -24,
+    10
+  ],
+  "creative": [
+    "The Creative Act",
+    "Rick Rubin · A Way of Being",
+    0,
+    -0.009,
+    0.302,
+    0.224,
+    -26,
+    12
+  ],
+  "owala": [
+    "FreeSip",
+    "Owala · 32 oz · Blue Steel",
+    0,
+    0,
+    0.346,
+    0.185,
+    -55,
+    7
+  ],
+  "k3": [
+    "K3",
+    "Keychron · UK ISO",
+    0,
+    0,
+    0.222,
+    0.39,
+    -19,
+    52
+  ],
+  "element": [
+    "Element",
+    "Skateboard · Red & Black",
+    0,
+    0,
+    0.96,
+    0.457,
+    24,
+    7
+  ],
+  "timeless": [
+    "The Timeless Way of Building",
+    "Christopher Alexander",
+    0,
+    0,
+    0.258,
+    0.211,
+    -24,
+    10
+  ]
+}

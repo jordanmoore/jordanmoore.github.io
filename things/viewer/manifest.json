@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ipod",
+    "title": "iPod classic",
+    "detail": "Apple · 6th generation · Silver",
+    "model": "ipod.glb",
+    "poster": "posters/ipod.webp",
+    "bytes": 765788,
+    "camera": {
+      "targetY": 0,
+      "height": 0.136,
+      "width": 0.102,
+      "azimuth": 22,
+      "elevation": 8
+    }
+  },
+  {
+    "id": "midori",
+    "title": "MD Notebook",
+    "detail": "Midori · A5 · Cream",
+    "model": "midori.glb",
+    "poster": "posters/midori.webp",
+    "bytes": 1073880,
+    "camera": {
+      "targetY": -0.007,
+      "height": 0.281,
+      "width": 0.213,
+      "azimuth": -26,
+      "elevation": 12
+    }
+  },
+  {
+    "id": "anbernic",
+    "title": "RG35XX Pro",
+    "detail": "Anbernic · White",
+    "model": "anbernic.glb",
+    "poster": "posters/anbernic.webp",
+    "bytes": 3139848,
+    "camera": {
+      "targetY": 0,
+      "height": 0.171,
+      "width": 0.126,
+      "azimuth": 24,
+      "elevation": 11
+    }
+  },
+  {
+    "id": "nes",
+    "title": "NES Mini",
+    "detail": "Nintendo · Classic Mini",
+    "model": "nes.glb",
+    "poster": "posters/nes.webp",
+    "bytes": 829316,
+    "camera": {
+      "targetY": 0,
+      "height": 0.165,
+      "width": 0.227,
+      "azimuth": 30,
+      "elevation": 28
+    }
+  },
+  {
+    "id": "snes",
+    "title": "SNES Mini",
+    "detail": "Nintendo · Classic Mini · PAL",
+    "model": "snes.glb",
+    "poster": "posters/snes.webp",
+    "bytes": 1403828,
+    "camera": {
+      "targetY": 0,
+      "height": 0.201,
+      "width": 0.228,
+      "azimuth": -26,
+      "elevation": 42
+    }
+  },
+  {
+    "id": "ipad",
+    "title": "iPad Pro",
+    "detail": "Apple · M4 · 13-inch · Space Black",
+    "model": "ipad.glb",
+    "poster": "posters/ipad.webp",
+    "bytes": 1221732,
+    "camera": {
+      "targetY": 0,
+      "height": 0.36,
+      "width": 0.308,
+      "azimuth": -31,
+      "elevation": 11
+    }
+  },
+  {
+    "id": "po33",
+    "title": "Pocket Operator K.O!",
+    "detail": "Teenage Engineering · PO-33",
+    "model": "po33.glb",
+    "poster": "posters/po33.webp",
+    "bytes": 2960592,
+    "camera": {
+      "targetY": 0,
+      "height": 0.276,
+      "width": 0.166,
+      "azimuth": 27,
+      "elevation": 9
+    }
+  },
+  {
+    "id": "xm6",
+    "title": "WH-1000XM6",
+    "detail": "Sony · Black",
+    "model": "xm6.glb",
+    "poster": "posters/xm6.webp",
+    "bytes": 2643296,
+    "camera": {
+      "targetY": 0,
+      "height": 0.25,
+      "width": 0.223,
+      "azimuth": 51,
+      "elevation": -2
+    }
+  },
+  {
+    "id": "milky",
+    "title": "Milky",
+    "detail": "Blur · Hyde Park · 2012",
+    "model": "milky.glb",
+    "poster": "posters/milky.webp",
+    "bytes": 1538364,
+    "camera": {
+      "targetY": 0,
+      "height": 0.192,
+      "width": 0.142,
+      "azimuth": 25,
+      "elevation": 10
+    }
+  },
+  {
+    "id": "iamthat",
+    "title": "I Am That",
+    "detail": "Sri Nisargadatta Maharaj",
+    "model": "iamthat.glb",
+    "poster": "posters/iamthat.webp",
+    "bytes": 1563944,
+    "camera": {
+      "targetY": 0,
+      "height": 0.291,
+      "width": 0.21,
+      "azimuth": -24,
+      "elevation": 10
+    }
+  },
+  {
+    "id": "creative",
+    "title": "The Creative Act",
+    "detail": "Rick Rubin · A Way of Being",
+    "model": "creative.glb",
+    "poster": "posters/creative.webp",
+    "bytes": 1421368,
+    "camera": {
+      "targetY": -0.009,
+      "height": 0.302,
+      "width": 0.224,
+      "azimuth": -26,
+      "elevation": 12
+    }
+  },
+  {
+    "id": "owala",
+    "title": "FreeSip",
+    "detail": "Owala · 32 oz · Blue Steel",
+    "model": "owala.glb",
+    "poster": "posters/owala.webp",
+    "bytes": 999576,
+    "camera": {
+      "targetY": 0,
+      "height": 0.346,
+      "width": 0.185,
+      "azimuth": -55,
+      "elevation": 7
+    }
+  },
+  {
+    "id": "k3",
+    "title": "K3",
+    "detail": "Keychron · UK ISO",
+    "model": "k3.glb",
+    "poster": "posters/k3.webp",
+    "bytes": 1937372,
+    "camera": {
+      "targetY": 0,
+      "height": 0.222,
+      "width": 0.39,
+      "azimuth": -19,
+      "elevation": 52
+    }
+  },
+  {
+    "id": "element",
+    "title": "Element",
+    "detail": "Skateboard · Red & Black",
+    "model": "element.glb",
+    "poster": "posters/element.webp",
+    "bytes": 2665108,
+    "camera": {
+      "targetY": 0,
+      "height": 0.96,
+      "width": 0.457,
+      "azimuth": 24,
+      "elevation": 7
+    }
+  },
+  {
+    "id": "timeless",
+    "title": "The Timeless Way of Building",
+    "detail": "Christopher Alexander",
+    "model": "timeless.glb",
+    "poster": "posters/timeless.webp",
+    "bytes": 1658016,
+    "camera": {
+      "targetY": 0,
+      "height": 0.258,
+      "width": 0.211,
+      "azimuth": -24,
+      "elevation": 10
+    }
+  }
+]

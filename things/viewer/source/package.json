@@ -1,0 +1,8 @@
+{
+ "name":"things-viewer",
+ "private":true,
+ "type":"module",
+ "scripts":{"build":"esbuild player.js --bundle --minify --outfile=bundle.js && node pack.cjs"},
+ "dependencies":{"three":"0.187.0"},
+ "devDependencies":{"esbuild":"0.28.1"}
+}
