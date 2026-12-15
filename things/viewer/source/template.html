@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Things</title>
+<style>
+:root{--bg:white;--ink:#272727;--hair:#0002;--hover:#0000000a}
+@media(prefers-color-scheme:dark){:root{--bg:#151516;--ink:#eee;--hair:#fff3;--hover:#fff2}}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--ink)}
+:is(canvas,#poster){display:block;outline-offset:-3px;width:100vw;height:100dvh;cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+nav{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;padding:3px;background:var(--bg);border:1px solid var(--hair);border-radius:32px}
+button{color:inherit;border:0;background:transparent;border-radius:50%;cursor:pointer;padding:10px}
+button:hover,button[aria-pressed=true]{background:var(--hover)}
+svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#spin[aria-pressed=true] .play,#spin[aria-pressed=false] .pause,.embed nav{display:none}
+.embed body{background:transparent}
+html:not(.embed) :is(canvas,#poster){height:calc(100dvh - 60px)}
+#error{position:absolute;inset:45% 0 auto;text-align:center;font:14px system-ui}
+#poster{object-fit:contain;cursor:default;touch-action:auto}nav[hidden]{display:none}
+</style></head><body>
+<canvas id="item" tabindex="0" aria-label="Things. Drag or use arrow keys to rotate. Scroll, pinch or use plus and minus to zoom. Double-click or press 0 to reset."></canvas>
+<nav aria-label="Model controls">
+<button id="spin" aria-pressed="false" aria-label="Auto-rotate" title="Auto-rotate"><svg viewBox="0 0 24 24"><path class="play" d="M6.5 4 20 12 6.5 20Z"/><path class="pause" d="M8 5v14M16 5v14"/></svg></button>
+<button id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button>
+<button id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button>
+<button id="home" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24"><path d="M4 10a8.3 8.3 0 1 1 1.6 7.2M4 4.8V10h5.2"/></svg></button>
+</nav><p hidden id="error">The 3D model could not load. Try a browser with WebGL 2 enabled.</p>
+<script type="application/octet-stream" id="binary">BINARY</script><script>PLAYER</script></body></html>

@@ -1,0 +1,63 @@
+# The Things gallery, in display order.
+# `id` matches the poster and model filenames in /things/viewer/.
+# `name` and `meta` are the caption shown under each one.
+
+- id: ipod
+  name: iPod classic
+  meta: Apple, 6th generation
+
+- id: midori
+  name: MD Notebook
+  meta: Midori, A5
+
+- id: anbernic
+  name: RG35XX Pro
+  meta: Anbernic
+
+- id: nes
+  name: NES Mini
+  meta: Nintendo, Classic Mini
+
+- id: snes
+  name: SNES Mini
+  meta: Nintendo, Classic Mini, PAL
+
+- id: ipad
+  name: iPad Pro
+  meta: Apple, M4, 13-inch
+
+- id: po33
+  name: Pocket Operator
+  meta: Teenage Engineering, PO-33 K.O!
+
+- id: xm6
+  name: WH-1000XM6
+  meta: Sony
+
+- id: milky
+  name: Milky
+  meta: Blur, Hyde Park, 2012
+
+- id: iamthat
+  name: I Am That
+  meta: Sri Nisargadatta Maharaj
+
+- id: creative
+  name: The Creative Act
+  meta: Rick Rubin
+
+- id: owala
+  name: FreeSip
+  meta: Owala, 32 oz
+
+- id: k3
+  name: K3
+  meta: Keychron, UK ISO
+
+- id: element
+  name: Element
+  meta: Skateboard
+
+- id: timeless
+  name: The Timeless Way of Building
+  meta: Christopher Alexander

@@ -1,0 +1,33 @@
+<style>
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.02em}
+#label{display:flex;align-items:baseline;gap:14px;padding:0 4vw;height:64px;justify-content:center;box-sizing:border-box;padding-top:26px}
+#name{font-size:21px;font-weight:550;letter-spacing:-.04em}
+#info,#count{font-size:14px;opacity:.7}#count{position:absolute;right:4vw;font-variant-numeric:tabular-nums}
+#row{position:absolute;display:flex;justify-content:center;align-items:center;gap:clamp(2px,.53vw,9px);overflow:auto;scrollbar-width:none;bottom:20px;width:100%;padding:0 14px}
+#row a{display:flex;align-items:center;justify-content:center;border-radius:13px;flex:none;width:min(5.61vw,72px);height:min(5.61vw,72px);border:1px solid transparent;transition:background .16s,border-color .16s;color:inherit}
+#row img{width:96%;height:96%;object-fit:contain}
+#row a:hover{background:var(--hover)}#row a[aria-current=true]{background:var(--hover);border-color:var(--hair)}
+#prev,#next{position:absolute;top:44%;border:1px solid var(--hair)}
+#prev{left:4vw}#next{right:4vw}
+html:not(.embed) :is(canvas,#poster){height:calc(100dvh - 218px)}
+nav{bottom:108px}
+.embed #row,.embed #label,.embed #prev,.embed #next{display:none}
+@media(max-width:720px),(max-height:640px){
+#label{height:70px;flex-direction:column;align-items:center;justify-content:center;padding-top:6px;gap:4px}
+#name{font-size:18px}#info{font-size:12px}#count{display:none}
+#row{padding:0 5px;gap:2px;bottom:10px;flex-wrap:wrap;max-width:436px;left:50%;transform:translateX(-50%)}#row a{height:min(calc((100vw - 26px)/8),50px);width:min(calc((100vw - 26px)/8),50px);border-radius:10px}
+#prev,#next{display:none}
+nav{bottom:119px}html:not(.embed) :is(canvas,#poster){height:calc(100dvh - 234px)}
+}
+@media(max-height:525px) and (min-aspect-ratio: 6/5){
+#label{position:absolute;left:3%;align-items:flex-start}#row{height:min(98dvh,330px);flex-direction:column;left:auto;width:95px;right:4px;bottom:50%;transform:translateY(50%);gap:1px}#row a{width:min(11.75vh,40px);height:min(11.75vh,40px)}
+nav{bottom:12px;left:3%;transform:none}html:not(.embed) :is(canvas,#poster){height:100dvh;width:calc(100vw - 183px);margin-left:90px}
+}
+#row a[aria-current=true]{outline-offset:2px}
+canvas[aria-busy=true]{cursor:progress}
+#poster{object-fit:contain;cursor:default;touch-action:auto}nav[hidden]{display:none}
+</style>
+<header id="label" aria-live="polite"><span id="name"></span><span id="info"></span><span id="count"></span></header>
+<button id="prev" title="Previous object" aria-label="Previous object"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="next" title="Next object" aria-label="Next object"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="row">THUMBS</div>

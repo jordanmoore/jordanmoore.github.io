@@ -9,7 +9,7 @@ url: "https://jordanm.co.uk"
 github: [metadata]
 twitter_username: jordanmoore
 github_username: jordanmoore
-exclude: [node_modules, Gemfile, Gemfile.lock, package.json, package-lock.json, gulpfile.js, README.md]
+exclude: [node_modules, Gemfile, Gemfile.lock, package.json, package-lock.json, gulpfile.js, README.md, things/viewer/source, things/viewer/README.md, things/viewer/REFERENCES.md]
 plugins:
   - jekyll-paginate
   - jekyll-redirect-from
@@ -32,6 +32,13 @@ defaults:
       path: "notes"
     values:
       sitemap: false
+  # Things is live but unlisted for now. To launch it, delete this block
+  # and add a link to it in _includes/jm-chrome.html.
+  - scope:
+      path: "things"
+    values:
+      sitemap: false
+      noindex: true
 
 # Build settings
 markdown: kramdown
