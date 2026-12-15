@@ -2,27 +2,6 @@
 // Captions share the name + role style of the portrait (see main.scss).
 
 body.homepage {
-    .things-header {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        column-gap: 16px;
-        align-items: baseline;
-        max-width: none; // headers are capped to the text column everywhere else
-
-        h1 {
-            grid-column: 1 / -1;
-        }
-    }
-
-    // Shown by things.js once it knows the things can be turned.
-    .things-hint {
-        margin: 2px 0 0;
-        font-size: 12px;
-        line-height: 1.5;
-        color: var(--ink);
-        opacity: 0.4;
-    }
-
     .things {
         list-style: none;
         margin: 0;
