@@ -1,6 +1,6 @@
 # Things · website handoff
 
-> **On jordanm.co.uk** this folder is the handoff package exactly as supplied, so a newer one can be dropped in over it. The page people see is `/things/index.html`, which lists the posters and opens this viewer in a frame (`index.html?embed#id`) through `/things/things.js`. Names and descriptions live in `/_data/things.yml`, and each `id` there has to match one in `manifest.json`. `source/` and the Markdown files are kept out of the published site by `exclude` in `/_config.yml`.
+> **On jordanm.co.uk** this folder is the handoff package as supplied, so a newer one can be dropped in over it. Only the models, posters and `manifest.json` are published. The page people see is `/things/index.html`, which shows the posters and draws each model in place with its own script (`/things/_src/things.js`, built to `/things/things.js`). That script follows the lighting and framing in `source/player.js`, so changes there need carrying across. Names and descriptions live in `/_data/things.yml`, and each `id` there has to match one in `manifest.json`. `index.html`, `source/` and the Markdown files are kept out of the published site by `exclude` in `/_config.yml`.
 
 This folder contains all 15 objects. The viewer runs without a build or external scripts. The models include their own textures. Each is a visual reconstruction with some estimated details.
 
