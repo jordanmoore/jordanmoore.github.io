@@ -194,7 +194,6 @@ function addCollarOcclusion(material) {
 
 const list = document.querySelector('.things');
 const hint = document.querySelector('.things-hint');
-const resetButton = document.querySelector('.things-reset');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const saving = navigator.connection && navigator.connection.saveData;
 
@@ -274,13 +273,6 @@ function turned(thing) {
   );
 }
 
-function updateControls() {
-  if (!studio || !hint || !resetButton) return;
-  const any = things.some(turned);
-  hint.hidden = any;
-  resetButton.hidden = !any;
-}
-
 function request() {
   if (!raf) raf = requestAnimationFrame(tick);
 }
@@ -318,7 +310,6 @@ function tick(now) {
     if (thing.stale) draw(thing);
   });
 
-  updateControls();
   if (moving) request();
 }
 
@@ -394,7 +385,6 @@ function reset(thing) {
     thing.turnBy = 0;
     thing.tiltBy = 0;
     thing.el.removeAttribute('data-live');
-    updateControls();
   }
 }
 
@@ -449,7 +439,6 @@ function listen(thing) {
     gesture.tilt = 0;
     thing.homing = false;
     wake(thing);
-    updateControls();
     request();
   });
 
@@ -475,7 +464,6 @@ function listen(thing) {
       thing.tiltBy += turn[1] * KEY_STEP;
       thing.homing = false;
       wake(thing);
-      updateControls();
       request();
     } else if (event.key === 'Home' || event.key === '0' || (event.key === 'Escape' && turned(thing))) {
       event.preventDefault();
@@ -497,14 +485,6 @@ if (things.length) {
   const begin = () => {
     if (!getStudio()) return;
     things.forEach(listen);
-    if (resetButton) {
-      resetButton.addEventListener('click', (event) => {
-        const first = things.find(turned);
-        things.forEach(reset);
-        // The button is about to go, so hand keyboard focus somewhere useful.
-        if (event.detail === 0 && first) first.stage.focus({ preventScroll: true });
-      });
-    }
     new ResizeObserver(() => {
       things.forEach((thing) => {
         if (thing.model) thing.stale = true;

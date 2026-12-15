@@ -14,30 +14,13 @@ body.homepage {
         }
     }
 
-    // Says the things can be turned, then becomes the way to put them back.
-    .things-hint,
-    .things-reset {
+    // Shown by things.js once it knows the things can be turned.
+    .things-hint {
         margin: 2px 0 0;
         font-size: 12px;
         line-height: 1.5;
         color: var(--ink);
         opacity: 0.4;
-    }
-
-    .things-reset {
-        appearance: none;
-        margin: -6px -10px -8px;
-        padding: 8px 10px;
-        border: 0;
-        background: none;
-        font-family: inherit;
-        cursor: pointer;
-        transition: opacity 0.16s ease;
-
-        &:hover,
-        &:focus-visible {
-            opacity: 1;
-        }
     }
 
     .things {
@@ -50,8 +33,6 @@ body.homepage {
     }
 
     .thing {
-        text-align: center;
-        text-wrap: balance;
         scroll-margin-top: 96px;
     }
 
