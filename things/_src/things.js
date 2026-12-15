@@ -193,7 +193,6 @@ function addCollarOcclusion(material) {
 // The page.
 
 const list = document.querySelector('.things');
-const hint = document.querySelector('.things-hint');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 const saving = navigator.connection && navigator.connection.saveData;
 
@@ -252,7 +251,6 @@ function getStudio() {
         request();
       };
       list.setAttribute('data-ready', '');
-      if (hint) hint.hidden = false;
     } catch (e) {
       studio = false;
     }
