@@ -10,33 +10,33 @@
   name: MD Notebook
   meta: Midori, A5
 
-- id: anbernic
-  name: RG35XX Pro
-  meta: Anbernic
+- id: po33
+  name: PO-33 K.O!
+  meta: Teenage Engineering
 
 - id: nes
   name: NES Mini
-  meta: Nintendo, Classic Mini
+  meta: Nintendo
 
 - id: snes
   name: SNES Mini
-  meta: Nintendo, Classic Mini, PAL
+  meta: Nintendo
 
-- id: ipad
-  name: iPad Pro
-  meta: Apple, M4, 13-inch
+- id: milky
+  name: Milky
+  meta: Blur
 
-- id: po33
-  name: Pocket Operator
-  meta: Teenage Engineering, PO-33 K.O!
+- id: anbernic
+  name: RG35XX Pro
+  meta: Anbernic
 
 - id: xm6
   name: WH-1000XM6
   meta: Sony
 
-- id: milky
-  name: Milky
-  meta: Blur, Hyde Park, 2012
+- id: ipad
+  name: iPad Pro M4
+  meta: Apple, 13-inch
 
 - id: iamthat
   name: I Am That
@@ -48,14 +48,14 @@
 
 - id: owala
   name: FreeSip
-  meta: Owala, 32 oz
+  meta: Owala
 
 - id: k3
   name: K3
   meta: Keychron, UK ISO
 
 - id: element
-  name: Element
+  name: Element Section 7.75″
   meta: Skateboard
 
 - id: timeless
