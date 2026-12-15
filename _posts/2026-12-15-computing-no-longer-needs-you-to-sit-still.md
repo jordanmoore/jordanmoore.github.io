@@ -2,14 +2,14 @@
 layout: article
 title: Computing No Longer Needs You to Sit Still
 date: '2026-12-15T01:00:00+01:00'
-excerpt: "Computers got faster and thinner, the way work happens on computers is changing by the week, yet the way we sit hunched over them hasn't changed at all."
+excerpt: "Computers got faster and thinner, and the way work happens on computers is changing by the week, yet the way we sit hunched over them hasn't changed at all."
 ---
 
 > "What's pissing me off is that it uses so little of my body."
 >
 > — Brian Eno on computers, [Wired, May 1995](https://joncarroll.org/blogs-blather/blog/brian-eno-interview-w-kevin-kelly-may-1-1995)
 
-That line has stuck with me for years. Eno said it thirty years ago and I think it's still true for most people - computers got faster and thinner, the way work happens on computers is changing by the week, yet the way we sit hunched over them hasn't changed at all.
+That line has stuck with me for years. Eno said it thirty years ago and I think it's still true for most people - computers got faster and thinner, and the way work happens on computers is changing by the week, yet the way we sit hunched over them hasn't changed at all.
 
 What has changed, at least for me, is the input. Over the last few months I've mostly stopped typing prompts (which feels like walking through quicksand any time I go back to it) and started speaking things into existence using Superwhisper. The funny thing was though, I was still doing all of that talking from the same office chair with the same posture craning over the same keyboard and mouse. It didn't add up that the work itself has fundamentally changed but the literal physical shape of it hasn't.
 
