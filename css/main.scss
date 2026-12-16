@@ -1340,6 +1340,12 @@ body.homepage {
             }
         }
 
+        // Semibold, not full bold, so emphasis doesn't shout in the body text.
+        strong,
+        b {
+            font-weight: 600;
+        }
+
         blockquote {
             margin: 0 0 21px;
             padding: 0 0 0 1.2em;
