@@ -747,6 +747,7 @@ body.homepage {
     --track-hover-strong: rgba(19, 18, 19, 0.18);
     --hairline: rgba(19, 18, 19, 0.16);
     --track: rgba(19, 18, 19, 0.1);
+    --disc: rgba(19, 18, 19, 0.07);
     --key-fill: rgba(19, 18, 19, 0.05);
     --link: #ef0300;
 
@@ -769,6 +770,7 @@ html[data-theme="dark"] body.homepage {
     --track-hover-strong: rgba(228, 230, 233, 0.22);
     --hairline: rgba(228, 230, 233, 0.25);
     --track: rgba(228, 230, 233, 0.14);
+    --disc: rgba(228, 230, 233, 0.1);
     --key-fill: rgba(228, 230, 233, 0.07);
     --link: #ff7a73;
 }
@@ -1466,15 +1468,17 @@ html[data-theme="dark"] body.homepage p u {
     background-color: rgba(255, 220, 90, 0.2);
 }
 
-html[data-theme="dark"] body.homepage .figure-art::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-        ellipse 48% 9% at 53% 90%,
-        rgba(153, 170, 197, 0.1),
-        transparent
-    );
+@media (min-width: 1100px) {
+    html[data-theme="dark"] body.homepage .figure-art::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse 48% 9% at 53% 90%,
+            rgba(153, 170, 197, 0.1),
+            transparent
+        );
+    }
 }
 
 @media (max-width: 1099px) {
@@ -1499,13 +1503,41 @@ html[data-theme="dark"] body.homepage .figure-art::before {
             flex-direction: row;
             align-items: center;
             justify-content: flex-start;
-            gap: 21px;
-            --art-w: 46px;
+            gap: 16px;
+            --art-w: 68px;
         }
 
         .figure-art {
+            height: calc(var(--art-w) * 1.12);
+            aspect-ratio: auto;
+            overflow: hidden;
+            border-radius: 0 0 calc(var(--art-w) / 2) calc(var(--art-w) / 2);
             cursor: pointer;
             -webkit-tap-highlight-color: transparent;
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 0;
+                bottom: 0;
+                left: 0;
+                height: var(--art-w);
+                border-radius: 50%;
+                background: var(--disc);
+            }
+        }
+
+        .figure-art__layer {
+            inset: auto;
+            top: calc(var(--art-w) * -12 / 316);
+            left: calc(var(--art-w) * -182 / 316);
+            width: calc(var(--art-w) * 690 / 316);
+            height: auto;
+            max-width: none;
+
+            &:first-child {
+                display: none;
+            }
         }
 
         .outfit-step {
