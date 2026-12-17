@@ -14,13 +14,13 @@
   name: PO-33 K.O!
   meta: Teenage Engineering
 
-- id: nes
-  name: NES Mini
-  meta: Nintendo
+- id: beastie
+  name: Beastie Boys Book
+  meta: Mike D & Ad-Rock
 
-- id: snes
-  name: SNES Mini
-  meta: Nintendo
+- id: element
+  name: Element Section 7.75″
+  meta: Skateboard
 
 - id: milky
   name: Milky
@@ -51,21 +51,21 @@
   name: FreeSip
   meta: Owala
 
+- id: nes
+  name: NES Mini
+  meta: Nintendo
+
+- id: snes
+  name: SNES Mini
+  meta: Nintendo
+
 - id: k3
   name: K3
   meta: Keychron, UK ISO
 
-- id: element
-  name: Element Section 7.75″
-  meta: Skateboard
-
 - id: timeless
   name: The Timeless Way of Building
   meta: Christopher Alexander
-
-- id: beastie
-  name: Beastie Boys Book
-  meta: Mike D & Ad-Rock
 
 - id: v60
   name: V60
