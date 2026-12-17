@@ -1,6 +1,6 @@
 ---
 layout: article
-title: Computing No Longer Needs You to Sit Still
+title: "Computing No\u00a0Longer\u00a0Needs You to Sit Still"
 date: '2026-12-15T01:00:00+01:00'
 excerpt: "Computers got faster and thinner, and the way work happens on computers is changing by the week, yet the way we sit hunched over them hasn't changed at all."
 ---
