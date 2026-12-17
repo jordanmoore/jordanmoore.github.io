@@ -205,6 +205,7 @@ const things = list
       id: el.dataset.thing,
       el,
       stage: el.querySelector('.thing__stage'),
+      view: el.querySelector('.thing__view'),
       canvas: null,
       context: null,
       frame: null, // camera framing from the manifest
@@ -320,7 +321,7 @@ function draw(thing) {
     thing.canvas = document.createElement('canvas');
     thing.canvas.className = 'thing__live';
     thing.context = thing.canvas.getContext('2d');
-    thing.stage.appendChild(thing.canvas);
+    thing.view.appendChild(thing.canvas);
   }
   if (thing.canvas.width !== w || thing.canvas.height !== h) {
     thing.canvas.width = w;
@@ -349,9 +350,11 @@ function trim() {
 }
 
 // Bring a thing to life: load its model, then draw it over its poster.
-function wake(thing) {
+function wake(thing, wanted) {
   thing.used = performance.now();
-  if (thing.model || thing.loading || studio === false) return;
+  if (thing.model || studio === false) return;
+  if (wanted) thing.stage.setAttribute('aria-busy', 'true');
+  if (thing.loading) return;
   thing.loading = framed
     .then(() => {
       if (!thing.frame || !getStudio()) throw new Error('still');
@@ -366,7 +369,8 @@ function wake(thing) {
     })
     .catch(() => {
       thing.loading = null;
-    });
+    })
+    .then(() => thing.stage.removeAttribute('aria-busy'));
 }
 
 function reset(thing) {
@@ -412,7 +416,7 @@ function listen(thing) {
     // to turn the thing (by heading sideways) before anything is done with it.
     const sure = event.pointerType !== 'touch';
     thing.gesture = { sure, dx: 0, dy: 0, turn: 0, tilt: 0 };
-    if (sure) wake(thing);
+    if (sure) wake(thing, true);
   });
 
   stage.addEventListener('pointermove', (event) => {
@@ -436,7 +440,7 @@ function listen(thing) {
     gesture.turn = 0;
     gesture.tilt = 0;
     thing.homing = false;
-    wake(thing);
+    wake(thing, true);
     request();
   });
 
@@ -445,7 +449,7 @@ function listen(thing) {
     thing.pointer = null;
     thing.gesture = null;
     stage.removeAttribute('data-held');
-    if (event.type === 'pointerup') wake(thing); // a tap wakes it too
+    if (event.type === 'pointerup') wake(thing, true); // a tap wakes it too
   };
   stage.addEventListener('pointerup', drop);
   stage.addEventListener('pointercancel', drop);
@@ -461,7 +465,7 @@ function listen(thing) {
       thing.turnBy += turn[0] * KEY_STEP;
       thing.tiltBy += turn[1] * KEY_STEP;
       thing.homing = false;
-      wake(thing);
+      wake(thing, true);
       request();
     } else if (event.key === 'Home' || event.key === '0' || (event.key === 'Escape' && turned(thing))) {
       event.preventDefault();

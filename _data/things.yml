@@ -25,6 +25,7 @@
 - id: milky
   name: Milky
   meta: Blur
+  scale: 0.75
 
 - id: anbernic
   name: RG35XX Pro

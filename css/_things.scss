@@ -31,6 +31,42 @@ body.homepage {
         &:focus-visible {
             outline: 1px solid var(--line);
         }
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            margin: -9px 0 0 -9px;
+            box-sizing: border-box;
+            border: 1.5px solid var(--track-hover-strong);
+            border-top-color: var(--ink);
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.16s ease;
+        }
+
+        &[aria-busy="true"] {
+            .thing__view {
+                opacity: 0.35;
+                transition-delay: 0.1s;
+            }
+
+            &::after {
+                opacity: 1;
+                transition-delay: 0.1s;
+                animation: thing-loading 0.8s linear infinite;
+            }
+        }
+    }
+
+    .thing__view {
+        position: absolute;
+        inset: 0;
+        transition: opacity 0.16s ease;
     }
 
     // The poster, and the canvas the model is drawn into once it is in use.
@@ -60,6 +96,18 @@ body.homepage {
         &[data-held] {
             cursor: grabbing;
         }
+    }
+}
+
+@keyframes thing-loading {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.homepage .thing__stage[aria-busy="true"]::after {
+        display: none;
     }
 }
 

@@ -13,7 +13,9 @@ layout: homepage
             {% for thing in site.data.things %}
             <li class="thing" id="{{ thing.id }}" data-thing="{{ thing.id }}">
                 <div class="thing__stage">
-                    <img class="thing__art" src="/things/viewer/posters/{{ thing.id }}.webp" alt="" width="860" height="900" draggable="false" {% if forloop.index > 6 %}loading="lazy" {% endif %}decoding="async">
+                    <div class="thing__view"{% if thing.scale %} style="scale: {{ thing.scale }}"{% endif %}>
+                        <img class="thing__art" src="/things/viewer/posters/{{ thing.id }}.webp" alt="" width="860" height="900" draggable="false" {% if forloop.index > 6 %}loading="lazy" {% endif %}decoding="async">
+                    </div>
                 </div>
                 <p class="thing__name" id="{{ thing.id }}-name">{{ thing.name }}</p>
                 <p class="thing__meta" id="{{ thing.id }}-meta">{{ thing.meta }}</p>
