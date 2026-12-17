@@ -1,22 +1,16 @@
 ---
-layout: post
-published: false
+layout: article
 title: Building with Content Choreography
 date: '2012-04-26T21:05:00+01:00'
-tags:
-- responsive web design
-- content choreography
-- flexbox
-redirect_from:
-   -  http%3A//www.jordanm.co.uk/post/21863299677/building-with-content-choreography
-summary: Responsive Web Design allows us to change layouts and element appearance based upon the width and/or height of the destination device. It&#8217;s the ideal scenario for users, coders and content coordinators alike - same site, same code, same content, just optimised for your experience depending on the display properties of the device you are using.
-label: Method
+permalink: /2012/04/26/building-with-content-choreography
+sitemap: false
+noindex: true
 ---
 <p>Responsive Web Design allows us to change layouts and element appearance based upon the width and/or height of the destination device. It&#8217;s the ideal scenario for users, coders and content coordinators alike - same site, same code, same content, just optimised for your experience depending on the display properties of the device you are using.</p>
 
 <p>There can be stumbling blocks along the way to a beautiful unified site that runs perfectly on all platforms, which I&#8217;ll not go into as they are well documented (think, responsive images, page weight and so-on). The one that has been teasing me for a while is Content Choreography. Trent Walton <a href="http://trentwalton.com/2011/07/14/content-choreography/">wrote a great article on the matter</a>. My key takeaway from his article was that when it comes to the narrow width single column view, content stacking is unavoidable and the approach the majority of us take is to simply stack the page elements in the order they appear in our document order.</p>
 
-<p><img src="http://media.tumblr.com/tumblr_m33rrog1f71qcjdi5.jpg" alt=""/></p>
+<p><img src="https://media.tumblr.com/tumblr_m33rrog1f71qcjdi5.jpg" alt=""/></p>
 
 <p>What happens when this order isn&#8217;t ideal for a narrow single column viewport but it works as we want it to for others? We want to make the most of the confined space and let key content and components flourish, but sometimes our hierarchy of elements can prevent that from happening. Say for example we want to present an article in the narrow single column view, but before the article appears in the stacking order we have: a header (containing site name etc), navigation, maybe even a banner advertisement, then the article. The heart of the page is buried beneath items that may be less important in this context. Rather than brutally hiding these items with a display:none property we can reorder them using another CSS property - <strong>flexbox</strong>.</p>
 
@@ -38,13 +32,4 @@ label: Method
 
 <p>So unless anybody points out some fundamental flaws in this technique, and <a href="http://twitter.com/jordanmoore">please feel free to do so</a> if there are any, then I plan to use this a lot when building responsive sites. I can see it causing some extra foresight when building for mobile first although I don&#8217;t think that&#8217;s an entirely bad thing, you would essentially build for mobile fallbacks and the larger context&#8217;s document order first, then re-order to the ideal choreographed scenario when finished. To be honest, I&#8217;m still figuring that part out, the best way to approach this, as with everything else in responsive web design is to build and refine and repeat.</p>
 
-<p><a href="http://www.jordanm.co.uk/contentchoreography">View demo</a> (resize your browser window to see the narrow column reordering)
-<a href="http://www.jordanm.co.uk/contentchoreographydemo">View explanation demo</a></p>
-
-<h2>Update</h2>
-
-<p>Thanks to the good work of <a href="http://twitter.com/irishstu">Stewart Curry</a> and <a href="http://twitter.com/sturobson">Stuart Robson</a>, this technique has a mixin for your favourite CSS pre-processor:</p>
-
-<ul><li><a href="http://www.alwaystwisted.com/post.php?s=2012-05-17-content-choreography-mixins-in-less">Content Choreography LESS mixin</a> by Stu Robson</li>
-<li><a href="http://blog.woop.ie/post/23227066135/content-choreography-mixin">Content Choreography SASS mixin</a> by Stewart Curry</li>
-</ul><p><a href="http://farm9.staticflickr.com/8368/8405185756_3578971882_h.jpg" class="cover" data-credit="© Kryziz Bonny" data-link="http://www.flickr.com/photos/kryziz"></a></p>
+<p><a href="/lab/contentchoreography/">View demo</a></p>
