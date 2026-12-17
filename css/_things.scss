@@ -17,6 +17,11 @@ body.homepage {
         scroll-margin-top: 96px;
     }
 
+    .thing .thing__name {
+        padding: 1px 0;
+        line-height: 1.35;
+    }
+
     .thing__stage {
         position: relative;
         aspect-ratio: 860 / 900;

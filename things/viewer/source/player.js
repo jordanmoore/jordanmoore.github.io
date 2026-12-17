@@ -128,6 +128,7 @@ async function show(id){
    let mat=m.material;
    if(mat.normalMap)mat.normalMap.anisotropy=4;
    if(id==='po33'&&mat.name.includes('foil'))addCollarOcclusion(mat);
+   if(id==='v60')finishV60(mat);
    if(mat.map)mat.map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
    if(mat.name.startsWith('Display')){mat.emissiveMap=mat.map;mat.emissive.setScalar(.37);mat.color.setScalar(.6)}
    });
@@ -144,7 +145,7 @@ async function show(id){
  canvas.removeAttribute('aria-busy');
  if(model)scene.remove(model);
  model=obj;scene.add(model);rig(id);
- renderer.toneMappingExposure={midori:.82,anbernic:.819,ipod:.92,ipad:1.06,snes:.842,nes:.795,xm6:1.04,po33:1.01,milky:.817,iamthat:.91,creative:.868,owala:1,k3:.95,element:.88,timeless:.803}[id];
+ renderer.toneMappingExposure={midori:.82,anbernic:.819,ipod:.92,ipad:1.06,snes:.842,nes:.795,xm6:1.04,po33:1.01,milky:.817,iamthat:.91,creative:.868,owala:1,k3:.95,element:.88,timeless:.803,beastie:.905,v60:1,tolkien:.92}[id];
  if(get('name')){get('name').textContent=f[0];get('info').textContent=f[1];get('count').textContent=String(ids.indexOf(id)+1).padStart(2,'0')+' / '+String(ids.length).padStart(2,'0');
  document.querySelectorAll('[data-id]').forEach(a=>a.setAttribute('aria-current',a.dataset.id===id?'true':'false'))}
  
@@ -173,4 +174,52 @@ function addCollarOcclusion(material){
  };
 }
 
+}
+
+function finishV60(mat){
+ if(!mat.name.startsWith('V60'))return;
+ mat.transparent=true;
+ mat.depthWrite=false;
+ const strength=mat.opacity;
+ if(mat.name.includes('spiral') || mat.name.includes('relief')){
+   mat.side=2;
+   mat.forceSinglePass=true;
+ }
+ mat.customProgramCacheKey=()=> 'v60-as-1';
+ mat.onBeforeCompile=shader=>{
+   shader.uniforms.density={value:strength};
+   shader.fragmentShader='uniform float density;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     vec3 V=normalize(vViewPosition);
+     vec3 R=reflect(-V,normal);
+     float nv=abs(dot(normal,V));
+     float fresnel=pow(1.0-nv,3.1);
+     float soft=0.34+0.72*pow(max(0.,dot(R,normalize(vec3(-.5,.7,.3)))),6.);
+     float a=1.-smoothstep(.015,.10,abs(R.x+.63*R.z+.12*R.y));
+     float b=1.-smoothstep(.015,.045,abs(R.x-.36*R.z+.31*R.y));
+     float c=1.-smoothstep(.022,.084,abs(R.y-.28*R.z));
+     float box=clamp(.94*a+.73*b+.72*c,0.,1.);
+     float bright=smoothstep(.07,.58,max(outgoingLight.r-.28,0.));
+     vec3 shadow=vec3(.016,.020,.031);
+     vec3 shine=vec3(1.3,1.4,1.5);
+     float band=clamp(box*.79+bright*.52,0.,1.);
+     float thicker=smoothstep(.33,.40,density);
+     float faceEdge=1.-smoothstep(.01,.38,nv);
+     float bevel=pow(abs(R.y),17.0);
+     float scatter=smoothstep(.76,1.0,box);
+     band=clamp(band+thicker*(.12+.15*bevel),0.,1.);
+     float rim=step(.48,density);
+     float strip=1.-smoothstep(.025,.19,abs(R.y+.54*R.x-.24*R.z));
+     float inner=1.-smoothstep(.01,.19,abs(R.x-.84*R.y+.18*R.z));
+     band=clamp(band+(strip*.72+inner*.41+.08)*(.34+.66*thicker),0.,1.);
+     float sideGlint=pow(1.-abs(nv-.32),10.);
+     band=clamp(band+sideGlint*(.67*thicker+.18),0.,1.);
+     vec3 tint=mix(vec3(.22,.26,.3)*soft,shadow,smoothstep(.04,.38,fresnel)+0.0);
+     tint=mix(tint,shadow,(.84*rim+.28*thicker)*(1.-band));
+     outgoingLight=mix(tint,shine,band*band*.86);
+     float base=.024+density*.175+fresnel*.365+faceEdge*.141;
+     float clarity=thicker*(.15+.25*faceEdge)+.16*rim;
+     diffuseColor.a=clamp(base+clarity+band*(.14+thicker*.27)+.052*scatter,.036,.91);
+     #include <opaque_fragment>
+   `);
+ };
 }

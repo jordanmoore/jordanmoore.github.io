@@ -148,5 +148,35 @@
     0.211,
     -24,
     10
+  ],
+  "beastie": [
+    "Beastie Boys Book",
+    "Michael Diamond & Adam Horovitz",
+    0,
+    0,
+    0.316,
+    0.262,
+    -24,
+    15
+  ],
+  "v60": [
+    "V60",
+    "Hario · Clear plastic · 02",
+    0,
+    0.003,
+    0.172,
+    0.194,
+    18,
+    22
+  ],
+  "tolkien": [
+    "The Hobbit & The Lord of the Rings",
+    "J. R. R. Tolkien · Boxed set",
+    0,
+    0,
+    0.288,
+    0.242,
+    44,
+    9
   ]
 }

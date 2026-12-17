@@ -32,7 +32,7 @@ const MAX_POLAR = Math.PI - 0.002;
 const EXPOSURE = {
   midori: 0.82, anbernic: 0.819, ipod: 0.92, ipad: 1.06, snes: 0.842, nes: 0.795,
   xm6: 1.04, po33: 1.01, milky: 0.817, iamthat: 0.91, creative: 0.868, owala: 1,
-  k3: 0.95, element: 0.88, timeless: 0.803,
+  k3: 0.95, element: 0.88, timeless: 0.803, beastie: 0.905, v60: 1, tolkien: 0.92,
 };
 const DEFAULT_EXPOSURE = 0.9;
 const LIGHTS = {
@@ -102,6 +102,7 @@ function createStudio() {
         const material = mesh.material;
         if (material.normalMap) material.normalMap.anisotropy = 4;
         if (id === 'po33' && material.name.includes('foil')) addCollarOcclusion(material);
+        if (id === 'v60') finishV60(material);
         if (material.map) material.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         if (material.name.startsWith('Display')) {
           material.emissiveMap = material.map;
@@ -185,6 +186,59 @@ function addCollarOcclusion(material) {
  outgoingLight*=1.-.61*(1.-smoothstep(4.1,9.8,edge));
  }
  #include <opaque_fragment>`
+      );
+  };
+}
+
+function finishV60(material) {
+  if (!material.name.startsWith('V60')) return;
+  material.transparent = true;
+  material.depthWrite = false;
+  const strength = material.opacity;
+  if (material.name.includes('spiral') || material.name.includes('relief')) {
+    material.side = T.DoubleSide;
+    material.forceSinglePass = true;
+  }
+  material.customProgramCacheKey = () => 'v60-as-1';
+  material.onBeforeCompile = (shader) => {
+    shader.uniforms.density = { value: strength };
+    shader.fragmentShader =
+      'uniform float density;\n' +
+      shader.fragmentShader.replace(
+        '#include <opaque_fragment>',
+        `
+     vec3 V=normalize(vViewPosition);
+     vec3 R=reflect(-V,normal);
+     float nv=abs(dot(normal,V));
+     float fresnel=pow(1.0-nv,3.1);
+     float soft=0.34+0.72*pow(max(0.,dot(R,normalize(vec3(-.5,.7,.3)))),6.);
+     float a=1.-smoothstep(.015,.10,abs(R.x+.63*R.z+.12*R.y));
+     float b=1.-smoothstep(.015,.045,abs(R.x-.36*R.z+.31*R.y));
+     float c=1.-smoothstep(.022,.084,abs(R.y-.28*R.z));
+     float box=clamp(.94*a+.73*b+.72*c,0.,1.);
+     float bright=smoothstep(.07,.58,max(outgoingLight.r-.28,0.));
+     vec3 shadow=vec3(.016,.020,.031);
+     vec3 shine=vec3(1.3,1.4,1.5);
+     float band=clamp(box*.79+bright*.52,0.,1.);
+     float thicker=smoothstep(.33,.40,density);
+     float faceEdge=1.-smoothstep(.01,.38,nv);
+     float bevel=pow(abs(R.y),17.0);
+     float scatter=smoothstep(.76,1.0,box);
+     band=clamp(band+thicker*(.12+.15*bevel),0.,1.);
+     float rim=step(.48,density);
+     float strip=1.-smoothstep(.025,.19,abs(R.y+.54*R.x-.24*R.z));
+     float inner=1.-smoothstep(.01,.19,abs(R.x-.84*R.y+.18*R.z));
+     band=clamp(band+(strip*.72+inner*.41+.08)*(.34+.66*thicker),0.,1.);
+     float sideGlint=pow(1.-abs(nv-.32),10.);
+     band=clamp(band+sideGlint*(.67*thicker+.18),0.,1.);
+     vec3 tint=mix(vec3(.22,.26,.3)*soft,shadow,smoothstep(.04,.38,fresnel)+0.0);
+     tint=mix(tint,shadow,(.84*rim+.28*thicker)*(1.-band));
+     outgoingLight=mix(tint,shine,band*band*.86);
+     float base=.024+density*.175+fresnel*.365+faceEdge*.141;
+     float clarity=thicker*(.15+.25*faceEdge)+.16*rim;
+     diffuseColor.a=clamp(base+clarity+band*(.14+thicker*.27)+.052*scatter,.036,.91);
+     #include <opaque_fragment>
+   `
       );
   };
 }

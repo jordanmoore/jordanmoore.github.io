@@ -223,5 +223,50 @@
       "azimuth": -24,
       "elevation": 10
     }
+  },
+  {
+    "id": "beastie",
+    "title": "Beastie Boys Book",
+    "detail": "Michael Diamond & Adam Horovitz",
+    "model": "beastie.glb",
+    "poster": "posters/beastie.webp",
+    "bytes": 2879552,
+    "camera": {
+      "targetY": 0,
+      "height": 0.316,
+      "width": 0.262,
+      "azimuth": -24,
+      "elevation": 15
+    }
+  },
+  {
+    "id": "v60",
+    "title": "V60",
+    "detail": "Hario · Clear plastic · 02",
+    "model": "v60.glb",
+    "poster": "posters/v60.webp",
+    "bytes": 1359848,
+    "camera": {
+      "targetY": 0.003,
+      "height": 0.172,
+      "width": 0.194,
+      "azimuth": 18,
+      "elevation": 22
+    }
+  },
+  {
+    "id": "tolkien",
+    "title": "The Hobbit & The Lord of the Rings",
+    "detail": "J. R. R. Tolkien · Boxed set",
+    "model": "tolkien.glb",
+    "poster": "posters/tolkien.webp",
+    "bytes": 2438152,
+    "camera": {
+      "targetY": 0,
+      "height": 0.288,
+      "width": 0.242,
+      "azimuth": 44,
+      "elevation": 9
+    }
   }
 ]

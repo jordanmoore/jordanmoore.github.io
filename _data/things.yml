@@ -62,3 +62,15 @@
 - id: timeless
   name: The Timeless Way of Building
   meta: Christopher Alexander
+
+- id: beastie
+  name: Beastie Boys Book
+  meta: Mike D & Ad-Rock
+
+- id: v60
+  name: V60
+  meta: Hario
+
+- id: tolkien
+  name: "The Hobbit & The\u00a0Lord of the Rings"
+  meta: J. R. R. Tolkien
