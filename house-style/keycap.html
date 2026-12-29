@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Keycap · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --ink-50: rgba(19, 18, 19, 0.5);
+  --track: rgba(19, 18, 19, 0.1);
+  --key-fill: rgba(19, 18, 19, 0.05);
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --ink-50: rgba(228, 230, 233, 0.5);
+  --track: rgba(228, 230, 233, 0.14);
+  --key-fill: rgba(228, 230, 233, 0.07);
+}
+
+.keys {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 1px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--track);
+  border-radius: 4px;
+  box-shadow: 0 0.5px 0 var(--track);
+  background: var(--key-fill);
+  color: var(--ink-50);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}
+</style>
+</head>
+<body>
+<div class="head"><h2>Keycap</h2><span class="file">Always</span></div>
+<p class="intro">Shows any key the interface names, one key per cap.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><span class="keys" role="img" aria-label="Command Shift C"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>C</kbd></span><figcaption>Shortcut</figcaption></figure>
+<figure><span class="keys" role="img" aria-label="Space"><kbd>Space</kbd></span><figcaption>Named key</figcaption></figure>
+<figure><span class="keys" role="img" aria-label="Escape"><kbd>Esc</kbd></span><figcaption>Short name</figcaption></figure>
+<figure><div style="font-size: 13px; letter-spacing: -0.05px">Press <span class="keys" role="img" aria-label="Command Shift C"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>C</kbd></span> to copy</div><figcaption>In a sentence</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>16px high and at least 16px wide, 4px radius, one key per cap, a 1px border with a half-pixel shadow beneath. Mac glyphs for modifiers, words for named keys, and one spoken label for the whole shortcut.</dd>
+<dt>Can flex</dt><dd>The ink colour. Fill, border and shadow are strengths of it.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --ink-50: rgba(19, 18, 19, 0.5);
+  --track: rgba(19, 18, 19, 0.1);
+  --key-fill: rgba(19, 18, 19, 0.05);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --ink-50: rgba(228, 230, 233, 0.5);
+  --track: rgba(228, 230, 233, 0.14);
+  --key-fill: rgba(228, 230, 233, 0.07);
+}
+
+.keys {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 1px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--track);
+  border-radius: 4px;
+  box-shadow: 0 0.5px 0 var(--track);
+  background: var(--key-fill);
+  color: var(--ink-50);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;span class=&quot;keys&quot; role=&quot;img&quot; aria-label=&quot;Command Shift C&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⇧&lt;/kbd&gt;&lt;kbd&gt;C&lt;/kbd&gt;&lt;/span&gt;&lt;figcaption&gt;Shortcut&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;span class=&quot;keys&quot; role=&quot;img&quot; aria-label=&quot;Space&quot;&gt;&lt;kbd&gt;Space&lt;/kbd&gt;&lt;/span&gt;&lt;figcaption&gt;Named key&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;span class=&quot;keys&quot; role=&quot;img&quot; aria-label=&quot;Escape&quot;&gt;&lt;kbd&gt;Esc&lt;/kbd&gt;&lt;/span&gt;&lt;figcaption&gt;Short name&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div style=&quot;font-size: 13px; letter-spacing: -0.05px&quot;&gt;Press &lt;span class=&quot;keys&quot; role=&quot;img&quot; aria-label=&quot;Command Shift C&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;⇧&lt;/kbd&gt;&lt;kbd&gt;C&lt;/kbd&gt;&lt;/span&gt; to copy&lt;/div&gt;&lt;figcaption&gt;In a sentence&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Card · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --face: #ffffff;
+  --card-line: rgba(19, 18, 19, 0.08);
+  --card-edge: 0 0 0 1px rgba(19, 18, 19, 0.09), 0 2px 10px rgba(19, 18, 19, 0.05);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --face: #1b1e23;
+  --card-line: rgba(228, 230, 233, 0.08);
+  --card-edge: 0 0 0 1px rgba(228, 230, 233, 0.12), 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+.card { box-sizing: border-box; min-width: 0; border-radius: 10px; background: var(--face); box-shadow: var(--card-edge); color: var(--ink); }
+.card > * + * { border-top: 1px solid var(--card-line); }
+.card__head, .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 13px; box-sizing: border-box; padding: 0 13px; }
+.card__head { min-height: 42px; }
+.card__foot { min-height: 46px; font-size: 12px; line-height: 1.5; letter-spacing: 0.02px; color: var(--ink-50); }
+.card__title { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -0.07px; }
+.card__body { padding: 13px; font-size: 14px; line-height: 1.5; letter-spacing: -0.07px; }
+</style>
+<style>
+[data-theme="light"] { --tag-green: oklch(0.49 0.11 165); --ring: linear-gradient(135deg, rgba(19,18,19,.16), rgba(19,18,19,.11) 50%, rgba(19,18,19,.07)); --drop-small: 0 1px 1px rgba(19,18,19,.04); --face-hover: #fafafa; }
+[data-theme="dark"] { --tag-green: oklch(0.74 0.13 165); --ring: linear-gradient(135deg, rgba(228,230,233,.26), rgba(228,230,233,.16) 50%, rgba(228,230,233,.1)); --drop-small: 0 1px 1px rgba(0,0,0,.16); --face-hover: #1e2126; }
+.tag { display: inline-flex; flex: 0 0 auto; align-items: center; box-sizing: border-box; height: 22px; padding: 0 7px; border: 1px solid color-mix(in srgb, currentColor 10%, transparent); border-radius: 38px; background: color-mix(in srgb, currentColor 14%, transparent); color: var(--tag-green); font-size: 12px; font-weight: 500; letter-spacing: .02px; white-space: nowrap; }
+.button { position: relative; flex: 0 0 auto; display: inline-flex; align-items: center; box-sizing: border-box; height: 28px; padding: 0 10px; border: 0; border-radius: 5px; background: var(--face); box-shadow: var(--drop-small); color: var(--ink); font: inherit; font-size: 12px; font-weight: 500; letter-spacing: .02px; cursor: pointer; transition: background-color .16s ease; }
+.button::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: var(--ring); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.button:hover { background-color: var(--face-hover); }
+.button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.panels { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 601px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel figure { flex-basis: 100%; min-width: 0; align-items: stretch; }
+.panel .card { max-width: 300px; }
+</style>
+</head>
+<body>
+<div class="head"><h2>Card</h2><span class="file">Always</span></div>
+<p class="intro">Holds one thing, with a title bar and a footer when it needs one.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><section class="card"><header class="card__head"><h3 class="card__title">Spring campaign</h3><span class="tag">Published</span></header><div class="card__body">Whatever the card is about goes here.</div><footer class="card__foot"><span>Edited today</span><button type="button" class="button">Open</button></footer></section><figcaption>Title and footer, with your tag and small button</figcaption></figure>
+<figure><section class="card"><header class="card__head"><h3 class="card__title">Spring campaign</h3></header><div class="card__body">Whatever the card is about goes here.</div></section><figcaption>No footer</figcaption></figure>
+<figure><section class="card"><header class="card__head"><h3 class="card__title">A much longer title than anyone planned for</h3><span class="tag">Published</span></header><div class="card__body">The title gives way first.</div><footer class="card__foot"><span>Edited today</span></footer></section><figcaption>Long title, footer with text only</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>10px corners, a hairline edge over one soft shadow, 13px padding, full-width lines between the parts, a 14px title at weight 500, and a muted 12px footer.</dd>
+<dt>Can flex</dt><dd>The width, what goes in the body, and what sits at the right of the title bar and footer. The footer is optional: each part after the first draws its own line above, so leaving one out needs nothing else.</dd>
+<dt>Goes with</dt><dd>The <a href="tags" target="_top">tags</a> in the title bar, and the small <a href="button" target="_top">button</a> in the footer.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --face: #ffffff;
+  --card-line: rgba(19, 18, 19, 0.08);
+  --card-edge: 0 0 0 1px rgba(19, 18, 19, 0.09), 0 2px 10px rgba(19, 18, 19, 0.05);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --face: #1b1e23;
+  --card-line: rgba(228, 230, 233, 0.08);
+  --card-edge: 0 0 0 1px rgba(228, 230, 233, 0.12), 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+
+.card { box-sizing: border-box; min-width: 0; border-radius: 10px; background: var(--face); box-shadow: var(--card-edge); color: var(--ink); }
+.card &gt; * + * { border-top: 1px solid var(--card-line); }
+.card__head, .card__foot { display: flex; align-items: center; justify-content: space-between; gap: 13px; box-sizing: border-box; padding: 0 13px; }
+.card__head { min-height: 42px; }
+.card__foot { min-height: 46px; font-size: 12px; line-height: 1.5; letter-spacing: 0.02px; color: var(--ink-50); }
+.card__title { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -0.07px; }
+.card__body { padding: 13px; font-size: 14px; line-height: 1.5; letter-spacing: -0.07px; }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;section class=&quot;card&quot;&gt;&lt;header class=&quot;card__head&quot;&gt;&lt;h3 class=&quot;card__title&quot;&gt;Spring campaign&lt;/h3&gt;&lt;span class=&quot;tag&quot;&gt;Published&lt;/span&gt;&lt;/header&gt;&lt;div class=&quot;card__body&quot;&gt;Whatever the card is about goes here.&lt;/div&gt;&lt;footer class=&quot;card__foot&quot;&gt;&lt;span&gt;Edited today&lt;/span&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Open&lt;/button&gt;&lt;/footer&gt;&lt;/section&gt;&lt;figcaption&gt;Title and footer, with your tag and small button&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;section class=&quot;card&quot;&gt;&lt;header class=&quot;card__head&quot;&gt;&lt;h3 class=&quot;card__title&quot;&gt;Spring campaign&lt;/h3&gt;&lt;/header&gt;&lt;div class=&quot;card__body&quot;&gt;Whatever the card is about goes here.&lt;/div&gt;&lt;/section&gt;&lt;figcaption&gt;No footer&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;section class=&quot;card&quot;&gt;&lt;header class=&quot;card__head&quot;&gt;&lt;h3 class=&quot;card__title&quot;&gt;A much longer title than anyone planned for&lt;/h3&gt;&lt;span class=&quot;tag&quot;&gt;Published&lt;/span&gt;&lt;/header&gt;&lt;div class=&quot;card__body&quot;&gt;The title gives way first.&lt;/div&gt;&lt;footer class=&quot;card__foot&quot;&gt;&lt;span&gt;Edited today&lt;/span&gt;&lt;/footer&gt;&lt;/section&gt;&lt;figcaption&gt;Long title, footer with text only&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

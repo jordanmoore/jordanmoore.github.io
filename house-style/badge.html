@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>“New” badge · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --line: rgba(19, 18, 19, 0.3);
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --line: rgba(228, 230, 233, 0.35);
+}
+
+.badge {
+  display: inline-block;
+  vertical-align: 1px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border: 1px solid var(--line);
+  border-radius: 38px;
+  color: var(--ink-40);
+}
+
+.pill {
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 38px;
+}
+</style>
+</head>
+<body>
+<div class="head"><h2>“New” badge</h2><span class="file">Always</span></div>
+<p class="intro">Marks one thing as new, beside its name. The smaller pill is for navigation.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><div style="font-weight: 600">Nananotch <span class="badge">New</span></div><figcaption>Beside a 14px title</figcaption></figure>
+<figure><div style="display: inline-flex; align-items: center; gap: 4px; font-size: 12px; letter-spacing: 0.02px; opacity: 0.4">Lab <span class="pill">New</span></div><figcaption>In navigation</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>An outline with no fill, fully round ends, weight 500, muted.</dd>
+<dt>Can flex</dt><dd>The word. The size, between the 10px badge and the 9px pill.</dd>
+<dt>Goes with</dt><dd>The <a href="filled-badge" target="_top">filled badge</a>, a solid version at the same size, to reach for when this one is too quiet.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --line: rgba(19, 18, 19, 0.3);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --line: rgba(228, 230, 233, 0.35);
+}
+
+.badge {
+  display: inline-block;
+  vertical-align: 1px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border: 1px solid var(--line);
+  border-radius: 38px;
+  color: var(--ink-40);
+}
+
+.pill {
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 38px;
+}</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;div style=&quot;font-weight: 600&quot;&gt;Nananotch &lt;span class=&quot;badge&quot;&gt;New&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;Beside a 14px title&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div style=&quot;display: inline-flex; align-items: center; gap: 4px; font-size: 12px; letter-spacing: 0.02px; opacity: 0.4&quot;&gt;Lab &lt;span class=&quot;pill&quot;&gt;New&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;In navigation&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

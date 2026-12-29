@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>House Style</title>
+<link rel="stylesheet" href="page.css">
+<script src="page.js"></script>
+</head>
+<body>
+<h1>House Style</h1>
+<p class="intro">The design details Jordan Moore comes back to: a short set of rules and 18 small pieces, each with live examples and the code to copy. This page is unlisted, so please keep the address to yourself.</p>
+
+<section class="part">
+<h2>How to use it</h2>
+<dl class="notes">
+<dt>With an AI assistant</dt><dd>Give it this page’s address, <code>https://jordanm.co.uk/house-style/</code>, and ask it to follow the rules here and build from the pieces. Each piece has its own page with the code.</dd>
+<dt>By hand</dt><dd>Open a piece, copy its CSS, and start from its example markup.</dd>
+<dt>Always</dt><dd>Pieces under “Always” are used every time they fit.</dd>
+<dt>Reach for it</dt><dd>Pieces under “Reach for it” are liked, but nothing is tied to them.</dd>
+</dl>
+</section>
+
+<section class="part">
+<h2>For an AI assistant reading this page</h2>
+<dl class="notes">
+<dt>Read first</dt><dd>The rules below apply to everything, whether or not a piece is involved.</dd>
+<dt>Then fetch</dt><dd>Each piece is at <code>https://jordanm.co.uk/house-style/</code> followed by its name: <code>type</code>, <code>spacing</code>, <code>switch</code>, <code>name-and-role</code>, <code>badge</code>, <code>keycap</code>, <code>status</code>, <code>tags</code>, <code>button</code>, <code>fields</code>, <code>menu</code>, <code>card</code>, <code>picture-card</code>, <code>frame</code>, <code>large-text</code>, <code>mini-tabs</code>, <code>reference</code>, <code>filled-badge</code>. Its page gives what never changes, what can flex, the CSS, any script, and example markup.</dd>
+<dt>Copy, do not redraw</dt><dd>Take a piece’s CSS as it is and keep its class names. Check for a piece before making a new component.</dd>
+<dt>Where nothing fits</dt><dd>Build it from the type set, the spacing scale and strengths of the ink, so it sits with the rest.</dd>
+<dt>Themes</dt><dd>Every piece has light and dark values, switched with <code>data-theme="light"</code> or <code>data-theme="dark"</code> on any parent.</dd>
+</dl>
+</section>
+
+<section class="part">
+<h2>Rules</h2>
+<dl class="notes">
+<dt>Colour</dt><dd>One ink and one paper, and everything else is a strength of the ink. Light: paper <code>#ffffff</code>, ink <code>#131213</code>. Dark: paper <code>#101318</code>, ink <code>#e4e6e9</code>. Muted text is the ink at 40% or 50%, hairlines at 8% to 16%, and sunken tracks at 10% (14% on dark). To make it your own, change the ink and the paper and leave the strengths alone.</dd>
+<dt>Typeface</dt><dd>Inter Variable for everything. Set <code>-webkit-font-smoothing: antialiased</code> and <code>-moz-osx-font-smoothing: grayscale</code> on the body, once for the whole site or app, never per component.</dd>
+<dt>Tracking</dt><dd>Track Inter by size and never leave a text style at <code>0</code>. 12px gets <code>0.02px</code>, 13px <code>-0.05px</code>, 14px <code>-0.07px</code>, 16px <code>-0.08px</code>, 22px <code>-0.22px</code>. Very small or uppercase type gets slight positive tracking, such as <code>0.1px</code> at 10px.</dd>
+<dt>The pairing</dt><dd>A 14px line at weight 500 with a 12px muted line tucked close beneath or beside it. Use it for any name and role, title and detail, or label and note before inventing something new.</dd>
+<dt>Small type</dt><dd>The small sizes (12px for details, 10px for badges, 9px for pills) are a feature. Do not bump them up.</dd>
+<dt>Spacing</dt><dd>Five vertical gaps, each about 1.6 times the last: 8px between lines in a group, 13px inside and between cards, 21px from a heading to its content, 34px either side of a divider, 55px between sections. They are for space, not for type sizes or the padding inside small controls.</dd>
+<dt>Dividers</dt><dd>The gap above a divider or a line of details must equal the gap below it. Measure both in the browser.</dd>
+<dt>On phones</dt><dd>Under 600px, a title and its date stack, date beneath, with a little more room between items. Never side by side.</dd>
+<dt>Tables</dt><dd>One 1px line between rows, never doubled, and no line under the last row. Use <code>border-collapse: separate; border-spacing: 0</code>, a bottom border on the cells only, and remove it on <code>tr:last-child</code>.</dd>
+<dt>Hover</dt><dd>Hover changes always ease, never snap: <code>0.16s ease</code>. Things that slide, such as a switch knob or a tab pill, take <code>0.2s ease</code>.</dd>
+<dt>Icons</dt><dd>Lucide (lucide.dev), at 16px beside 14px text and 14px beside 12px text. Pick the icon that stands for the thing itself. Where the drawings are pasted in, keep the licence credit as a comment.</dd>
+<dt>Keys</dt><dd>Any key the interface names is set as a keycap, one key per cap. Modifiers use their Mac glyphs (⌥ ⌘ ⇧ ⌃); named keys are words in sentence case (Tab, Space, Esc).</dd>
+<dt>Sound</dt><dd>Optional. Where there is sound it comes from Cuelume (cuelume.dev), on its “press” set: “select” for tabs, toggles and menus, “tap” for opening a thing itself. Everything else is silent.</dd>
+<dt>Code</dt><dd>No code comments, apart from a credit a licence asks for.</dd>
+</dl>
+</section>
+
+<section class="level">
+<h2>Always</h2><p class="intro">Used every time they fit.</p>
+<article class="row"><div><h3><a href="type">Type set</a></h3><p>Seven text styles, and the pairs they make. Start here for the type on any project.</p></div><iframe class="piece" title="Type set" data-src="type" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="spacing">Spacing</a></h3><p>Five vertical gaps, each about 1.6 times the last: the golden ratio.</p></div><iframe class="piece" title="Spacing" data-src="spacing" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="switch">On/off switch</a></h3><p>Turns one thing on or off, straight away. Click them.</p></div><iframe class="piece" title="On/off switch" data-src="switch" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="name-and-role">Name and role</a></h3><p>The house pairing, for any name and role, title and detail, or label and note.</p></div><iframe class="piece" title="Name and role" data-src="name-and-role" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="badge">“New” badge</a></h3><p>Marks one thing as new, beside its name. The smaller pill is for navigation.</p></div><iframe class="piece" title="“New” badge" data-src="badge" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="keycap">Keycap</a></h3><p>Shows any key the interface names, one key per cap.</p></div><iframe class="piece" title="Keycap" data-src="keycap" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="status">Status indicators</a></h3><p>Shows how far along something is: there, part way, or just starting.</p></div><iframe class="piece" title="Status indicators" data-src="status" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="tags">Tags</a></h3><p>A short label in one colour: full strength for the text, 14% of it behind.</p></div><iframe class="piece" title="Tags" data-src="tags" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="button">Button</a></h3><p>A raised button with a small, crisp shadow and a border that fades across it. Regular is the everyday size, large is for the one big action on a page, and small is for tighter places. Groups join related actions together. The text-only one is for a call to action that needs no box.</p></div><iframe class="piece" title="Button" data-src="button" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="fields">Form fields</a></h3><p>A label, a field and a note beneath when it needs one. Click and type in any of them.</p></div><iframe class="piece" title="Form fields" data-src="fields" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="menu">Menu</a></h3><p>A short list that opens from a button, to do something or to choose something.</p></div><iframe class="piece" title="Menu" data-src="menu" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="card">Card</a></h3><p>Holds one thing, with a title bar and a footer when it needs one.</p></div><iframe class="piece" title="Card" data-src="card" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="picture-card">Picture card</a></h3><p>A picture that fades into the card, with a short title and a line of text beneath.</p></div><iframe class="piece" title="Picture card" data-src="picture-card" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="frame">Demo frame</a></h3><p>Holds a demo, a video or a picture, with a caption beneath.</p></div><iframe class="piece" title="Demo frame" data-src="frame" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="large-text">Larger regular text</a></h3><p>A step up from the 14px body, for text with room around it.</p></div><iframe class="piece" title="Larger regular text" data-src="large-text" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="mini-tabs">Mini tabs</a></h3><p>Switches between a few short views of the same thing. Click them, or use the arrow keys.</p></div><iframe class="piece" title="Mini tabs" data-src="mini-tabs" loading="lazy"></iframe></article>
+</section>
+<section class="level">
+<h2>Reach for it</h2><p class="intro">Liked, without being tied to them.</p>
+<article class="row"><div><h3><a href="reference">Headings and details</a></h3><p>A heading with a muted line beneath, and a list with quiet labels down the side.</p></div><iframe class="piece" title="Headings and details" data-src="reference" loading="lazy"></iframe></article>
+<article class="row"><div><h3><a href="filled-badge">Filled badge</a></h3><p>A solid badge, for when the outlined “New” badge is too quiet. Same size, so the two swap freely.</p></div><iframe class="piece" title="Filled badge" data-src="filled-badge" loading="lazy"></iframe></article>
+</section>
+<script>
+const theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+for (const frame of document.querySelectorAll('.piece')) frame.src = `${frame.dataset.src}#glance-${theme}`;
+</script>
+</body>
+</html>

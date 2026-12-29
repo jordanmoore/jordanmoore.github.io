@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Filled badge · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --tag-green: oklch(0.49 0.11 165);
+  --tag-amber: oklch(0.51 0.11 70);
+  --tag-red: oklch(0.51 0.15 25);
+  --tag-blue: oklch(0.5 0.13 255);
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --tag-green: oklch(0.74 0.13 165);
+  --tag-amber: oklch(0.77 0.13 70);
+  --tag-red: oklch(0.73 0.13 25);
+  --tag-blue: oklch(0.74 0.11 255);
+}
+
+.badge-filled {
+  --fill: var(--ink);
+  display: inline-block;
+  vertical-align: 1px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border: 1px solid var(--fill);
+  border-radius: 38px;
+  background-color: var(--fill);
+  color: var(--paper);
+}
+.badge-filled--green { --fill: var(--tag-green); }
+.badge-filled--amber { --fill: var(--tag-amber); }
+.badge-filled--red { --fill: var(--tag-red); }
+.badge-filled--blue { --fill: var(--tag-blue); }
+</style>
+<style>
+.panel figure { flex-basis: 100%; }
+.set { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.set .badge-filled { margin-left: 0; }
+.outlined { display: inline-block; font-size: 10px; font-weight: 500; line-height: 1.5; letter-spacing: 0.1px; padding: 0 5px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 38px; color: var(--ink-40); }
+</style>
+</head>
+<body>
+<div class="head"><h2>Filled badge</h2><span class="file">Reach for it</span></div>
+<p class="intro">A solid badge, for when the outlined “New” badge is too quiet. Same size, so the two swap freely.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><div style="font-weight: 600">Nananotch <span class="badge-filled">New</span></div><figcaption>Beside a 14px title, filled with ink</figcaption></figure>
+<figure><div class="set"><span class="outlined">New</span><span class="badge-filled">New</span></div><figcaption>Beside the outlined badge</figcaption></figure>
+<figure><div class="set"><span class="badge-filled badge-filled--blue">Beta</span><span class="badge-filled badge-filled--green">Live</span><span class="badge-filled badge-filled--amber">Soon</span><span class="badge-filled badge-filled--red">Ends today</span></div><figcaption>In the tag colours: blue, green, amber, red</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>A solid fill with the page colour for the word, fully round ends, 10px type, and the outlined badge’s size: 17px high, 6px at each side including the edge.</dd>
+<dt>Can flex</dt><dd>The word. The fill: ink first, or one of the tag colours.</dd>
+<dt>Goes with</dt><dd>The <a href="badge" target="_top">“New” badge</a>, which is still the default for marking what is new, and <a href="tags" target="_top">tags</a>, which the colours come from.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --tag-green: oklch(0.49 0.11 165);
+  --tag-amber: oklch(0.51 0.11 70);
+  --tag-red: oklch(0.51 0.15 25);
+  --tag-blue: oklch(0.5 0.13 255);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --tag-green: oklch(0.74 0.13 165);
+  --tag-amber: oklch(0.77 0.13 70);
+  --tag-red: oklch(0.73 0.13 25);
+  --tag-blue: oklch(0.74 0.11 255);
+}
+
+.badge-filled {
+  --fill: var(--ink);
+  display: inline-block;
+  vertical-align: 1px;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.1px;
+  padding: 0 5px;
+  margin-left: 3px;
+  border: 1px solid var(--fill);
+  border-radius: 38px;
+  background-color: var(--fill);
+  color: var(--paper);
+}
+.badge-filled--green { --fill: var(--tag-green); }
+.badge-filled--amber { --fill: var(--tag-amber); }
+.badge-filled--red { --fill: var(--tag-red); }
+.badge-filled--blue { --fill: var(--tag-blue); }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;div style=&quot;font-weight: 600&quot;&gt;Nananotch &lt;span class=&quot;badge-filled&quot;&gt;New&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;Beside a 14px title, filled with ink&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;set&quot;&gt;&lt;span class=&quot;outlined&quot;&gt;New&lt;/span&gt;&lt;span class=&quot;badge-filled&quot;&gt;New&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;Beside the outlined badge&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;set&quot;&gt;&lt;span class=&quot;badge-filled badge-filled--blue&quot;&gt;Beta&lt;/span&gt;&lt;span class=&quot;badge-filled badge-filled--green&quot;&gt;Live&lt;/span&gt;&lt;span class=&quot;badge-filled badge-filled--amber&quot;&gt;Soon&lt;/span&gt;&lt;span class=&quot;badge-filled badge-filled--red&quot;&gt;Ends today&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;In the tag colours: blue, green, amber, red&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

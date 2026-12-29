@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Button · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213; --ink-40: rgba(19, 18, 19, 0.4);
+  --face: #ffffff; --face-hover: #fafafa; --face-active: #ebebeb;
+  --ring: linear-gradient(135deg, rgba(19, 18, 19, 0.16), rgba(19, 18, 19, 0.11) 50%, rgba(19, 18, 19, 0.07));
+  --drop: 0 2px 2px rgba(19, 18, 19, 0.04); --drop-small: 0 1px 1px rgba(19, 18, 19, 0.04); --drop-active: 0 1px 1px rgba(19, 18, 19, 0.04);
+  --fill-hover: #1f1e1f; --fill-active: #3a393a;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05));
+  --divide: rgba(19, 18, 19, 0.11); --fill-divide: rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9; --ink-40: rgba(228, 230, 233, 0.4);
+  --face: #1b1e23; --face-hover: #1e2126; --face-active: #181b20;
+  --ring: linear-gradient(135deg, rgba(228, 230, 233, 0.26), rgba(228, 230, 233, 0.16) 50%, rgba(228, 230, 233, 0.1));
+  --drop: 0 2px 2px rgba(0, 0, 0, 0.16); --drop-small: 0 1px 1px rgba(0, 0, 0, 0.16); --drop-active: 0 1px 1px rgba(0, 0, 0, 0.16);
+  --fill-hover: #dcdee2; --fill-active: #c2c5c9;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.1));
+  --divide: rgba(228, 230, 233, 0.16); --fill-divide: rgba(16, 19, 24, 0.18);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--face);
+  box-shadow: var(--drop);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button:hover, .button.is-hover { background-color: var(--face-hover); }
+.button:active, .button.is-active { background-color: var(--face-active); box-shadow: var(--drop-active); }
+.button:focus-visible, .button.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.button--fill { background: var(--ink); color: var(--paper); }
+.button--fill::before { background: var(--fill-ring); }
+.button--fill:hover, .button--fill.is-hover { background-color: var(--fill-hover); }
+.button--fill:active, .button--fill.is-active { background-color: var(--fill-active); }
+
+.button--large { height: 42px; padding: 0 16px; gap: 8px; border-radius: 7px; }
+
+.button--small { height: 28px; padding: 0 10px; gap: 6px; border-radius: 5px; font-size: 12px; letter-spacing: 0.02px; box-shadow: var(--drop-small); }
+.button--small:active, .button--small.is-active { box-shadow: var(--drop-active); }
+
+.button--icon { width: 34px; padding: 0; }
+.button--large.button--icon { width: 42px; }
+.button--small.button--icon { width: 28px; }
+
+.button--text {
+  --strength: 100%;
+  --strength-hover: 70%;
+  --strength-active: 55%;
+  padding: 0;
+  background: none;
+  color: color-mix(in srgb, var(--ink) var(--strength), transparent);
+  transition: color 0.16s ease;
+}
+.button--text, .button--text:active, .button--text.is-active { box-shadow: none; }
+.button--text::before { content: none; }
+.button--text:hover, .button--text.is-hover { background: none; color: color-mix(in srgb, var(--ink) var(--strength-hover), transparent); }
+.button--text:active, .button--text.is-active { background: none; color: color-mix(in srgb, var(--ink) var(--strength-active), transparent); }
+.button--text:focus-visible, .button--text.is-focus { outline-offset: 4px; }
+.button--quiet { --strength: 60%; --strength-hover: 100%; --strength-active: 100%; }
+
+.button-group { position: relative; isolation: isolate; display: inline-flex; border-radius: 6px; box-shadow: var(--drop); }
+.button-group::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button-group:has(> .button--large) { border-radius: 7px; }
+.button-group:has(> .button--small) { border-radius: 5px; box-shadow: var(--drop-small); }
+.button-group:has(> .button--fill) { --ring: var(--fill-ring); --divide: var(--fill-divide); }
+.button-group > .button { border-radius: 0; box-shadow: none; }
+.button-group > .button:first-child { border-top-left-radius: inherit; border-bottom-left-radius: inherit; }
+.button-group > .button:last-child { border-top-right-radius: inherit; border-bottom-right-radius: inherit; }
+
+.button-group > .button::before { inset: 0 auto 0 0; width: 1px; padding: 0; border-radius: 0; background: var(--divide); -webkit-mask: none; mask: none; }
+.button-group > .button:first-child::before { content: none; }
+
+.button-group > .button:focus-visible, .button-group > .button.is-focus { outline: none; }
+.button-group > .button:focus-visible::after, .button-group > .button.is-focus::after { content: ""; position: absolute; inset: 3px; border: 2px solid currentColor; border-radius: 3px; pointer-events: none; }
+
+.button-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+</style>
+<style>
+.sizes { display: flex; align-items: center; gap: 13px; }
+.sizes--wide { gap: 21px; }
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (lucide.dev), ISC licence. -->
+<div class="head"><h2>Button</h2><span class="file">Always</span></div>
+<p class="intro">A raised button with a small, crisp shadow and a border that fades across it. Regular is the everyday size, large is for the one big action on a page, and small is for tighter places. Groups join related actions together. The text-only one is for a call to action that needs no box.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<p class="group">Three sizes</p>
+<figure><div class="sizes"><button type="button" class="button button--large">Large</button><button type="button" class="button">Regular</button><button type="button" class="button button--small">Small</button></div><figcaption>42px, 34px and 28px high</figcaption></figure>
+<figure><div class="sizes"><button type="button" class="button button--large button--fill">Large</button><button type="button" class="button button--fill">Regular</button><button type="button" class="button button--small button--fill">Small</button></div><figcaption>Filled</figcaption></figure>
+<p class="group">Regular</p>
+<figure><button type="button" class="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>At rest</figcaption></figure>
+<figure><button type="button" class="button is-hover"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Hover</figcaption></figure>
+<figure><button type="button" class="button is-active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Pressed</figcaption></figure>
+<figure><button type="button" class="button is-focus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Keyboard focus</figcaption></figure>
+<figure><button type="button" class="button">Download for Mac</button><figcaption>No icon</figcaption></figure>
+<p class="group">Regular, filled</p>
+<figure><button type="button" class="button button--fill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>At rest</figcaption></figure>
+<figure><button type="button" class="button button--fill is-hover"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Hover</figcaption></figure>
+<figure><button type="button" class="button button--fill is-active"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Pressed</figcaption></figure>
+<figure><button type="button" class="button button--fill is-focus"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Keyboard focus</figcaption></figure>
+<p class="group">Large</p>
+<figure><button type="button" class="button button--large"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>For the one big action</figcaption></figure>
+<figure><button type="button" class="button button--large button--fill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><figcaption>Filled</figcaption></figure>
+<figure><button type="button" class="button button--large">Download for Mac</button><figcaption>No icon</figcaption></figure>
+<p class="group">Small</p>
+<figure><button type="button" class="button button--small"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>At rest</figcaption></figure>
+<figure><button type="button" class="button button--small is-hover"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>Hover</figcaption></figure>
+<figure><button type="button" class="button button--small is-active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>Pressed</figcaption></figure>
+<figure><button type="button" class="button button--small is-focus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>Keyboard focus</figcaption></figure>
+<figure><button type="button" class="button button--small">Cancel</button><figcaption>No icon</figcaption></figure>
+<figure><button type="button" class="button button--small">Options<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><figcaption>Icon after</figcaption></figure>
+<figure><button type="button" class="button button--small button--icon" aria-label="Copy"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg></button><figcaption>Icon only</figcaption></figure>
+<figure><button type="button" class="button button--small button--icon" aria-label="Add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button><figcaption>Icon only</figcaption></figure>
+<p class="group">Small, filled</p>
+<figure><button type="button" class="button button--fill button--small"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>At rest</figcaption></figure>
+<figure><button type="button" class="button button--fill button--small is-hover"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>Hover</figcaption></figure>
+<figure><button type="button" class="button button--fill button--small is-active"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>Pressed</figcaption></figure>
+<figure><button type="button" class="button button--fill button--small is-focus"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><figcaption>Keyboard focus</figcaption></figure>
+<figure><button type="button" class="button button--fill button--small button--icon" aria-label="Add"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button><figcaption>Icon only</figcaption></figure>
+<p class="group">Text only</p>
+<figure><div class="sizes sizes--wide"><button type="button" class="button button--text button--large">Large</button><button type="button" class="button button--text">Regular</button><button type="button" class="button button--text button--small">Small</button></div><figcaption>No face, border or shadow, at the same three heights</figcaption></figure>
+<figure><button type="button" class="button button--text">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>At rest</figcaption></figure>
+<figure><button type="button" class="button button--text is-hover">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>Hover, eases back to 70%</figcaption></figure>
+<figure><button type="button" class="button button--text is-active">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>Pressed, 55%</figcaption></figure>
+<figure><button type="button" class="button button--text is-focus">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>Keyboard focus</figcaption></figure>
+<p class="group">Text only, quiet</p>
+<figure><button type="button" class="button button--text button--quiet">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>At rest, 60% of the ink</figcaption></figure>
+<figure><button type="button" class="button button--text button--quiet is-hover">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>Hover, comes up to full</figcaption></figure>
+<figure><button type="button" class="button button--text button--quiet is-focus">Read the article<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>Keyboard focus</figcaption></figure>
+<figure><button type="button" class="button button--text button--quiet button--small">See all<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button><figcaption>Small</figcaption></figure>
+<figure><div class="sizes sizes--wide"><button type="button" class="button button--fill">Save changes</button><button type="button" class="button button--text button--quiet">Cancel</button></div><figcaption>Beside a filled button</figcaption></figure>
+<p class="group">Groups</p>
+<figure><div class="button-group" role="group" aria-label="Message"><button type="button" class="button">Archive</button><button type="button" class="button">Report</button><button type="button" class="button">Snooze</button></div><figcaption>Regular</figcaption></figure>
+<figure><div class="button-group" role="group" aria-label="Download"><button type="button" class="button button--fill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Mac</button><button type="button" class="button button--icon button--fill" aria-label="More downloads"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><figcaption>Split, filled</figcaption></figure>
+<figure><div class="button-groups"><div class="button-group" role="group" aria-label="Go back"><button type="button" class="button button--small button--icon" aria-label="Back"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button></div><div class="button-group" role="group" aria-label="File"><button type="button" class="button button--small">Archive</button><button type="button" class="button button--small">Report</button></div><div class="button-group" role="group" aria-label="Snooze"><button type="button" class="button button--small">Snooze</button><button type="button" class="button button--small button--icon" aria-label="More options"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div></div><figcaption>Small, side by side</figcaption></figure>
+<figure><div class="button-group" role="group" aria-label="Download"><button type="button" class="button button--small button--fill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download</button><button type="button" class="button button--small button--icon button--fill" aria-label="More downloads"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><figcaption>Split, small and filled</figcaption></figure>
+<figure><div class="button-group" role="group" aria-label="Zoom"><button type="button" class="button button--small button--icon" aria-label="Zoom out"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" class="button button--small button--icon" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></button></div><figcaption>Icons only</figcaption></figure>
+<figure><div class="button-group" role="group" aria-label="Hover example"><button type="button" class="button button--small">Archive</button><button type="button" class="button button--small is-hover">Report</button><button type="button" class="button button--small">Snooze</button></div><figcaption>Hover, on the second</figcaption></figure>
+<figure><div class="button-group" role="group" aria-label="Focus example"><button type="button" class="button button--small">Archive</button><button type="button" class="button button--small is-focus">Report</button><button type="button" class="button button--small">Snooze</button></div><figcaption>Keyboard focus, on the second</figcaption></figure>
+<figure><div class="button-group" role="group" aria-label="Filled focus example"><button type="button" class="button button--small button--fill">Archive</button><button type="button" class="button button--small button--fill is-focus">Report</button><button type="button" class="button button--small button--fill">Snooze</button></div><figcaption>The same, filled</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>The 1px border that fades from the top left corner to the bottom right, a small, crisp shadow that stays put, a hover that only just tints the face, and a flat face with no gradient. Icons from Lucide. A group has one border and one shadow round the lot, with a 1px divider between buttons.</dd>
+<dt>Can flex</dt><dd>The ink colour, the label, the size, whether it is filled, whether it is grouped, and whether there is an icon. On the text-only one, how strong the ink is: set <code>--strength</code> to suit the design, with <code>--strength-hover</code> and <code>--strength-active</code> to match.</dd>
+<dt>Goes with</dt><dd>Groups are for actions. To switch between views, use the <a href="mini-tabs" target="_top">mini tabs</a>.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213; --ink-40: rgba(19, 18, 19, 0.4);
+  --face: #ffffff; --face-hover: #fafafa; --face-active: #ebebeb;
+  --ring: linear-gradient(135deg, rgba(19, 18, 19, 0.16), rgba(19, 18, 19, 0.11) 50%, rgba(19, 18, 19, 0.07));
+  --drop: 0 2px 2px rgba(19, 18, 19, 0.04); --drop-small: 0 1px 1px rgba(19, 18, 19, 0.04); --drop-active: 0 1px 1px rgba(19, 18, 19, 0.04);
+  --fill-hover: #1f1e1f; --fill-active: #3a393a;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05));
+  --divide: rgba(19, 18, 19, 0.11); --fill-divide: rgba(255, 255, 255, 0.2);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9; --ink-40: rgba(228, 230, 233, 0.4);
+  --face: #1b1e23; --face-hover: #1e2126; --face-active: #181b20;
+  --ring: linear-gradient(135deg, rgba(228, 230, 233, 0.26), rgba(228, 230, 233, 0.16) 50%, rgba(228, 230, 233, 0.1));
+  --drop: 0 2px 2px rgba(0, 0, 0, 0.16); --drop-small: 0 1px 1px rgba(0, 0, 0, 0.16); --drop-active: 0 1px 1px rgba(0, 0, 0, 0.16);
+  --fill-hover: #dcdee2; --fill-active: #c2c5c9;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.1));
+  --divide: rgba(228, 230, 233, 0.16); --fill-divide: rgba(16, 19, 24, 0.18);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--face);
+  box-shadow: var(--drop);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.button::before {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button:hover, .button.is-hover { background-color: var(--face-hover); }
+.button:active, .button.is-active { background-color: var(--face-active); box-shadow: var(--drop-active); }
+.button:focus-visible, .button.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.button--fill { background: var(--ink); color: var(--paper); }
+.button--fill::before { background: var(--fill-ring); }
+.button--fill:hover, .button--fill.is-hover { background-color: var(--fill-hover); }
+.button--fill:active, .button--fill.is-active { background-color: var(--fill-active); }
+
+.button--large { height: 42px; padding: 0 16px; gap: 8px; border-radius: 7px; }
+
+.button--small { height: 28px; padding: 0 10px; gap: 6px; border-radius: 5px; font-size: 12px; letter-spacing: 0.02px; box-shadow: var(--drop-small); }
+.button--small:active, .button--small.is-active { box-shadow: var(--drop-active); }
+
+.button--icon { width: 34px; padding: 0; }
+.button--large.button--icon { width: 42px; }
+.button--small.button--icon { width: 28px; }
+
+.button--text {
+  --strength: 100%;
+  --strength-hover: 70%;
+  --strength-active: 55%;
+  padding: 0;
+  background: none;
+  color: color-mix(in srgb, var(--ink) var(--strength), transparent);
+  transition: color 0.16s ease;
+}
+.button--text, .button--text:active, .button--text.is-active { box-shadow: none; }
+.button--text::before { content: none; }
+.button--text:hover, .button--text.is-hover { background: none; color: color-mix(in srgb, var(--ink) var(--strength-hover), transparent); }
+.button--text:active, .button--text.is-active { background: none; color: color-mix(in srgb, var(--ink) var(--strength-active), transparent); }
+.button--text:focus-visible, .button--text.is-focus { outline-offset: 4px; }
+.button--quiet { --strength: 60%; --strength-hover: 100%; --strength-active: 100%; }
+
+.button-group { position: relative; isolation: isolate; display: inline-flex; border-radius: 6px; box-shadow: var(--drop); }
+.button-group::before {
+  content: &quot;&quot;;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button-group:has(&gt; .button--large) { border-radius: 7px; }
+.button-group:has(&gt; .button--small) { border-radius: 5px; box-shadow: var(--drop-small); }
+.button-group:has(&gt; .button--fill) { --ring: var(--fill-ring); --divide: var(--fill-divide); }
+.button-group &gt; .button { border-radius: 0; box-shadow: none; }
+.button-group &gt; .button:first-child { border-top-left-radius: inherit; border-bottom-left-radius: inherit; }
+.button-group &gt; .button:last-child { border-top-right-radius: inherit; border-bottom-right-radius: inherit; }
+
+.button-group &gt; .button::before { inset: 0 auto 0 0; width: 1px; padding: 0; border-radius: 0; background: var(--divide); -webkit-mask: none; mask: none; }
+.button-group &gt; .button:first-child::before { content: none; }
+
+.button-group &gt; .button:focus-visible, .button-group &gt; .button.is-focus { outline: none; }
+.button-group &gt; .button:focus-visible::after, .button-group &gt; .button.is-focus::after { content: &quot;&quot;; position: absolute; inset: 3px; border: 2px solid currentColor; border-radius: 3px; pointer-events: none; }
+
+.button-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;p class=&quot;group&quot;&gt;Three sizes&lt;/p&gt;
+&lt;figure&gt;&lt;div class=&quot;sizes&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--large&quot;&gt;Large&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Regular&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Small&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;42px, 34px and 28px high&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;sizes&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--large button--fill&quot;&gt;Large&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill&quot;&gt;Regular&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--fill&quot;&gt;Small&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Filled&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Regular&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button is-hover&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button is-active&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Pressed&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button is-focus&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Keyboard focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;No icon&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Regular, filled&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill is-hover&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill is-active&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Pressed&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill is-focus&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Keyboard focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Large&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--large&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;For the one big action&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--large button--fill&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;Filled&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--large&quot;&gt;Download for Mac&lt;/button&gt;&lt;figcaption&gt;No icon&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Small&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small is-hover&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small is-active&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;Pressed&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small is-focus&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;Keyboard focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Cancel&lt;/button&gt;&lt;figcaption&gt;No icon&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Options&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Icon after&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-label=&quot;Copy&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;14&quot; height=&quot;14&quot; x=&quot;8&quot; y=&quot;8&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Icon only&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-label=&quot;Add&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;M12 5v14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Icon only&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Small, filled&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill button--small&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill button--small is-hover&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill button--small is-active&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;Pressed&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill button--small is-focus&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;figcaption&gt;Keyboard focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill button--small button--icon&quot; aria-label=&quot;Add&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;M12 5v14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Icon only&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Text only&lt;/p&gt;
+&lt;figure&gt;&lt;div class=&quot;sizes sizes--wide&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--large&quot;&gt;Large&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text&quot;&gt;Regular&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--small&quot;&gt;Small&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;No face, border or shadow, at the same three heights&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text is-hover&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Hover, eases back to 70%&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text is-active&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Pressed, 55%&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text is-focus&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Keyboard focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Text only, quiet&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--quiet&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;At rest, 60% of the ink&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--quiet is-hover&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Hover, comes up to full&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--quiet is-focus&quot;&gt;Read the article&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Keyboard focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--quiet button--small&quot;&gt;See all&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;m12 5 7 7-7 7&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;figcaption&gt;Small&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;sizes sizes--wide&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill&quot;&gt;Save changes&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--text button--quiet&quot;&gt;Cancel&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Beside a filled button&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Groups&lt;/p&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Message&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Archive&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Report&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Snooze&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Regular&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Download&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--fill&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download for Mac&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--icon button--fill&quot; aria-label=&quot;More downloads&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Split, filled&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-groups&quot;&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Go back&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-label=&quot;Back&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m12 19-7-7 7-7&quot;/&gt;&lt;path d=&quot;M19 12H5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;File&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Archive&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Report&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Snooze&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Snooze&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-label=&quot;More options&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;5&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;figcaption&gt;Small, side by side&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Download&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--fill&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 15V3&quot;/&gt;&lt;path d=&quot;M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4&quot;/&gt;&lt;path d=&quot;m7 10 5 5 5-5&quot;/&gt;&lt;/svg&gt;Download&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon button--fill&quot; aria-label=&quot;More downloads&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Split, small and filled&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Zoom&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-label=&quot;Zoom out&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-label=&quot;Zoom in&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M5 12h14&quot;/&gt;&lt;path d=&quot;M12 5v14&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Icons only&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Hover example&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Archive&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small is-hover&quot;&gt;Report&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Snooze&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Hover, on the second&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Focus example&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Archive&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small is-focus&quot;&gt;Report&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Snooze&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Keyboard focus, on the second&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Filled focus example&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--fill&quot;&gt;Archive&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--fill is-focus&quot;&gt;Report&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--fill&quot;&gt;Snooze&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;The same, filled&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

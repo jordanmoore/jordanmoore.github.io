@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Headings and details · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+}
+
+.ref { container-type: inline-size; color: var(--ink); font-size: 14px; line-height: 1.5; letter-spacing: -0.07px; }
+.ref__page { margin: 0 0 4px; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.22px; }
+.ref__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.ref__title { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.08px; }
+.ref__intro { margin: 0; max-width: 60ch; color: var(--ink-50); }
+.ref__link { flex: 0 0 auto; color: var(--ink-50); font-size: 12px; letter-spacing: 0.02px; text-decoration-color: var(--ink-40); text-underline-offset: 2px; transition: text-decoration-color 0.16s ease; }
+.ref__link:hover { text-decoration-color: currentColor; }
+.ref__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.ref__list { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 16px; max-width: 720px; margin: 21px 0 0; }
+.ref__list dt { color: var(--ink-50); }
+.ref__list dd { margin: 0; }
+@container (max-width: 400px) {
+  .ref__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ref__list dd { margin-bottom: 12px; }
+  .ref__list dd:last-child { margin-bottom: 0; }
+}
+</style>
+<style>
+.panels { grid-template-columns: minmax(0, 1fr); }
+.panel figure { flex-basis: 100%; min-width: 0; align-items: stretch; }
+</style>
+</head>
+<body>
+<div class="head"><h2>Headings and details</h2><span class="file">Reach for it</span></div>
+<p class="intro">A heading with a muted line beneath, and a list with quiet labels down the side.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><div class="ref"><h3 class="ref__page">Spring campaign</h3><p class="ref__intro">Everything agreed so far, in one place.</p></div><figcaption>Page heading: 22/600 over 14/400</figcaption></figure>
+<figure><div class="ref"><div class="ref__head"><h4 class="ref__title">Launch</h4><a class="ref__link" href="#">Edit details</a></div><p class="ref__intro">What happens first, and who looks after it.</p><dl class="ref__list"><dt>Starts</dt><dd>Monday 1 March</dd><dt>Runs for</dt><dd>Six weeks, with a review halfway through</dd><dt>Never changes</dt><dd>One message across every channel. The wording can shorten to fit, but the promise stays the same from the first post to the last.</dd><dt>Still open</dt><dd>The photography, and whether there is a printed version.</dd></dl></div><figcaption>Section heading 16/500, with a 12px link, and the list at 14/400</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>How to use it</dt><dd>Borrow the text, the headings and the list. It is not a template: do not format every page like this.</dd>
+<dt>Never changes</dt><dd>A heading with its muted line directly beneath. Labels down the left in the muted ink, answers beside them in full ink, both at 14px, so colour does the sorting and not size.</dd>
+<dt>Can flex</dt><dd>Which parts are used, the width of the label column (120px here), and the ink colour. In a space under 400px wide, each label sits above its answer.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+}
+
+.ref { container-type: inline-size; color: var(--ink); font-size: 14px; line-height: 1.5; letter-spacing: -0.07px; }
+.ref__page { margin: 0 0 4px; font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: -0.22px; }
+.ref__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.ref__title { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; letter-spacing: -0.08px; }
+.ref__intro { margin: 0; max-width: 60ch; color: var(--ink-50); }
+.ref__link { flex: 0 0 auto; color: var(--ink-50); font-size: 12px; letter-spacing: 0.02px; text-decoration-color: var(--ink-40); text-underline-offset: 2px; transition: text-decoration-color 0.16s ease; }
+.ref__link:hover { text-decoration-color: currentColor; }
+.ref__link:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+.ref__list { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 8px 16px; max-width: 720px; margin: 21px 0 0; }
+.ref__list dt { color: var(--ink-50); }
+.ref__list dd { margin: 0; }
+@container (max-width: 400px) {
+  .ref__list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ref__list dd { margin-bottom: 12px; }
+  .ref__list dd:last-child { margin-bottom: 0; }
+}</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;div class=&quot;ref&quot;&gt;&lt;h3 class=&quot;ref__page&quot;&gt;Spring campaign&lt;/h3&gt;&lt;p class=&quot;ref__intro&quot;&gt;Everything agreed so far, in one place.&lt;/p&gt;&lt;/div&gt;&lt;figcaption&gt;Page heading: 22/600 over 14/400&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;ref&quot;&gt;&lt;div class=&quot;ref__head&quot;&gt;&lt;h4 class=&quot;ref__title&quot;&gt;Launch&lt;/h4&gt;&lt;a class=&quot;ref__link&quot; href=&quot;#&quot;&gt;Edit details&lt;/a&gt;&lt;/div&gt;&lt;p class=&quot;ref__intro&quot;&gt;What happens first, and who looks after it.&lt;/p&gt;&lt;dl class=&quot;ref__list&quot;&gt;&lt;dt&gt;Starts&lt;/dt&gt;&lt;dd&gt;Monday 1 March&lt;/dd&gt;&lt;dt&gt;Runs for&lt;/dt&gt;&lt;dd&gt;Six weeks, with a review halfway through&lt;/dd&gt;&lt;dt&gt;Never changes&lt;/dt&gt;&lt;dd&gt;One message across every channel. The wording can shorten to fit, but the promise stays the same from the first post to the last.&lt;/dd&gt;&lt;dt&gt;Still open&lt;/dt&gt;&lt;dd&gt;The photography, and whether there is a printed version.&lt;/dd&gt;&lt;/dl&gt;&lt;/div&gt;&lt;figcaption&gt;Section heading 16/500, with a 12px link, and the list at 14/400&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script>
+document.addEventListener('click', (e) => { if (e.target.closest('.ref__link')) e.preventDefault(); });
+</script>
+<script src="page.js"></script>
+</body>
+</html>

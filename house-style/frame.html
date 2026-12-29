@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Demo frame · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --ink-65: rgba(19, 18, 19, 0.65);
+  --frame-line: rgba(0, 0, 0, 0.07);
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --ink-65: rgba(228, 230, 233, 0.65);
+  --frame-line: rgba(255, 255, 255, 0.1);
+}
+
+.frame { margin: 0; }
+.frame__view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 16px 32px -14px rgba(24, 35, 69, 0.14), 0 2px 5px rgba(0, 0, 0, 0.07);
+}
+
+.frame__view::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--frame-line);
+  pointer-events: none;
+}
+.frame__view > img,
+.frame__view > video { display: block; width: 100%; height: auto; }
+.frame__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  margin: 16px 3px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+  color: var(--ink-65);
+}
+@media (max-width: 760px) {
+  .frame__view { border-radius: 16px; }
+}
+</style>
+<style>
+.panel .frame { display: block; flex-basis: 100%; }
+.panel .frame__caption { color: var(--ink-65); }
+.sample { aspect-ratio: 16 / 9; background: linear-gradient(#5d7190, #c9a98f 48%, #f0c9a0 56%, #4d6885 57%, #34506c); }
+</style>
+</head>
+<body>
+<div class="head"><h2>Demo frame</h2><span class="file">Always</span></div>
+<p class="intro">Holds a demo, a video or a picture, with a caption beneath.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure class="frame">
+<div class="frame__view"><div class="sample"></div></div>
+<figcaption class="frame__caption">What the demo shows, in one short line.</figcaption>
+</figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>22px corners, two soft shadows (a wide one tucked underneath, a tight one at the edge), a hairline just inside, and a muted caption below, set in 3px from the sides.</dd>
+<dt>Can flex</dt><dd>What is inside, and its shape. 16px corners on small screens. An action can sit at the right of the caption, like “Reset demo” on Nananotch.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --ink-65: rgba(19, 18, 19, 0.65);
+  --frame-line: rgba(0, 0, 0, 0.07);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --ink-65: rgba(228, 230, 233, 0.65);
+  --frame-line: rgba(255, 255, 255, 0.1);
+}
+
+.frame { margin: 0; }
+.frame__view {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 16px 32px -14px rgba(24, 35, 69, 0.14), 0 2px 5px rgba(0, 0, 0, 0.07);
+}
+
+.frame__view::after {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--frame-line);
+  pointer-events: none;
+}
+.frame__view &gt; img,
+.frame__view &gt; video { display: block; width: 100%; height: auto; }
+.frame__caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  margin: 16px 3px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: -0.05px;
+  color: var(--ink-65);
+}
+@media (max-width: 760px) {
+  .frame__view { border-radius: 16px; }
+}</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure class=&quot;frame&quot;&gt;
+&lt;div class=&quot;frame__view&quot;&gt;&lt;div class=&quot;sample&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;figcaption class=&quot;frame__caption&quot;&gt;What the demo shows, in one short line.&lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

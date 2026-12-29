@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Form fields · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --field-line: rgba(19, 18, 19, 0.16); --field-line-hover: rgba(19, 18, 19, 0.28); --field-glow: rgba(19, 18, 19, 0.08);
+  --field-error: oklch(0.51 0.15 25);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --field-line: rgba(228, 230, 233, 0.2); --field-line-hover: rgba(228, 230, 233, 0.34); --field-glow: rgba(228, 230, 233, 0.12);
+  --field-error: oklch(0.73 0.13 25);
+}
+
+.form { display: grid; gap: 21px; }
+.form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 21px 13px; }
+.form__acts { display: flex; gap: 8px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field__label { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -0.07px; }
+.field__note { margin: 0; color: var(--ink-50); font-size: 12px; line-height: 1.5; letter-spacing: 0.02px; }
+.field__note--error { color: var(--field-error); }
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  appearance: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+textarea.input { display: block; height: auto; min-height: 76px; padding: 6px 11px; resize: vertical; }
+.input::placeholder { color: var(--ink-40); opacity: 1; }
+.input:hover, .input.is-hover { border-color: var(--field-line-hover); }
+.input:focus, .input.is-focus { outline: 2px solid transparent; border-color: var(--ink); box-shadow: 0 0 0 3px var(--field-glow); }
+.input[aria-invalid="true"] { border-color: var(--field-error); }
+.input[aria-invalid="true"]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-error) 16%, transparent); }
+.input:disabled { opacity: 0.4; border-color: var(--field-line); cursor: not-allowed; }
+.select { position: relative; }
+.select .input { padding-right: 32px; text-overflow: ellipsis; }
+.select svg { position: absolute; top: 50%; right: 11px; translate: 0 -50%; color: var(--ink-50); pointer-events: none; }
+
+.form--small { gap: 13px; }
+.form--small .form__row { gap: 13px 8px; }
+.form--small .field { gap: 5px; }
+.form--small .field__label { font-size: 12px; letter-spacing: 0.02px; }
+.form--small .input { height: 28px; padding: 0 10px; border-radius: 5px; font-size: 12px; letter-spacing: 0.02px; }
+.form--small .select .input { padding-right: 26px; }
+.form--small .select svg { right: 8px; width: 14px; height: 14px; }
+
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; align-items: center; gap: 8px; width: fit-content; color: var(--ink); font-size: 14px; line-height: 1.5; letter-spacing: -0.07px; cursor: pointer; }
+.choice__box { flex: 0 0 auto; display: grid; place-items: center; box-sizing: border-box; width: 16px; height: 16px; margin: 0; border: 1px solid var(--field-line-hover); border-radius: 4px; background: transparent; appearance: none; cursor: pointer; transition: border-color 0.16s ease, background-color 0.16s ease; }
+.choice:hover .choice__box { border-color: var(--ink-50); }
+.choice__box:checked, .choice:hover .choice__box:checked { border-color: var(--ink); background-color: var(--ink); }
+.choice__box::before { content: ""; width: 10px; height: 10px; background: var(--paper); opacity: 0; -webkit-mask: var(--field-tick) center / contain no-repeat; mask: var(--field-tick) center / contain no-repeat; transition: opacity 0.16s ease; --field-tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E"); }
+.choice__box--round { border-radius: 50%; }
+.choice__box--round::before { width: 6px; height: 6px; border-radius: 50%; -webkit-mask: none; mask: none; }
+.choice__box:checked::before { opacity: 1; }
+.choice__box:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 600px) and (pointer: coarse) { .input, .form--small .input { font-size: 16px; letter-spacing: -0.08px; } }
+@media (prefers-reduced-motion: reduce) { .input, .choice__box, .choice__box::before { transition: none; } }
+</style>
+<style>
+:root, [data-theme="light"] {
+  
+  --face: #ffffff; --face-hover: #fafafa; --face-active: #ebebeb;
+  --ring: linear-gradient(135deg, rgba(19, 18, 19, 0.16), rgba(19, 18, 19, 0.11) 50%, rgba(19, 18, 19, 0.07));
+  --drop: 0 2px 2px rgba(19, 18, 19, 0.04); --drop-small: 0 1px 1px rgba(19, 18, 19, 0.04); --drop-active: 0 1px 1px rgba(19, 18, 19, 0.04);
+  --fill-hover: #1f1e1f; --fill-active: #3a393a;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05));
+  --divide: rgba(19, 18, 19, 0.11); --fill-divide: rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] {
+  
+  --face: #1b1e23; --face-hover: #1e2126; --face-active: #181b20;
+  --ring: linear-gradient(135deg, rgba(228, 230, 233, 0.26), rgba(228, 230, 233, 0.16) 50%, rgba(228, 230, 233, 0.1));
+  --drop: 0 2px 2px rgba(0, 0, 0, 0.16); --drop-small: 0 1px 1px rgba(0, 0, 0, 0.16); --drop-active: 0 1px 1px rgba(0, 0, 0, 0.16);
+  --fill-hover: #dcdee2; --fill-active: #c2c5c9;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.1));
+  --divide: rgba(228, 230, 233, 0.16); --fill-divide: rgba(16, 19, 24, 0.18);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--face);
+  box-shadow: var(--drop);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button:hover, .button.is-hover { background-color: var(--face-hover); }
+.button:active, .button.is-active { background-color: var(--face-active); box-shadow: var(--drop-active); }
+.button:focus-visible, .button.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.button--fill { background: var(--ink); color: var(--paper); }
+.button--fill::before { background: var(--fill-ring); }
+.button--fill:hover, .button--fill.is-hover { background-color: var(--fill-hover); }
+.button--fill:active, .button--fill.is-active { background-color: var(--fill-active); }
+
+.button--large { height: 42px; padding: 0 16px; gap: 8px; border-radius: 7px; }
+
+.button--small { height: 28px; padding: 0 10px; gap: 6px; border-radius: 5px; font-size: 12px; letter-spacing: 0.02px; box-shadow: var(--drop-small); }
+.button--small:active, .button--small.is-active { box-shadow: var(--drop-active); }
+
+.button--icon { width: 34px; padding: 0; }
+.button--large.button--icon { width: 42px; }
+.button--small.button--icon { width: 28px; }
+
+
+.panels { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 701px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel { min-width: 0; }
+.panel figure, .panel form { flex-basis: 100%; min-width: 0; align-items: stretch; }
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (lucide.dev), ISC licence. -->
+<div class="head"><h2>Form fields</h2><span class="file">Always</span></div>
+<p class="intro">A label, a field and a note beneath when it needs one. Click and type in any of them.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<p class="group">Regular</p>
+<form class="form"><div class="field"><label class="field__label" for="f1">Name</label><input class="input" id="f1" type="text" value="Sam Taylor" autocomplete="off"></div><div class="field"><label class="field__label" for="f2">Email</label><input class="input" id="f2" aria-describedby="f2-note" type="email" value="sam@example.com" autocomplete="off"><p class="field__note" id="f2-note">We’ll never share this with anyone.</p></div><div class="form__row"><div class="field"><label class="field__label" for="f3">Phone</label><input class="input" id="f3" type="tel" value="+44 20 7946 0000" autocomplete="off"></div><div class="field"><label class="field__label" for="f4">Country</label><div class="select"><select class="input" id="f4"><option>United Kingdom</option><option>Ireland</option><option>United States</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="field"><label class="field__label" for="f5">Address</label><input class="input" id="f5" type="text" value="12 High Street" autocomplete="off"></div><div class="form__acts"><button type="button" class="button">Cancel</button><button type="submit" class="button button--fill">Submit</button></div></form>
+<p class="group">Small</p>
+<form class="form form--small"><div class="field"><label class="field__label" for="f11">Name</label><input class="input" id="f11" type="text" value="Sam Taylor" autocomplete="off"></div><div class="field"><label class="field__label" for="f12">Email</label><input class="input" id="f12" aria-describedby="f12-note" type="email" value="sam@example.com" autocomplete="off"><p class="field__note" id="f12-note">We’ll never share this with anyone.</p></div><div class="form__row"><div class="field"><label class="field__label" for="f13">Phone</label><input class="input" id="f13" type="tel" value="+44 20 7946 0000" autocomplete="off"></div><div class="field"><label class="field__label" for="f14">Country</label><div class="select"><select class="input" id="f14"><option>United Kingdom</option><option>Ireland</option><option>United States</option></select><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div></div></div><div class="field"><label class="field__label" for="f15">Address</label><input class="input" id="f15" type="text" value="12 High Street" autocomplete="off"></div><div class="form__acts"><button type="button" class="button button--small">Cancel</button><button type="submit" class="button button--small button--fill">Submit</button></div></form>
+<p class="group">States and other kinds</p>
+<figure><div class="field"><label class="field__label" for="f17">Name</label><input class="input" id="f17" type="text" value="" placeholder="First and last name" autocomplete="off"></div><figcaption>Empty</figcaption></figure><figure><div class="field"><label class="field__label" for="f18">Name</label><input class="input is-hover" id="f18" type="text" value="Sam Taylor" autocomplete="off"></div><figcaption>Hover</figcaption></figure><figure><div class="field"><label class="field__label" for="f19">Name</label><input class="input is-focus" id="f19" type="text" value="Sam Taylor" autocomplete="off"></div><figcaption>Focus</figcaption></figure><figure><div class="field"><label class="field__label" for="f20">Email</label><input class="input" id="f20" aria-describedby="f20-note" aria-invalid="true" type="email" value="sam@example" autocomplete="off"><p class="field__note field__note--error" id="f20-note">Add the ending, such as .com</p></div><figcaption>Error</figcaption></figure><figure><div class="field"><label class="field__label" for="f21">Name</label><input class="input" id="f21" disabled type="text" value="Sam Taylor" autocomplete="off"></div><figcaption>Turned off</figcaption></figure><figure><div class="field"><label class="field__label" for="f22">Message</label><textarea class="input" id="f22" rows="3" placeholder="Anything we should know?"></textarea></div><figcaption>Longer text</figcaption></figure><figure><div class="choices"><label class="choice"><input class="choice__box" type="checkbox" name="c16" checked>Send me updates</label><label class="choice"><input class="choice__box" type="checkbox" name="d16">Share with my team</label></div><figcaption>Checkboxes</figcaption></figure><figure><div class="choices"><label class="choice"><input class="choice__box choice__box--round" type="radio" name="r16" checked>Every day</label><label class="choice"><input class="choice__box choice__box--round" type="radio" name="r16">Once a week</label></div><figcaption>Radios</figcaption></figure></div><div class="panel" data-theme="dark"><p class="group">The same, dark</p><figure><div class="field"><label class="field__label" for="f24">Name</label><input class="input" id="f24" type="text" value="" placeholder="First and last name" autocomplete="off"></div><figcaption>Empty</figcaption></figure><figure><div class="field"><label class="field__label" for="f25">Name</label><input class="input is-hover" id="f25" type="text" value="Sam Taylor" autocomplete="off"></div><figcaption>Hover</figcaption></figure><figure><div class="field"><label class="field__label" for="f26">Name</label><input class="input is-focus" id="f26" type="text" value="Sam Taylor" autocomplete="off"></div><figcaption>Focus</figcaption></figure><figure><div class="field"><label class="field__label" for="f27">Email</label><input class="input" id="f27" aria-describedby="f27-note" aria-invalid="true" type="email" value="sam@example" autocomplete="off"><p class="field__note field__note--error" id="f27-note">Add the ending, such as .com</p></div><figcaption>Error</figcaption></figure><figure><div class="field"><label class="field__label" for="f28">Name</label><input class="input" id="f28" disabled type="text" value="Sam Taylor" autocomplete="off"></div><figcaption>Turned off</figcaption></figure><figure><div class="field"><label class="field__label" for="f29">Message</label><textarea class="input" id="f29" rows="3" placeholder="Anything we should know?"></textarea></div><figcaption>Longer text</figcaption></figure><figure><div class="choices"><label class="choice"><input class="choice__box" type="checkbox" name="c23" checked>Send me updates</label><label class="choice"><input class="choice__box" type="checkbox" name="d23">Share with my team</label></div><figcaption>Checkboxes</figcaption></figure><figure><div class="choices"><label class="choice"><input class="choice__box choice__box--round" type="radio" name="r23" checked>Every day</label><label class="choice"><input class="choice__box choice__box--round" type="radio" name="r23">Once a week</label></div><figcaption>Radios</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>The label above, one thin border with no fill, and a quiet 12px note beneath when it is needed. Fields match the button beside them: 34px high with 6px corners, or 28px with 5px. Gaps are 8px from label to field, 13px between two in a row, and 21px from one field to the next.</dd>
+<dt>Can flex</dt><dd>The ink colour, which kinds are used, and whether two short fields share a row. The small set keeps its gaps tighter.</dd>
+<dt>Focus</dt><dd>The border goes to full ink with a soft glow. It shows on every click into a field, so it is gentler than the button’s keyboard ring. Checkboxes and radios use the button’s ring.</dd>
+<dt>Errors</dt><dd>A red border, and a note that says how to fix it. Tie the note to its field with <code>aria-describedby</code>, and mark the field <code>aria-invalid</code>.</dd>
+<dt>On phones</dt><dd>Text in a field grows to 16px, because iPhones zoom the page in on anything smaller.</dd>
+<dt>Goes with</dt><dd>The <a href="button" target="_top">button</a> and the <a href="spacing" target="_top">spacing</a> scale. For a setting that takes effect straight away, use the <a href="switch" target="_top">switch</a> and not a checkbox.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  color-scheme: light;
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --field-line: rgba(19, 18, 19, 0.16); --field-line-hover: rgba(19, 18, 19, 0.28); --field-glow: rgba(19, 18, 19, 0.08);
+  --field-error: oklch(0.51 0.15 25);
+}
+[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --field-line: rgba(228, 230, 233, 0.2); --field-line-hover: rgba(228, 230, 233, 0.34); --field-glow: rgba(228, 230, 233, 0.12);
+  --field-error: oklch(0.73 0.13 25);
+}
+
+.form { display: grid; gap: 21px; }
+.form__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 21px 13px; }
+.form__acts { display: flex; gap: 8px; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field__label { color: var(--ink); font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -0.07px; }
+.field__note { margin: 0; color: var(--ink-50); font-size: 12px; line-height: 1.5; letter-spacing: 0.02px; }
+.field__note--error { color: var(--field-error); }
+
+.input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 34px;
+  margin: 0;
+  padding: 0 11px;
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  appearance: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+textarea.input { display: block; height: auto; min-height: 76px; padding: 6px 11px; resize: vertical; }
+.input::placeholder { color: var(--ink-40); opacity: 1; }
+.input:hover, .input.is-hover { border-color: var(--field-line-hover); }
+.input:focus, .input.is-focus { outline: 2px solid transparent; border-color: var(--ink); box-shadow: 0 0 0 3px var(--field-glow); }
+.input[aria-invalid=&quot;true&quot;] { border-color: var(--field-error); }
+.input[aria-invalid=&quot;true&quot;]:focus { box-shadow: 0 0 0 3px color-mix(in srgb, var(--field-error) 16%, transparent); }
+.input:disabled { opacity: 0.4; border-color: var(--field-line); cursor: not-allowed; }
+.select { position: relative; }
+.select .input { padding-right: 32px; text-overflow: ellipsis; }
+.select svg { position: absolute; top: 50%; right: 11px; translate: 0 -50%; color: var(--ink-50); pointer-events: none; }
+
+.form--small { gap: 13px; }
+.form--small .form__row { gap: 13px 8px; }
+.form--small .field { gap: 5px; }
+.form--small .field__label { font-size: 12px; letter-spacing: 0.02px; }
+.form--small .input { height: 28px; padding: 0 10px; border-radius: 5px; font-size: 12px; letter-spacing: 0.02px; }
+.form--small .select .input { padding-right: 26px; }
+.form--small .select svg { right: 8px; width: 14px; height: 14px; }
+
+.choices { display: grid; gap: 8px; }
+.choice { display: flex; align-items: center; gap: 8px; width: fit-content; color: var(--ink); font-size: 14px; line-height: 1.5; letter-spacing: -0.07px; cursor: pointer; }
+.choice__box { flex: 0 0 auto; display: grid; place-items: center; box-sizing: border-box; width: 16px; height: 16px; margin: 0; border: 1px solid var(--field-line-hover); border-radius: 4px; background: transparent; appearance: none; cursor: pointer; transition: border-color 0.16s ease, background-color 0.16s ease; }
+.choice:hover .choice__box { border-color: var(--ink-50); }
+.choice__box:checked, .choice:hover .choice__box:checked { border-color: var(--ink); background-color: var(--ink); }
+.choice__box::before { content: &quot;&quot;; width: 10px; height: 10px; background: var(--paper); opacity: 0; -webkit-mask: var(--field-tick) center / contain no-repeat; mask: var(--field-tick) center / contain no-repeat; transition: opacity 0.16s ease; --field-tick: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 24 24&#x27; fill=&#x27;none&#x27; stroke=&#x27;black&#x27; stroke-width=&#x27;4&#x27; stroke-linecap=&#x27;round&#x27; stroke-linejoin=&#x27;round&#x27;%3E%3Cpath d=&#x27;M20 6 9 17l-5-5&#x27;/%3E%3C/svg%3E&quot;); }
+.choice__box--round { border-radius: 50%; }
+.choice__box--round::before { width: 6px; height: 6px; border-radius: 50%; -webkit-mask: none; mask: none; }
+.choice__box:checked::before { opacity: 1; }
+.choice__box:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 600px) and (pointer: coarse) { .input, .form--small .input { font-size: 16px; letter-spacing: -0.08px; } }
+@media (prefers-reduced-motion: reduce) { .input, .choice__box, .choice__box::before { transition: none; } }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;p class=&quot;group&quot;&gt;Regular&lt;/p&gt;
+&lt;form class=&quot;form&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f1&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f1&quot; type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f2&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f2&quot; aria-describedby=&quot;f2-note&quot; type=&quot;email&quot; value=&quot;sam@example.com&quot; autocomplete=&quot;off&quot;&gt;&lt;p class=&quot;field__note&quot; id=&quot;f2-note&quot;&gt;We’ll never share this with anyone.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;form__row&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f3&quot;&gt;Phone&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f3&quot; type=&quot;tel&quot; value=&quot;+44 20 7946 0000&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f4&quot;&gt;Country&lt;/label&gt;&lt;div class=&quot;select&quot;&gt;&lt;select class=&quot;input&quot; id=&quot;f4&quot;&gt;&lt;option&gt;United Kingdom&lt;/option&gt;&lt;option&gt;Ireland&lt;/option&gt;&lt;option&gt;United States&lt;/option&gt;&lt;/select&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f5&quot;&gt;Address&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f5&quot; type=&quot;text&quot; value=&quot;12 High Street&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div class=&quot;form__acts&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot;&gt;Cancel&lt;/button&gt;&lt;button type=&quot;submit&quot; class=&quot;button button--fill&quot;&gt;Submit&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;
+&lt;p class=&quot;group&quot;&gt;Small&lt;/p&gt;
+&lt;form class=&quot;form form--small&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f11&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f11&quot; type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f12&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f12&quot; aria-describedby=&quot;f12-note&quot; type=&quot;email&quot; value=&quot;sam@example.com&quot; autocomplete=&quot;off&quot;&gt;&lt;p class=&quot;field__note&quot; id=&quot;f12-note&quot;&gt;We’ll never share this with anyone.&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;form__row&quot;&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f13&quot;&gt;Phone&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f13&quot; type=&quot;tel&quot; value=&quot;+44 20 7946 0000&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f14&quot;&gt;Country&lt;/label&gt;&lt;div class=&quot;select&quot;&gt;&lt;select class=&quot;input&quot; id=&quot;f14&quot;&gt;&lt;option&gt;United Kingdom&lt;/option&gt;&lt;option&gt;Ireland&lt;/option&gt;&lt;option&gt;United States&lt;/option&gt;&lt;/select&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f15&quot;&gt;Address&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f15&quot; type=&quot;text&quot; value=&quot;12 High Street&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;div class=&quot;form__acts&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Cancel&lt;/button&gt;&lt;button type=&quot;submit&quot; class=&quot;button button--small button--fill&quot;&gt;Submit&lt;/button&gt;&lt;/div&gt;&lt;/form&gt;
+&lt;p class=&quot;group&quot;&gt;States and other kinds&lt;/p&gt;
+&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f17&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f17&quot; type=&quot;text&quot; value=&quot;&quot; placeholder=&quot;First and last name&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Empty&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f18&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input is-hover&quot; id=&quot;f18&quot; type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f19&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input is-focus&quot; id=&quot;f19&quot; type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Focus&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f20&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f20&quot; aria-describedby=&quot;f20-note&quot; aria-invalid=&quot;true&quot; type=&quot;email&quot; value=&quot;sam@example&quot; autocomplete=&quot;off&quot;&gt;&lt;p class=&quot;field__note field__note--error&quot; id=&quot;f20-note&quot;&gt;Add the ending, such as .com&lt;/p&gt;&lt;/div&gt;&lt;figcaption&gt;Error&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f21&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f21&quot; disabled type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Turned off&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f22&quot;&gt;Message&lt;/label&gt;&lt;textarea class=&quot;input&quot; id=&quot;f22&quot; rows=&quot;3&quot; placeholder=&quot;Anything we should know?&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;figcaption&gt;Longer text&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;choices&quot;&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box&quot; type=&quot;checkbox&quot; name=&quot;c16&quot; checked&gt;Send me updates&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box&quot; type=&quot;checkbox&quot; name=&quot;d16&quot;&gt;Share with my team&lt;/label&gt;&lt;/div&gt;&lt;figcaption&gt;Checkboxes&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;choices&quot;&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box choice__box--round&quot; type=&quot;radio&quot; name=&quot;r16&quot; checked&gt;Every day&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box choice__box--round&quot; type=&quot;radio&quot; name=&quot;r16&quot;&gt;Once a week&lt;/label&gt;&lt;/div&gt;&lt;figcaption&gt;Radios&lt;/figcaption&gt;&lt;/figure&gt;&lt;/div&gt;&lt;div class=&quot;panel&quot; data-theme=&quot;dark&quot;&gt;&lt;p class=&quot;group&quot;&gt;The same, dark&lt;/p&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f24&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f24&quot; type=&quot;text&quot; value=&quot;&quot; placeholder=&quot;First and last name&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Empty&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f25&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input is-hover&quot; id=&quot;f25&quot; type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f26&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input is-focus&quot; id=&quot;f26&quot; type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Focus&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f27&quot;&gt;Email&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f27&quot; aria-describedby=&quot;f27-note&quot; aria-invalid=&quot;true&quot; type=&quot;email&quot; value=&quot;sam@example&quot; autocomplete=&quot;off&quot;&gt;&lt;p class=&quot;field__note field__note--error&quot; id=&quot;f27-note&quot;&gt;Add the ending, such as .com&lt;/p&gt;&lt;/div&gt;&lt;figcaption&gt;Error&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f28&quot;&gt;Name&lt;/label&gt;&lt;input class=&quot;input&quot; id=&quot;f28&quot; disabled type=&quot;text&quot; value=&quot;Sam Taylor&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;&lt;figcaption&gt;Turned off&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;field&quot;&gt;&lt;label class=&quot;field__label&quot; for=&quot;f29&quot;&gt;Message&lt;/label&gt;&lt;textarea class=&quot;input&quot; id=&quot;f29&quot; rows=&quot;3&quot; placeholder=&quot;Anything we should know?&quot;&gt;&lt;/textarea&gt;&lt;/div&gt;&lt;figcaption&gt;Longer text&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;choices&quot;&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box&quot; type=&quot;checkbox&quot; name=&quot;c23&quot; checked&gt;Send me updates&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box&quot; type=&quot;checkbox&quot; name=&quot;d23&quot;&gt;Share with my team&lt;/label&gt;&lt;/div&gt;&lt;figcaption&gt;Checkboxes&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;choices&quot;&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box choice__box--round&quot; type=&quot;radio&quot; name=&quot;r23&quot; checked&gt;Every day&lt;/label&gt;&lt;label class=&quot;choice&quot;&gt;&lt;input class=&quot;choice__box choice__box--round&quot; type=&quot;radio&quot; name=&quot;r23&quot;&gt;Once a week&lt;/label&gt;&lt;/div&gt;&lt;figcaption&gt;Radios&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script>
+document.addEventListener('submit', (e) => e.preventDefault());
+</script>
+<script src="page.js"></script>
+</body>
+</html>

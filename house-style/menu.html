@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Menu · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style>:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213; --ink-40: rgba(19, 18, 19, 0.4);
+  --face: #ffffff; --face-hover: #fafafa; --face-active: #ebebeb;
+  --ring: linear-gradient(135deg, rgba(19, 18, 19, 0.16), rgba(19, 18, 19, 0.11) 50%, rgba(19, 18, 19, 0.07));
+  --drop: 0 2px 2px rgba(19, 18, 19, 0.04); --drop-small: 0 1px 1px rgba(19, 18, 19, 0.04); --drop-active: 0 1px 1px rgba(19, 18, 19, 0.04);
+  --fill-hover: #1f1e1f; --fill-active: #3a393a;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.12) 50%, rgba(255, 255, 255, 0.05));
+  --divide: rgba(19, 18, 19, 0.11); --fill-divide: rgba(255, 255, 255, 0.2);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9; --ink-40: rgba(228, 230, 233, 0.4);
+  --face: #1b1e23; --face-hover: #1e2126; --face-active: #181b20;
+  --ring: linear-gradient(135deg, rgba(228, 230, 233, 0.26), rgba(228, 230, 233, 0.16) 50%, rgba(228, 230, 233, 0.1));
+  --drop: 0 2px 2px rgba(0, 0, 0, 0.16); --drop-small: 0 1px 1px rgba(0, 0, 0, 0.16); --drop-active: 0 1px 1px rgba(0, 0, 0, 0.16);
+  --fill-hover: #dcdee2; --fill-active: #c2c5c9;
+  --fill-ring: linear-gradient(135deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.1));
+  --divide: rgba(228, 230, 233, 0.16); --fill-divide: rgba(16, 19, 24, 0.18);
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--face);
+  box-shadow: var(--drop);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button:hover, .button.is-hover { background-color: var(--face-hover); }
+.button:active, .button.is-active { background-color: var(--face-active); box-shadow: var(--drop-active); }
+.button:focus-visible, .button.is-focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.button--fill { background: var(--ink); color: var(--paper); }
+.button--fill::before { background: var(--fill-ring); }
+.button--fill:hover, .button--fill.is-hover { background-color: var(--fill-hover); }
+.button--fill:active, .button--fill.is-active { background-color: var(--fill-active); }
+
+.button--large { height: 42px; padding: 0 16px; gap: 8px; border-radius: 7px; }
+
+.button--small { height: 28px; padding: 0 10px; gap: 6px; border-radius: 5px; font-size: 12px; letter-spacing: 0.02px; box-shadow: var(--drop-small); }
+.button--small:active, .button--small.is-active { box-shadow: var(--drop-active); }
+
+.button--icon { width: 34px; padding: 0; }
+.button--large.button--icon { width: 42px; }
+.button--small.button--icon { width: 28px; }
+
+.button-group { position: relative; isolation: isolate; display: inline-flex; border-radius: 6px; box-shadow: var(--drop); }
+.button-group::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.button-group:has(> .button--large) { border-radius: 7px; }
+.button-group:has(> .button--small) { border-radius: 5px; box-shadow: var(--drop-small); }
+.button-group:has(> .button--fill) { --ring: var(--fill-ring); --divide: var(--fill-divide); }
+.button-group > .button { border-radius: 0; box-shadow: none; }
+.button-group > .button:first-child { border-top-left-radius: inherit; border-bottom-left-radius: inherit; }
+.button-group > .button:last-child { border-top-right-radius: inherit; border-bottom-right-radius: inherit; }
+
+.button-group > .button::before { inset: 0 auto 0 0; width: 1px; padding: 0; border-radius: 0; background: var(--divide); -webkit-mask: none; mask: none; }
+.button-group > .button:first-child::before { content: none; }
+
+.button-group > .button:focus-visible, .button-group > .button.is-focus { outline: none; }
+.button-group > .button:focus-visible::after, .button-group > .button.is-focus::after { content: ""; position: absolute; inset: 3px; border: 2px solid currentColor; border-radius: 3px; pointer-events: none; }
+
+.button-groups { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --ink-50: rgba(19, 18, 19, 0.5);
+  --track: rgba(19, 18, 19, 0.1);
+  --key-fill: rgba(19, 18, 19, 0.05);
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --ink-50: rgba(228, 230, 233, 0.5);
+  --track: rgba(228, 230, 233, 0.14);
+  --key-fill: rgba(228, 230, 233, 0.07);
+}
+
+.keys {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 1px;
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--track);
+  border-radius: 4px;
+  box-shadow: 0 0.5px 0 var(--track);
+  background: var(--key-fill);
+  color: var(--ink-50);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1px;
+}
+</style>
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --menu-open: #f3f3f3; --menu-face: #ffffff; --menu-hover: rgba(19, 18, 19, 0.06); --menu-line: rgba(19, 18, 19, 0.08);
+  --menu-edge: 0 0 0 1px rgba(19, 18, 19, 0.09), 0 2px 6px rgba(19, 18, 19, 0.05), 0 12px 28px -8px rgba(19, 18, 19, 0.14);
+  --menu-danger: oklch(0.51 0.15 25);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --menu-open: #23262b; --menu-face: #1b1e23; --menu-hover: rgba(228, 230, 233, 0.08); --menu-line: rgba(228, 230, 233, 0.08);
+  --menu-edge: 0 0 0 1px rgba(228, 230, 233, 0.12), 0 2px 6px rgba(0, 0, 0, 0.2), 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+  --menu-danger: oklch(0.73 0.13 25);
+}
+
+.menu-anchor { position: relative; display: inline-flex; }
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 5px);
+  left: 0;
+  box-sizing: border-box;
+  min-width: 190px;
+  max-width: 320px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--menu-face);
+  box-shadow: var(--menu-edge);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97) translateY(-3px);
+  transition: opacity 0.1s ease, transform 0.1s ease, visibility 0s 0.1s;
+}
+.menu[data-open] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s; }
+.menu:focus { outline: none; }
+.menu--end { right: 0; left: auto; transform-origin: top right; }
+.menu__item { display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; height: 30px; margin: 0; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 400; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.menu__item:focus, .menu__item.is-hover { outline: 2px solid transparent; outline-offset: -2px; background: var(--menu-hover); }
+.menu__item svg { flex: 0 0 auto; color: var(--ink-50); }
+.menu__item:focus svg, .menu__item.is-hover svg { color: inherit; }
+.menu__item--danger, .menu__item--danger svg { color: var(--menu-danger); }
+.menu__item--danger:focus { background: color-mix(in srgb, var(--menu-danger) 10%, transparent); }
+.menu__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu__item .menu__tick { color: inherit; opacity: 0; }
+.menu__item[aria-checked="true"] .menu__tick { opacity: 1; }
+.menu__label { padding: 5px 9px 3px; color: var(--ink-50); font-size: 12px; letter-spacing: 0.02px; }
+.menu__line { height: 1px; margin: 4px -4px; background: var(--menu-line); }
+
+.menu--small { min-width: 168px; border-radius: 9px; font-size: 12px; letter-spacing: 0.02px; }
+.menu--small .menu__item { height: 26px; padding: 0 8px; gap: 7px; border-radius: 5px; }
+.menu--small .menu__label { padding: 4px 8px 2px; font-size: 10px; font-weight: 500; letter-spacing: 0.1px; }
+
+.button[aria-expanded="true"] { background-color: var(--menu-open); }
+.button--filter { color: var(--ink-50); }
+.button--filter.is-narrowed { color: var(--ink); }
+.menu-filter { display: inline-flex; gap: 4px; }
+.menu-filter__name { display: none; color: var(--ink-50); font-weight: 400; }
+.is-narrowed .menu-filter__name { display: inline; }
+@media (prefers-reduced-motion: reduce) { .menu, .menu[data-open] { transition: none; } }
+</style>
+<style>
+.panels { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 701px) { .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel { min-width: 0; }
+figure > .menu { position: relative; top: 0; z-index: 0; width: 210px; }
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (lucide.dev), ISC licence. -->
+<div class="head"><h2>Menu</h2><span class="file">Always</span></div>
+<p class="intro">A short list that opens from a button, to do something or to choose something.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<p class="group">Try them</p><figure><div class="menu-anchor"><button type="button" class="button button--small" aria-haspopup="menu" aria-expanded="false" aria-controls="m2">Options<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu menu--small" id="m2" role="menu" aria-label="Options" tabindex="-1"><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span class="menu__text">Rename</span><span class="keys" aria-hidden="true"><kbd>R</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="menu__text">Duplicate</span><span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>D</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="menu__text">Archive</span></button><div class="menu__line" role="separator"></div><button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span class="menu__text">Delete</span><span class="keys" aria-hidden="true"><kbd>⌫</kbd></span></button></div></div><figcaption>Options</figcaption></figure><figure><div class="menu-anchor"><div class="button-group" role="group" aria-label="Snooze"><button type="button" class="button button--small">Snooze</button><button type="button" class="button button--small button--icon" aria-haspopup="menu" aria-expanded="false" aria-controls="m3" aria-label="More options"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button></div><div class="menu menu--small menu--end" id="m3" role="menu" aria-label="More options" tabindex="-1"><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span class="menu__text">Rename</span><span class="keys" aria-hidden="true"><kbd>R</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="menu__text">Duplicate</span><span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>D</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="menu__text">Archive</span></button><div class="menu__line" role="separator"></div><button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span class="menu__text">Delete</span><span class="keys" aria-hidden="true"><kbd>⌫</kbd></span></button></div></div><figcaption>Three dots</figcaption></figure><figure><div class="menu-anchor"><button type="button" class="button button--small button--filter" aria-haspopup="menu" aria-expanded="false" aria-controls="m4"><span class="menu-filter"><span class="menu-filter__name">Team</span><span data-value>All teams</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu menu--small" id="m4" role="menu" aria-label="Team" tabindex="-1"><button type="button" class="menu__item" role="menuitemradio" aria-checked="true" tabindex="-1" data-all><span class="menu__text">All teams</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><div class="menu__line" role="separator"></div><div class="menu__label" role="presentation">In house</div><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Content</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Social</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Events</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><div class="menu__line" role="separator"></div><div class="menu__label" role="presentation">Partners</div><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Agency</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Print</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div></div><figcaption>Filter</figcaption></figure><figure><div class="menu-anchor"><button type="button" class="button" aria-haspopup="menu" aria-expanded="false" aria-controls="m5">Options<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="m5" role="menu" aria-label="Options" tabindex="-1"><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span class="menu__text">Rename</span><span class="keys" aria-hidden="true"><kbd>R</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="menu__text">Duplicate</span><span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>D</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="menu__text">Archive</span></button><div class="menu__line" role="separator"></div><button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span class="menu__text">Delete</span><span class="keys" aria-hidden="true"><kbd>⌫</kbd></span></button></div></div><figcaption>Regular</figcaption></figure><p class="group">Held open</p><figure><div class="menu menu--small" id="o6" role="menu" aria-label="Options" tabindex="-1" data-open><button type="button" class="menu__item is-hover" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span class="menu__text">Rename</span><span class="keys" aria-hidden="true"><kbd>R</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="menu__text">Duplicate</span><span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>D</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="menu__text">Archive</span></button><div class="menu__line" role="separator"></div><button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span class="menu__text">Delete</span><span class="keys" aria-hidden="true"><kbd>⌫</kbd></span></button></div><figcaption>Actions, small</figcaption></figure><figure><div class="menu menu--small" id="o7" role="menu" aria-label="Team" tabindex="-1" data-open><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1" data-all><span class="menu__text">All teams</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><div class="menu__line" role="separator"></div><div class="menu__label" role="presentation">In house</div><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Content</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu__item" role="menuitemradio" aria-checked="true" tabindex="-1"><span class="menu__text">Social</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Events</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><div class="menu__line" role="separator"></div><div class="menu__label" role="presentation">Partners</div><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Agency</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button><button type="button" class="menu__item" role="menuitemradio" aria-checked="false" tabindex="-1"><span class="menu__text">Print</span><svg class=menu__tick width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button></div><figcaption>Filter, small</figcaption></figure><figure><div class="menu" id="o8" role="menu" aria-label="Options" tabindex="-1" data-open><button type="button" class="menu__item is-hover" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg><span class="menu__text">Rename</span><span class="keys" aria-hidden="true"><kbd>R</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span class="menu__text">Duplicate</span><span class="keys" aria-hidden="true"><kbd>⌘</kbd><kbd>D</kbd></span></button><button type="button" class="menu__item" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg><span class="menu__text">Archive</span></button><div class="menu__line" role="separator"></div><button type="button" class="menu__item menu__item--danger" role="menuitem" tabindex="-1"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg><span class="menu__text">Delete</span><span class="keys" aria-hidden="true"><kbd>⌫</kbd></span></button></div><figcaption>Actions, regular</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>Options are the same text size as the button they open from, 12px or 14px, in regular weight so the medium button leads. One hairline edge over a soft shadow, full-width lines between groups, small muted headings, and a tick on the right for the chosen one.</dd>
+<dt>Can flex</dt><dd>What is in it, whether options have icons or shortcuts, the width, and which side it lines up with.</dd>
+<dt>Filters</dt><dd>Quiet while everything shows. Once narrowed, the button names itself: “Team Print”.</dd>
+<dt>Keyboard</dt><dd>Arrow keys move, Home and End jump, a letter finds an option, Enter chooses, and Esc closes and goes back to the button.</dd>
+<dt>Watch for</dt><dd>It always opens downwards. Near the bottom of a screen it should flip up, and inside anything that clips its contents it needs lifting out. A component library’s menu does both: take the look from here.</dd>
+<dt>Goes with</dt><dd>The <a href="button" target="_top">button</a> and its groups, the <a href="keycap" target="_top">keycap</a> for shortcuts, and Cuelume’s “select” sound on opening and choosing. This page is silent.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --menu-open: #f3f3f3; --menu-face: #ffffff; --menu-hover: rgba(19, 18, 19, 0.06); --menu-line: rgba(19, 18, 19, 0.08);
+  --menu-edge: 0 0 0 1px rgba(19, 18, 19, 0.09), 0 2px 6px rgba(19, 18, 19, 0.05), 0 12px 28px -8px rgba(19, 18, 19, 0.14);
+  --menu-danger: oklch(0.51 0.15 25);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --menu-open: #23262b; --menu-face: #1b1e23; --menu-hover: rgba(228, 230, 233, 0.08); --menu-line: rgba(228, 230, 233, 0.08);
+  --menu-edge: 0 0 0 1px rgba(228, 230, 233, 0.12), 0 2px 6px rgba(0, 0, 0, 0.2), 0 12px 28px -8px rgba(0, 0, 0, 0.5);
+  --menu-danger: oklch(0.73 0.13 25);
+}
+
+.menu-anchor { position: relative; display: inline-flex; }
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 5px);
+  left: 0;
+  box-sizing: border-box;
+  min-width: 190px;
+  max-width: 320px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--menu-face);
+  box-shadow: var(--menu-edge);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: -0.07px;
+  transform-origin: top left;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97) translateY(-3px);
+  transition: opacity 0.1s ease, transform 0.1s ease, visibility 0s 0.1s;
+}
+.menu[data-open] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s; }
+.menu:focus { outline: none; }
+.menu--end { right: 0; left: auto; transform-origin: top right; }
+.menu__item { display: flex; align-items: center; gap: 8px; box-sizing: border-box; width: 100%; height: 30px; margin: 0; padding: 0 9px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; font-weight: 400; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.menu__item:focus, .menu__item.is-hover { outline: 2px solid transparent; outline-offset: -2px; background: var(--menu-hover); }
+.menu__item svg { flex: 0 0 auto; color: var(--ink-50); }
+.menu__item:focus svg, .menu__item.is-hover svg { color: inherit; }
+.menu__item--danger, .menu__item--danger svg { color: var(--menu-danger); }
+.menu__item--danger:focus { background: color-mix(in srgb, var(--menu-danger) 10%, transparent); }
+.menu__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu__item .menu__tick { color: inherit; opacity: 0; }
+.menu__item[aria-checked=&quot;true&quot;] .menu__tick { opacity: 1; }
+.menu__label { padding: 5px 9px 3px; color: var(--ink-50); font-size: 12px; letter-spacing: 0.02px; }
+.menu__line { height: 1px; margin: 4px -4px; background: var(--menu-line); }
+
+.menu--small { min-width: 168px; border-radius: 9px; font-size: 12px; letter-spacing: 0.02px; }
+.menu--small .menu__item { height: 26px; padding: 0 8px; gap: 7px; border-radius: 5px; }
+.menu--small .menu__label { padding: 4px 8px 2px; font-size: 10px; font-weight: 500; letter-spacing: 0.1px; }
+
+.button[aria-expanded=&quot;true&quot;] { background-color: var(--menu-open); }
+.button--filter { color: var(--ink-50); }
+.button--filter.is-narrowed { color: var(--ink); }
+.menu-filter { display: inline-flex; gap: 4px; }
+.menu-filter__name { display: none; color: var(--ink-50); font-weight: 400; }
+.is-narrowed .menu-filter__name { display: inline; }
+@media (prefers-reduced-motion: reduce) { .menu, .menu[data-open] { transition: none; } }</code></pre>
+<h3>Script</h3>
+<pre><code>const menuFor = (button) =&gt; document.getElementById(button.getAttribute(&#x27;aria-controls&#x27;));
+const menuItems = (menu) =&gt; [...menu.querySelectorAll(&#x27;.menu__item&#x27;)];
+const openButton = () =&gt; document.querySelector(&#x27;[aria-haspopup=&quot;menu&quot;][aria-expanded=&quot;true&quot;]&#x27;);
+const closeMenu = (refocus) =&gt; {
+  const button = openButton();
+  if (!button) return;
+  button.setAttribute(&#x27;aria-expanded&#x27;, &#x27;false&#x27;);
+  delete menuFor(button).dataset.open;
+  if (refocus) button.focus({ preventScroll: true });
+};
+const openMenu = (button, toItem) =&gt; {
+  closeMenu();
+  const menu = menuFor(button);
+  button.setAttribute(&#x27;aria-expanded&#x27;, &#x27;true&#x27;);
+  menu.dataset.open = &#x27;&#x27;;
+  const chosen = menu.querySelector(&#x27;[aria-checked=&quot;true&quot;]&#x27;) || menuItems(menu)[0];
+  (toItem ? chosen : menu).focus({ preventScroll: true });
+};
+document.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+  const button = e.target.closest(&#x27;[aria-haspopup=&quot;menu&quot;]&#x27;);
+  if (button) {
+    if (button.getAttribute(&#x27;aria-expanded&#x27;) === &#x27;true&#x27;) closeMenu(true);
+    else openMenu(button, e.detail === 0);
+    return;
+  }
+  const item = e.target.closest(&#x27;.menu__item&#x27;);
+  const open = openButton();
+  if (!item || !open || !menuFor(open).contains(item)) return;
+  if (item.getAttribute(&#x27;role&#x27;) === &#x27;menuitemradio&#x27;) {
+    for (const other of menuItems(menuFor(open))) other.setAttribute(&#x27;aria-checked&#x27;, other === item);
+    open.querySelector(&#x27;[data-value]&#x27;).textContent = item.textContent;
+    open.classList.toggle(&#x27;is-narrowed&#x27;, !(&#x27;all&#x27; in item.dataset));
+  }
+  closeMenu(true);
+});
+document.addEventListener(&#x27;pointerdown&#x27;, (e) =&gt; {
+  const open = openButton();
+  if (open &amp;&amp; !open.contains(e.target) &amp;&amp; !menuFor(open).contains(e.target)) closeMenu();
+});
+document.addEventListener(&#x27;pointermove&#x27;, (e) =&gt; {
+  const open = openButton();
+  if (!open || !menuFor(open).contains(e.target)) return;
+  (e.target.closest(&#x27;.menu__item&#x27;) || menuFor(open)).focus({ preventScroll: true });
+});
+document.addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+  const button = e.target.closest(&#x27;[aria-haspopup=&quot;menu&quot;]&#x27;);
+  if (button &amp;&amp; e.key === &#x27;ArrowDown&#x27;) { e.preventDefault(); openMenu(button, true); return; }
+  const open = openButton();
+  if (!open) return;
+  if (e.key === &#x27;Escape&#x27;) { e.preventDefault(); closeMenu(true); return; }
+  if (e.key === &#x27;Tab&#x27;) { closeMenu(true); return; }
+  const items = menuItems(menuFor(open)), at = items.indexOf(document.activeElement);
+  let next = { ArrowDown: items[at + 1] || items[0], ArrowUp: items[at - 1] || items.at(-1), Home: items[0], End: items.at(-1) }[e.key];
+  if (!next &amp;&amp; /^\S$/.test(e.key) &amp;&amp; !e.metaKey &amp;&amp; !e.ctrlKey &amp;&amp; !e.altKey) {
+    next = [...items.slice(at + 1), ...items.slice(0, at + 1)].find((i) =&gt; i.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+  }
+  if (next) { e.preventDefault(); next.focus({ preventScroll: true }); }
+});</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;p class=&quot;group&quot;&gt;Try them&lt;/p&gt;&lt;figure&gt;&lt;div class=&quot;menu-anchor&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;m2&quot;&gt;Options&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu menu--small&quot; id=&quot;m2&quot; role=&quot;menu&quot; aria-label=&quot;Options&quot; tabindex=&quot;-1&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z&quot;/&gt;&lt;path d=&quot;m15 5 4 4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Rename&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;R&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;14&quot; height=&quot;14&quot; x=&quot;8&quot; y=&quot;8&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Duplicate&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;D&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;20&quot; height=&quot;5&quot; x=&quot;2&quot; y=&quot;3&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8&quot;/&gt;&lt;path d=&quot;M10 12h4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Archive&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6&quot;/&gt;&lt;path d=&quot;M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Delete&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌫&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;figcaption&gt;Options&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;menu-anchor&quot;&gt;&lt;div class=&quot;button-group&quot; role=&quot;group&quot; aria-label=&quot;Snooze&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small&quot;&gt;Snooze&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--icon&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;m3&quot; aria-label=&quot;More options&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;19&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;circle cx=&quot;5&quot; cy=&quot;12&quot; r=&quot;1&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;menu menu--small menu--end&quot; id=&quot;m3&quot; role=&quot;menu&quot; aria-label=&quot;More options&quot; tabindex=&quot;-1&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z&quot;/&gt;&lt;path d=&quot;m15 5 4 4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Rename&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;R&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;14&quot; height=&quot;14&quot; x=&quot;8&quot; y=&quot;8&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Duplicate&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;D&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;20&quot; height=&quot;5&quot; x=&quot;2&quot; y=&quot;3&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8&quot;/&gt;&lt;path d=&quot;M10 12h4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Archive&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6&quot;/&gt;&lt;path d=&quot;M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Delete&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌫&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;figcaption&gt;Three dots&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;menu-anchor&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button button--small button--filter&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;m4&quot;&gt;&lt;span class=&quot;menu-filter&quot;&gt;&lt;span class=&quot;menu-filter__name&quot;&gt;Team&lt;/span&gt;&lt;span data-value&gt;All teams&lt;/span&gt;&lt;/span&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu menu--small&quot; id=&quot;m4&quot; role=&quot;menu&quot; aria-label=&quot;Team&quot; tabindex=&quot;-1&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;true&quot; tabindex=&quot;-1&quot; data-all&gt;&lt;span class=&quot;menu__text&quot;&gt;All teams&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;div class=&quot;menu__label&quot; role=&quot;presentation&quot;&gt;In house&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Content&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Social&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Events&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;div class=&quot;menu__label&quot; role=&quot;presentation&quot;&gt;Partners&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Agency&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Print&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;figcaption&gt;Filter&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;menu-anchor&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;button&quot; aria-haspopup=&quot;menu&quot; aria-expanded=&quot;false&quot; aria-controls=&quot;m5&quot;&gt;Options&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;m6 9 6 6 6-6&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu&quot; id=&quot;m5&quot; role=&quot;menu&quot; aria-label=&quot;Options&quot; tabindex=&quot;-1&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z&quot;/&gt;&lt;path d=&quot;m15 5 4 4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Rename&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;R&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;14&quot; height=&quot;14&quot; x=&quot;8&quot; y=&quot;8&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Duplicate&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;D&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;20&quot; height=&quot;5&quot; x=&quot;2&quot; y=&quot;3&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8&quot;/&gt;&lt;path d=&quot;M10 12h4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Archive&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6&quot;/&gt;&lt;path d=&quot;M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Delete&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌫&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;&lt;figcaption&gt;Regular&lt;/figcaption&gt;&lt;/figure&gt;&lt;p class=&quot;group&quot;&gt;Held open&lt;/p&gt;&lt;figure&gt;&lt;div class=&quot;menu menu--small&quot; id=&quot;o6&quot; role=&quot;menu&quot; aria-label=&quot;Options&quot; tabindex=&quot;-1&quot; data-open&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item is-hover&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z&quot;/&gt;&lt;path d=&quot;m15 5 4 4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Rename&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;R&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;14&quot; height=&quot;14&quot; x=&quot;8&quot; y=&quot;8&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Duplicate&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;D&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;20&quot; height=&quot;5&quot; x=&quot;2&quot; y=&quot;3&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8&quot;/&gt;&lt;path d=&quot;M10 12h4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Archive&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6&quot;/&gt;&lt;path d=&quot;M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Delete&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌫&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Actions, small&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;menu menu--small&quot; id=&quot;o7&quot; role=&quot;menu&quot; aria-label=&quot;Team&quot; tabindex=&quot;-1&quot; data-open&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot; data-all&gt;&lt;span class=&quot;menu__text&quot;&gt;All teams&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;div class=&quot;menu__label&quot; role=&quot;presentation&quot;&gt;In house&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Content&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;true&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Social&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Events&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;div class=&quot;menu__label&quot; role=&quot;presentation&quot;&gt;Partners&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Agency&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitemradio&quot; aria-checked=&quot;false&quot; tabindex=&quot;-1&quot;&gt;&lt;span class=&quot;menu__text&quot;&gt;Print&lt;/span&gt;&lt;svg class=menu__tick width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Filter, small&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure&gt;&lt;div class=&quot;menu&quot; id=&quot;o8&quot; role=&quot;menu&quot; aria-label=&quot;Options&quot; tabindex=&quot;-1&quot; data-open&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item is-hover&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z&quot;/&gt;&lt;path d=&quot;m15 5 4 4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Rename&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;R&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;14&quot; height=&quot;14&quot; x=&quot;8&quot; y=&quot;8&quot; rx=&quot;2&quot; ry=&quot;2&quot;/&gt;&lt;path d=&quot;M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Duplicate&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;D&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;rect width=&quot;20&quot; height=&quot;5&quot; x=&quot;2&quot; y=&quot;3&quot; rx=&quot;1&quot;/&gt;&lt;path d=&quot;M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8&quot;/&gt;&lt;path d=&quot;M10 12h4&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Archive&lt;/span&gt;&lt;/button&gt;&lt;div class=&quot;menu__line&quot; role=&quot;separator&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;menu__item menu__item--danger&quot; role=&quot;menuitem&quot; tabindex=&quot;-1&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6&quot;/&gt;&lt;path d=&quot;M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2&quot;/&gt;&lt;/svg&gt;&lt;span class=&quot;menu__text&quot;&gt;Delete&lt;/span&gt;&lt;span class=&quot;keys&quot; aria-hidden=&quot;true&quot;&gt;&lt;kbd&gt;⌫&lt;/kbd&gt;&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Actions, regular&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script data-copy>
+const menuFor = (button) => document.getElementById(button.getAttribute('aria-controls'));
+const menuItems = (menu) => [...menu.querySelectorAll('.menu__item')];
+const openButton = () => document.querySelector('[aria-haspopup="menu"][aria-expanded="true"]');
+const closeMenu = (refocus) => {
+  const button = openButton();
+  if (!button) return;
+  button.setAttribute('aria-expanded', 'false');
+  delete menuFor(button).dataset.open;
+  if (refocus) button.focus({ preventScroll: true });
+};
+const openMenu = (button, toItem) => {
+  closeMenu();
+  const menu = menuFor(button);
+  button.setAttribute('aria-expanded', 'true');
+  menu.dataset.open = '';
+  const chosen = menu.querySelector('[aria-checked="true"]') || menuItems(menu)[0];
+  (toItem ? chosen : menu).focus({ preventScroll: true });
+};
+document.addEventListener('click', (e) => {
+  const button = e.target.closest('[aria-haspopup="menu"]');
+  if (button) {
+    if (button.getAttribute('aria-expanded') === 'true') closeMenu(true);
+    else openMenu(button, e.detail === 0);
+    return;
+  }
+  const item = e.target.closest('.menu__item');
+  const open = openButton();
+  if (!item || !open || !menuFor(open).contains(item)) return;
+  if (item.getAttribute('role') === 'menuitemradio') {
+    for (const other of menuItems(menuFor(open))) other.setAttribute('aria-checked', other === item);
+    open.querySelector('[data-value]').textContent = item.textContent;
+    open.classList.toggle('is-narrowed', !('all' in item.dataset));
+  }
+  closeMenu(true);
+});
+document.addEventListener('pointerdown', (e) => {
+  const open = openButton();
+  if (open && !open.contains(e.target) && !menuFor(open).contains(e.target)) closeMenu();
+});
+document.addEventListener('pointermove', (e) => {
+  const open = openButton();
+  if (!open || !menuFor(open).contains(e.target)) return;
+  (e.target.closest('.menu__item') || menuFor(open)).focus({ preventScroll: true });
+});
+document.addEventListener('keydown', (e) => {
+  const button = e.target.closest('[aria-haspopup="menu"]');
+  if (button && e.key === 'ArrowDown') { e.preventDefault(); openMenu(button, true); return; }
+  const open = openButton();
+  if (!open) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeMenu(true); return; }
+  if (e.key === 'Tab') { closeMenu(true); return; }
+  const items = menuItems(menuFor(open)), at = items.indexOf(document.activeElement);
+  let next = { ArrowDown: items[at + 1] || items[0], ArrowUp: items[at - 1] || items.at(-1), Home: items[0], End: items.at(-1) }[e.key];
+  if (!next && /^\S$/.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    next = [...items.slice(at + 1), ...items.slice(0, at + 1)].find((i) => i.textContent.toLowerCase().startsWith(e.key.toLowerCase()));
+  }
+  if (next) { e.preventDefault(); next.focus({ preventScroll: true }); }
+});
+</script>
+<script src="page.js"></script>
+</body>
+</html>

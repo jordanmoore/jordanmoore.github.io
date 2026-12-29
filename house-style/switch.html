@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>On/off switch · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --track: rgba(19, 18, 19, 0.1);
+  --track-hover: rgba(19, 18, 19, 0.15);
+  --hairline: rgba(19, 18, 19, 0.16);
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --track: rgba(228, 230, 233, 0.14);
+  --track-hover: rgba(228, 230, 233, 0.19);
+  --hairline: rgba(228, 230, 233, 0.25);
+}
+
+.switch {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid var(--track);
+  border-radius: 46px;
+  background: var(--track);
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.switch:hover { border-color: var(--track-hover); }
+.switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.switch__knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+.switch[aria-pressed="true"] .switch__knob { transform: translateX(10px); }
+
+.switch--fill[aria-pressed="true"],
+.switch--fill[aria-pressed="true"]:hover { background: var(--ink); border-color: var(--ink); }
+.switch--fill[aria-pressed="true"] .switch__knob { border-color: transparent; }
+</style>
+</head>
+<body>
+<div class="head"><h2>On/off switch</h2><span class="file">Always</span></div>
+<p class="intro">Turns one thing on or off, straight away. Click them.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<p class="group">Any setting: fills when on</p>
+<figure><button type="button" class="switch switch--fill" aria-pressed="false" aria-label="Example, off"><span class="switch__knob"></span></button><figcaption>Off</figcaption></figure>
+<figure><button type="button" class="switch switch--fill" aria-pressed="true" aria-label="Example, on"><span class="switch__knob"></span></button><figcaption>On</figcaption></figure>
+<figure><button type="button" class="switch switch--fill" aria-pressed="false" aria-label="Example, hovered" style="border-color: var(--track-hover)"><span class="switch__knob"></span></button><figcaption>Hover</figcaption></figure>
+<figure><button type="button" class="switch switch--fill" aria-pressed="false" aria-label="Example, focused" style="outline: 2px solid var(--ink); outline-offset: 2px"><span class="switch__knob"></span></button><figcaption>Focus</figcaption></figure>
+<p class="group">Theme switch: only the knob moves</p>
+<figure><button type="button" class="switch" aria-pressed="false" aria-label="Example, off"><span class="switch__knob"></span></button><figcaption>Off</figcaption></figure>
+<figure><button type="button" class="switch" aria-pressed="true" aria-label="Example, on"><span class="switch__knob"></span></button><figcaption>On</figcaption></figure>
+<figure><button type="button" class="switch" aria-pressed="false" aria-label="Example, hovered" style="border-color: var(--track-hover)"><span class="switch__knob"></span></button><figcaption>Hover</figcaption></figure>
+<figure><button type="button" class="switch" aria-pressed="false" aria-label="Example, focused" style="outline: 2px solid var(--ink); outline-offset: 2px"><span class="switch__knob"></span></button><figcaption>Focus</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Which one</dt><dd>Fills when on, for every switch except a theme switch. In a theme switch only the knob moves, as on jordanm.co.uk.</dd>
+<dt>Never changes</dt><dd>25 × 15 track, 11px knob, 10px slide. A real button with <code>aria-pressed</code> and a label.</dd>
+<dt>Can flex</dt><dd>The ink and paper colours. Track and knob border are strengths of the ink, so they follow.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --track: rgba(19, 18, 19, 0.1);
+  --track-hover: rgba(19, 18, 19, 0.15);
+  --hairline: rgba(19, 18, 19, 0.16);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --track: rgba(228, 230, 233, 0.14);
+  --track-hover: rgba(228, 230, 233, 0.19);
+  --hairline: rgba(228, 230, 233, 0.25);
+}
+
+.switch {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 15px;
+  padding: 0;
+  border: 1px solid var(--track);
+  border-radius: 46px;
+  background: var(--track);
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+.switch:hover { border-color: var(--track-hover); }
+.switch:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.switch__knob {
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--hairline);
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+.switch[aria-pressed=&quot;true&quot;] .switch__knob { transform: translateX(10px); }
+
+.switch--fill[aria-pressed=&quot;true&quot;],
+.switch--fill[aria-pressed=&quot;true&quot;]:hover { background: var(--ink); border-color: var(--ink); }
+.switch--fill[aria-pressed=&quot;true&quot;] .switch__knob { border-color: transparent; }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;p class=&quot;group&quot;&gt;Any setting: fills when on&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch switch--fill&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Example, off&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Off&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch switch--fill&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Example, on&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;On&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch switch--fill&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Example, hovered&quot; style=&quot;border-color: var(--track-hover)&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch switch--fill&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Example, focused&quot; style=&quot;outline: 2px solid var(--ink); outline-offset: 2px&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Focus&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Theme switch: only the knob moves&lt;/p&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Example, off&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Off&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch&quot; aria-pressed=&quot;true&quot; aria-label=&quot;Example, on&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;On&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Example, hovered&quot; style=&quot;border-color: var(--track-hover)&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;button type=&quot;button&quot; class=&quot;switch&quot; aria-pressed=&quot;false&quot; aria-label=&quot;Example, focused&quot; style=&quot;outline: 2px solid var(--ink); outline-offset: 2px&quot;&gt;&lt;span class=&quot;switch__knob&quot;&gt;&lt;/span&gt;&lt;/button&gt;&lt;figcaption&gt;Focus&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script>
+document.addEventListener('click', (e) => {
+  const s = e.target.closest('.switch');
+  if (s) s.setAttribute('aria-pressed', s.getAttribute('aria-pressed') !== 'true');
+});
+</script>
+<script src="page.js"></script>
+</body>
+</html>

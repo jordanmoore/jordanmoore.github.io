@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Tags · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213; --ink-40: rgba(19, 18, 19, 0.4);
+  --tag-ink: rgba(19, 18, 19, 0.65);
+  --tag-green: oklch(0.49 0.11 165);
+  --tag-amber: oklch(0.51 0.11 70);
+  --tag-red: oklch(0.51 0.15 25);
+  --tag-blue: oklch(0.5 0.13 255);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9; --ink-40: rgba(228, 230, 233, 0.4);
+  --tag-ink: rgba(228, 230, 233, 0.65);
+  --tag-green: oklch(0.74 0.13 165);
+  --tag-amber: oklch(0.77 0.13 70);
+  --tag-red: oklch(0.73 0.13 25);
+  --tag-blue: oklch(0.74 0.11 255);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 38px;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  color: var(--tag-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02px;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.tag:hover, .tag.is-hover { background-color: color-mix(in srgb, currentColor 16%, transparent); border-color: color-mix(in srgb, currentColor 12%, transparent); }
+.tag--green { color: var(--tag-green); }
+.tag--amber { color: var(--tag-amber); }
+.tag--red { color: var(--tag-red); }
+.tag--blue { color: var(--tag-blue); }
+</style>
+<style>
+.panel figure { flex-basis: 100%; }
+.set { display: flex; flex-wrap: wrap; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="head"><h2>Tags</h2><span class="file">Always</span></div>
+<p class="intro">A short label in one colour: full strength for the text, 14% of it behind.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><div class="set"><span class="tag">Draft</span><span class="tag tag--green">Published</span><span class="tag tag--amber">In review</span><span class="tag tag--red">Overdue</span><span class="tag tag--blue">Scheduled</span></div><figcaption>Plain, green, amber, red, blue</figcaption></figure>
+<figure><div class="set"><span class="tag is-hover">Draft</span><span class="tag is-hover tag--green">Published</span><span class="tag is-hover tag--amber">In review</span><span class="tag is-hover tag--red">Overdue</span><span class="tag is-hover tag--blue">Scheduled</span></div><figcaption>Hover</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>One colour for each tag: full strength for the text, 14% of it behind, and a faint 1px edge in the same colour, drawn inside so it adds nothing to the size. 22px high, 8px at each side including the edge, round ends.</dd>
+<dt>Can flex</dt><dd>The word and the colour. A new colour needs a deeper version for light and a brighter one for dark, so the text reads on its own tint (4.5:1 or better).</dd>
+<dt>Goes with</dt><dd>The <a href="badge" target="_top">“New” badge</a>, which stays outlined and only marks what is new. Tags sort or describe.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213; --ink-40: rgba(19, 18, 19, 0.4);
+  --tag-ink: rgba(19, 18, 19, 0.65);
+  --tag-green: oklch(0.49 0.11 165);
+  --tag-amber: oklch(0.51 0.11 70);
+  --tag-red: oklch(0.51 0.15 25);
+  --tag-blue: oklch(0.5 0.13 255);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9; --ink-40: rgba(228, 230, 233, 0.4);
+  --tag-ink: rgba(228, 230, 233, 0.65);
+  --tag-green: oklch(0.74 0.13 165);
+  --tag-amber: oklch(0.77 0.13 70);
+  --tag-red: oklch(0.73 0.13 25);
+  --tag-blue: oklch(0.74 0.11 255);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 38px;
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  color: var(--tag-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02px;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+.tag:hover, .tag.is-hover { background-color: color-mix(in srgb, currentColor 16%, transparent); border-color: color-mix(in srgb, currentColor 12%, transparent); }
+.tag--green { color: var(--tag-green); }
+.tag--amber { color: var(--tag-amber); }
+.tag--red { color: var(--tag-red); }
+.tag--blue { color: var(--tag-blue); }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;div class=&quot;set&quot;&gt;&lt;span class=&quot;tag&quot;&gt;Draft&lt;/span&gt;&lt;span class=&quot;tag tag--green&quot;&gt;Published&lt;/span&gt;&lt;span class=&quot;tag tag--amber&quot;&gt;In review&lt;/span&gt;&lt;span class=&quot;tag tag--red&quot;&gt;Overdue&lt;/span&gt;&lt;span class=&quot;tag tag--blue&quot;&gt;Scheduled&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;Plain, green, amber, red, blue&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;set&quot;&gt;&lt;span class=&quot;tag is-hover&quot;&gt;Draft&lt;/span&gt;&lt;span class=&quot;tag is-hover tag--green&quot;&gt;Published&lt;/span&gt;&lt;span class=&quot;tag is-hover tag--amber&quot;&gt;In review&lt;/span&gt;&lt;span class=&quot;tag is-hover tag--red&quot;&gt;Overdue&lt;/span&gt;&lt;span class=&quot;tag is-hover tag--blue&quot;&gt;Scheduled&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;Hover&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

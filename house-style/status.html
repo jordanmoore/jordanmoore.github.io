@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Status indicators · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --status-done: #219d76;
+  --status-part: #c27d00;
+  --status-part-fill: #d9940a;
+  --status-todo: #858c9a;
+}
+[data-theme="dark"] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --status-done: #219d76;
+  --status-part: #c27d00;
+  --status-part-fill: #d9940a;
+  --status-todo: #858c9a;
+}
+
+/* Tick and dashed circle: Lucide (lucide.dev), ISC licence. */
+.status {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.status--part { border: 2px solid var(--status-part); }
+.status--part::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--status-part-fill) 50%, transparent 50%);
+}
+.status--todo { color: var(--status-todo); }
+.status--todo svg { stroke-width: 2.4; }
+.status--done { background: var(--status-done); color: #ffffff; }
+.status--done svg { stroke-width: 3.1; transform: translateY(0.5px); }
+</style>
+<style>
+.panel figure { flex-basis: 100%; }
+.key { display: flex; flex-wrap: wrap; gap: 8px 17px; font-size: 12px; letter-spacing: 0.02px; }
+.key > span:not(.status) { display: inline-flex; align-items: center; gap: 6px; }
+</style>
+</head>
+<body>
+<div class="head"><h2>Status indicators</h2><span class="file">Always</span></div>
+<p class="intro">Shows how far along something is: there, part way, or just starting.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><div class="key"><span><span class="status status--todo" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg></span>Emerging</span><span><span class="status status--part" aria-hidden="true"></span>Developing</span><span><span class="status status--done" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>Established</span></div><figcaption>With words</figcaption></figure>
+<figure><div class="key"><span class="status status--todo" role="img" aria-label="Emerging"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.1 2.182a10 10 0 0 1 3.8 0"/><path d="M13.9 21.818a10 10 0 0 1-3.8 0"/><path d="M17.609 3.721a10 10 0 0 1 2.69 2.7"/><path d="M2.182 13.9a10 10 0 0 1 0-3.8"/><path d="M20.279 17.609a10 10 0 0 1-2.7 2.69"/><path d="M21.818 10.1a10 10 0 0 1 0 3.8"/><path d="M3.721 6.391a10 10 0 0 1 2.7-2.69"/><path d="M6.391 20.279a10 10 0 0 1-2.69-2.7"/></svg></span><span class="status status--part" role="img" aria-label="Developing"></span><span class="status status--done" role="img" aria-label="Established"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></div><figcaption>On their own</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>14px circles. The half-shaded one is a ring with its left half filled; the dotted one is a dashed ring; the tick is nudged half a pixel down in a filled circle. The shapes differ as well as the colours, so they read without colour.</dd>
+<dt>Can flex</dt><dd>The colours, and the words for each stage. Where the words are not shown, each one still carries a spoken label.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff;
+  --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4);
+  --status-done: #219d76;
+  --status-part: #c27d00;
+  --status-part-fill: #d9940a;
+  --status-todo: #858c9a;
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318;
+  --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4);
+  --status-done: #219d76;
+  --status-part: #c27d00;
+  --status-part-fill: #d9940a;
+  --status-todo: #858c9a;
+}
+
+/* Tick and dashed circle: Lucide (lucide.dev), ISC licence. */
+.status {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.status--part { border: 2px solid var(--status-part); }
+.status--part::after {
+  content: &quot;&quot;;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--status-part-fill) 50%, transparent 50%);
+}
+.status--todo { color: var(--status-todo); }
+.status--todo svg { stroke-width: 2.4; }
+.status--done { background: var(--status-done); color: #ffffff; }
+.status--done svg { stroke-width: 3.1; transform: translateY(0.5px); }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;div class=&quot;key&quot;&gt;&lt;span&gt;&lt;span class=&quot;status status--todo&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10.1 2.182a10 10 0 0 1 3.8 0&quot;/&gt;&lt;path d=&quot;M13.9 21.818a10 10 0 0 1-3.8 0&quot;/&gt;&lt;path d=&quot;M17.609 3.721a10 10 0 0 1 2.69 2.7&quot;/&gt;&lt;path d=&quot;M2.182 13.9a10 10 0 0 1 0-3.8&quot;/&gt;&lt;path d=&quot;M20.279 17.609a10 10 0 0 1-2.7 2.69&quot;/&gt;&lt;path d=&quot;M21.818 10.1a10 10 0 0 1 0 3.8&quot;/&gt;&lt;path d=&quot;M3.721 6.391a10 10 0 0 1 2.7-2.69&quot;/&gt;&lt;path d=&quot;M6.391 20.279a10 10 0 0 1-2.69-2.7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;Emerging&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;status status--part&quot; aria-hidden=&quot;true&quot;&gt;&lt;/span&gt;Developing&lt;/span&gt;&lt;span&gt;&lt;span class=&quot;status status--done&quot; aria-hidden=&quot;true&quot;&gt;&lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;Established&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;With words&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;key&quot;&gt;&lt;span class=&quot;status status--todo&quot; role=&quot;img&quot; aria-label=&quot;Emerging&quot;&gt;&lt;svg width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M10.1 2.182a10 10 0 0 1 3.8 0&quot;/&gt;&lt;path d=&quot;M13.9 21.818a10 10 0 0 1-3.8 0&quot;/&gt;&lt;path d=&quot;M17.609 3.721a10 10 0 0 1 2.69 2.7&quot;/&gt;&lt;path d=&quot;M2.182 13.9a10 10 0 0 1 0-3.8&quot;/&gt;&lt;path d=&quot;M20.279 17.609a10 10 0 0 1-2.7 2.69&quot;/&gt;&lt;path d=&quot;M21.818 10.1a10 10 0 0 1 0 3.8&quot;/&gt;&lt;path d=&quot;M3.721 6.391a10 10 0 0 1 2.7-2.69&quot;/&gt;&lt;path d=&quot;M6.391 20.279a10 10 0 0 1-2.69-2.7&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;span class=&quot;status status--part&quot; role=&quot;img&quot; aria-label=&quot;Developing&quot;&gt;&lt;/span&gt;&lt;span class=&quot;status status--done&quot; role=&quot;img&quot; aria-label=&quot;Established&quot;&gt;&lt;svg width=&quot;11&quot; height=&quot;11&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M20 6 9 17l-5-5&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;&lt;/div&gt;&lt;figcaption&gt;On their own&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

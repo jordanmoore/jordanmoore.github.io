@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Mini tabs · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --track: rgba(19, 18, 19, 0.1);
+  --tab-edge: 0 0 0 1px rgba(19, 18, 19, 0.07), 0 1px 2px rgba(19, 18, 19, 0.06);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --track: rgba(228, 230, 233, 0.14);
+  --tab-edge: 0 0 0 1px rgba(228, 230, 233, 0.1), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.tabs { isolation: isolate; display: inline-flex; box-sizing: border-box; padding: 2px; border-radius: 38px; background: var(--track); }
+.tabs__tab {
+  position: relative;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 38px;
+  background: transparent;
+  color: var(--ink-50);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.tabs__tab:hover, .tabs__tab.is-hover { color: var(--ink); }
+.tabs__tab[aria-selected="true"] { color: var(--ink); }
+
+.tabs__tab[aria-selected="true"]::before { content: ""; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; border-radius: 38px; background: var(--paper); box-shadow: var(--tab-edge); }
+.tabs__tab:focus-visible, .tabs__tab.is-focus { outline: 2px solid var(--ink); outline-offset: 0; }
+
+.tabs--medium { padding: 3px; }
+.tabs--medium .tabs__tab { height: 28px; padding: 0 12px; font-size: 13px; letter-spacing: -0.05px; }
+@media (prefers-reduced-motion: reduce) { .tabs__tab { transition: none; } }
+</style>
+<style>
+.panel figure { flex-basis: 100%; }
+</style>
+</head>
+<body>
+<div class="head"><h2>Mini tabs</h2><span class="file">Always</span></div>
+<p class="intro">Switches between a few short views of the same thing. Click them, or use the arrow keys.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<p class="group">Mini</p>
+<figure><div class="tabs" role="tablist" aria-label="Example period"><button type="button" class="tabs__tab" role="tab" aria-selected="true" tabindex="0">Today</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">This week</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Month</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Year</button></div><figcaption>At rest</figcaption></figure>
+<figure><div class="tabs" role="tablist" aria-label="Example period, hovered"><button type="button" class="tabs__tab" role="tab" aria-selected="true" tabindex="0">Today</button><button type="button" class="tabs__tab is-hover" role="tab" aria-selected="false" tabindex="-1">This week</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Month</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Year</button></div><figcaption>Hover, on the second</figcaption></figure>
+<figure><div class="tabs" role="tablist" aria-label="Example period, focused"><button type="button" class="tabs__tab" role="tab" aria-selected="true" tabindex="0">Today</button><button type="button" class="tabs__tab is-focus" role="tab" aria-selected="false" tabindex="-1">This week</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Month</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Year</button></div><figcaption>Keyboard focus, on the second</figcaption></figure>
+<p class="group">Medium</p>
+<figure><div class="tabs tabs--medium" role="tablist" aria-label="Example period"><button type="button" class="tabs__tab" role="tab" aria-selected="true" tabindex="0">Day</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Week</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Month</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Year</button></div><figcaption>At rest</figcaption></figure>
+<figure><div class="tabs tabs--medium" role="tablist" aria-label="Example period"><button type="button" class="tabs__tab" role="tab" aria-selected="true" tabindex="0">Day</button><button type="button" class="tabs__tab is-hover" role="tab" aria-selected="false" tabindex="-1">Week</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Month</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Year</button></div><figcaption>Hover, on the second</figcaption></figure>
+<figure><div class="tabs tabs--medium" role="tablist" aria-label="Example period"><button type="button" class="tabs__tab" role="tab" aria-selected="true" tabindex="0">Day</button><button type="button" class="tabs__tab is-focus" role="tab" aria-selected="false" tabindex="-1">Week</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Month</button><button type="button" class="tabs__tab" role="tab" aria-selected="false" tabindex="-1">Year</button></div><figcaption>Keyboard focus, on the second</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>The sunken track with a small gap round the pill (2px on mini, 3px on medium), the raised pill in the page’s own colour with its hairline edge, round ends, and muted labels that strengthen on hover. The pill slides to the chosen tab in 0.2s, as the switch’s knob does. Arrow keys, Home and End move between tabs.</dd>
+<dt>Can flex</dt><dd>The size, mini or medium, the ink colour, the labels, and how many there are. Keep the labels short: the tabs stay on one line.</dd>
+<dt>Goes with</dt><dd>Cuelume’s “select” sound, as for any tabs. This page is silent.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --track: rgba(19, 18, 19, 0.1);
+  --tab-edge: 0 0 0 1px rgba(19, 18, 19, 0.07), 0 1px 2px rgba(19, 18, 19, 0.06);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --track: rgba(228, 230, 233, 0.14);
+  --tab-edge: 0 0 0 1px rgba(228, 230, 233, 0.1), 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.tabs { isolation: isolate; display: inline-flex; box-sizing: border-box; padding: 2px; border-radius: 38px; background: var(--track); }
+.tabs__tab {
+  position: relative;
+  box-sizing: border-box;
+  height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 38px;
+  background: transparent;
+  color: var(--ink-50);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.02px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.tabs__tab:hover, .tabs__tab.is-hover { color: var(--ink); }
+.tabs__tab[aria-selected=&quot;true&quot;] { color: var(--ink); }
+
+.tabs__tab[aria-selected=&quot;true&quot;]::before { content: &quot;&quot;; position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 100%; border-radius: 38px; background: var(--paper); box-shadow: var(--tab-edge); }
+.tabs__tab:focus-visible, .tabs__tab.is-focus { outline: 2px solid var(--ink); outline-offset: 0; }
+
+.tabs--medium { padding: 3px; }
+.tabs--medium .tabs__tab { height: 28px; padding: 0 12px; font-size: 13px; letter-spacing: -0.05px; }
+@media (prefers-reduced-motion: reduce) { .tabs__tab { transition: none; } }</code></pre>
+<h3>Script</h3>
+<pre><code>const pickTab = (tab) =&gt; {
+  const list = tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;);
+  const old = list.querySelector(&#x27;[aria-selected=&quot;true&quot;]&#x27;);
+  if (old === tab) return;
+  const pill = getComputedStyle(old, &#x27;::before&#x27;);
+  const from = { translate: `${old.offsetLeft + (parseFloat(pill.translate) || 0) - tab.offsetLeft}px`, width: pill.width };
+  for (const t of list.querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+    t.setAttribute(&#x27;aria-selected&#x27;, t === tab);
+    t.tabIndex = t === tab ? 0 : -1;
+  }
+  if (matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;).matches) return;
+  tab.animate([from, { translate: &#x27;0px&#x27;, width: `${tab.offsetWidth}px` }], { pseudoElement: &#x27;::before&#x27;, duration: 200, easing: &#x27;ease&#x27; });
+};
+document.addEventListener(&#x27;click&#x27;, (e) =&gt; {
+  const tab = e.target.closest(&#x27;.tabs__tab&#x27;);
+  if (tab) pickTab(tab);
+});
+document.addEventListener(&#x27;keydown&#x27;, (e) =&gt; {
+  const tab = e.target.closest(&#x27;.tabs__tab&#x27;);
+  if (!tab || e.metaKey || e.ctrlKey || e.altKey) return;
+  const all = [...tab.parentElement.children], i = all.indexOf(tab);
+  const next = { ArrowRight: all[i + 1] || all[0], ArrowLeft: all[i - 1] || all.at(-1), Home: all[0], End: all.at(-1) }[e.key];
+  if (!next) return;
+  e.preventDefault();
+  pickTab(next);
+  next.focus();
+});</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;p class=&quot;group&quot;&gt;Mini&lt;/p&gt;
+&lt;figure&gt;&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Example period&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Today&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;This week&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Month&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Example period, hovered&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Today&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab is-hover&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;This week&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Month&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Hover, on the second&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;Example period, focused&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Today&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab is-focus&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;This week&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Month&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Keyboard focus, on the second&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;p class=&quot;group&quot;&gt;Medium&lt;/p&gt;
+&lt;figure&gt;&lt;div class=&quot;tabs tabs--medium&quot; role=&quot;tablist&quot; aria-label=&quot;Example period&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Day&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Week&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Month&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;At rest&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;tabs tabs--medium&quot; role=&quot;tablist&quot; aria-label=&quot;Example period&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Day&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab is-hover&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Week&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Month&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Hover, on the second&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;div class=&quot;tabs tabs--medium&quot; role=&quot;tablist&quot; aria-label=&quot;Example period&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;true&quot; tabindex=&quot;0&quot;&gt;Day&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab is-focus&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Week&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Month&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;tabs__tab&quot; role=&quot;tab&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;Year&lt;/button&gt;&lt;/div&gt;&lt;figcaption&gt;Keyboard focus, on the second&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script data-copy>
+const pickTab = (tab) => {
+  const list = tab.closest('[role="tablist"]');
+  const old = list.querySelector('[aria-selected="true"]');
+  if (old === tab) return;
+  const pill = getComputedStyle(old, '::before');
+  const from = { translate: `${old.offsetLeft + (parseFloat(pill.translate) || 0) - tab.offsetLeft}px`, width: pill.width };
+  for (const t of list.querySelectorAll('[role="tab"]')) {
+    t.setAttribute('aria-selected', t === tab);
+    t.tabIndex = t === tab ? 0 : -1;
+  }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tab.animate([from, { translate: '0px', width: `${tab.offsetWidth}px` }], { pseudoElement: '::before', duration: 200, easing: 'ease' });
+};
+document.addEventListener('click', (e) => {
+  const tab = e.target.closest('.tabs__tab');
+  if (tab) pickTab(tab);
+});
+document.addEventListener('keydown', (e) => {
+  const tab = e.target.closest('.tabs__tab');
+  if (!tab || e.metaKey || e.ctrlKey || e.altKey) return;
+  const all = [...tab.parentElement.children], i = all.indexOf(tab);
+  const next = { ArrowRight: all[i + 1] || all[0], ArrowLeft: all[i - 1] || all.at(-1), Home: all[0], End: all.at(-1) }[e.key];
+  if (!next) return;
+  e.preventDefault();
+  pickTab(next);
+  next.focus();
+});
+</script>
+<script src="page.js"></script>
+</body>
+</html>

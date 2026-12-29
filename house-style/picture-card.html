@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/img/favicon-32.png?v=4" type="image/png" sizes="32x32">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<title>Picture card · House Style</title>
+<link rel="stylesheet" href="page.css">
+<style data-copy>
+:root, [data-theme="light"] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --face: #ffffff;
+  --ring: linear-gradient(135deg, rgba(19, 18, 19, 0.16), rgba(19, 18, 19, 0.11) 50%, rgba(19, 18, 19, 0.07));
+  --drop: 0 2px 2px rgba(19, 18, 19, 0.04); --card-line: rgba(19, 18, 19, 0.08);
+}
+[data-theme="dark"] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --face: #1b1e23;
+  --ring: linear-gradient(135deg, rgba(228, 230, 233, 0.26), rgba(228, 230, 233, 0.16) 50%, rgba(228, 230, 233, 0.1));
+  --drop: 0 2px 2px rgba(0, 0, 0, 0.16); --card-line: rgba(228, 230, 233, 0.08);
+}
+
+.picture-card { --fade: linear-gradient(#000 48%, rgba(0, 0, 0, 0.92) 56%, rgba(0, 0, 0, 0.74) 65%, rgba(0, 0, 0, 0.48) 74%, rgba(0, 0, 0, 0.23) 83%, rgba(0, 0, 0, 0.07) 92%, transparent); position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; overflow: hidden; border-radius: 10px; background: var(--face); box-shadow: var(--drop); color: var(--ink); }
+.picture-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.picture-card__media { flex: 1; min-height: 200px; overflow: hidden; -webkit-mask: var(--fade); mask: var(--fade); }
+.picture-card__media--soft { -webkit-mask: var(--fade), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask: var(--fade) intersect, linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.picture-card__media--cut { border-bottom: 1px solid var(--card-line); -webkit-mask: none; mask: none; }
+.picture-card__media > img, .picture-card__media > video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.picture-card__text { padding: 13px 21px 21px; }
+.picture-card__title { display: flex; align-items: center; gap: 8px; margin: 0 0 3px; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -0.07px; }
+.picture-card__title svg { flex: 0 0 auto; }
+.picture-card__note { max-width: 44ch; margin: 0; color: var(--ink-50); font-size: 13px; line-height: 1.5; letter-spacing: -0.05px; text-wrap: pretty; }
+</style>
+<style>
+[data-theme="light"] { --line: rgba(19,18,19,.08); --track: rgba(19,18,19,.1); --green: oklch(.49 .11 165); --amber: oklch(.51 .11 70); --blue: oklch(.5 .13 255); }
+[data-theme="dark"] { --line: rgba(228,230,233,.08); --track: rgba(228,230,233,.14); --green: oklch(.74 .13 165); --amber: oklch(.77 .13 70); --blue: oklch(.74 .11 255); }
+.ui { padding-top: 21px; font-size: 12px; letter-spacing: .02px; }
+.ui__tabs { display: inline-flex; margin: 0 13% 8px; padding: 2px; border-radius: 38px; background: var(--track); color: var(--ink-50); font-weight: 500; }
+.ui__tabs span { padding: 2px 8px; border-radius: 38px; }
+.ui__tabs .on { background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.ui__row { display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 13%; border-bottom: 1px solid var(--line); font-weight: 500; }
+.tag { display: inline-flex; align-items: center; box-sizing: border-box; height: 22px; padding: 0 7px; border: 1px solid color-mix(in srgb, currentColor 10%, transparent); border-radius: 38px; background: color-mix(in srgb, currentColor 14%, transparent); }
+.tag--green { color: var(--green); } .tag--amber { color: var(--amber); } .tag--blue { color: var(--blue); }
+.photo { height: 100%; min-height: 200px; background: linear-gradient(#5d7190, #c9a98f 48%, #f0c9a0 56%, #4d6885 57%, #34506c); }
+.panels { grid-template-columns: minmax(0, 1fr); }
+.panel { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 21px; }
+.panel figure { align-items: stretch; justify-content: flex-start; min-width: 0; }
+.panel .picture-card { max-width: 380px; width: 100%; min-height: 310px; }
+@media (min-width: 701px) { .panel { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<!-- Icons: Lucide (lucide.dev), ISC licence. -->
+<div class="head"><h2>Picture card</h2><span class="file">Always</span></div>
+<p class="intro">A picture that fades into the card, with a short title and a line of text beneath.</p>
+<div class="panels">
+<div class="panel" data-theme="light">
+<figure><article class="picture-card"><div class="picture-card__media"><div class="photo" role="img" aria-label="A sample landscape"></div></div><div class="picture-card__text"><h3 class="picture-card__title"><span>Photos from the launch</span></h3><p class="picture-card__note">A picture fills the top and fades into the card, with the words beneath.</p></div></article><figcaption>A photo: runs to the edges, fades at the bottom</figcaption></figure>
+<figure><article class="picture-card"><div class="picture-card__media picture-card__media--soft"><div class="ui" aria-hidden="true"><div class="ui__tabs"><span class="on">All</span><span>Draft</span><span>Live</span></div><div class="ui__row"><span>Teaser film</span><span class="tag tag--green">Published</span></div><div class="ui__row"><span>Launch email</span><span class="tag tag--amber">In review</span></div><div class="ui__row"><span>Photo shoot</span><span class="tag tag--blue">Scheduled</span></div><div class="ui__row"><span>Press note</span><span class="tag tag--green">Published</span></div></div></div><div class="picture-card__text"><h3 class="picture-card__title"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg><span>Filters that stay quiet</span></h3><p class="picture-card__note">See what is live, what is waiting and what is next, without digging for it.</p></div></article><figcaption>A screenshot or drawing: fades at the sides too. With the optional icon</figcaption></figure>
+<figure><article class="picture-card"><div class="picture-card__media picture-card__media--cut"><div class="photo" role="img" aria-label="A sample landscape"></div></div><div class="picture-card__text"><h3 class="picture-card__title"><span>Where the line matters</span></h3><p class="picture-card__note">For the odd picture that needs its bottom edge, such as a chart or a face.</p></div></article><figcaption>The exception: a hard cut, with a hairline</figcaption></figure>
+</div>
+</div>
+<dl class="notes">
+<dt>Never changes</dt><dd>A picture and its words in one card: 10px corners, the button’s fading border and crisp shadow, a 14px title at weight 500 over one muted 13px line, with 13px above the words and 21px round the rest.</dd>
+<dt>Can flex</dt><dd>The icon beside the title, which is optional and often better left out. The size and shape of the picture, and whether its sides fade.</dd>
+<dt>The fade</dt><dd>The picture fades into the card at the bottom, starting about halfway down and easing in and out, so a dark photo leaves no smoky band on a light card. That is the ideal. Use the hard cut only when a fade would hide something that matters.</dd>
+<dt>Watch for</dt><dd>The fade hides whatever is near the edges, so keep the subject of a photo in the top half, zooming in if it sits low, and leave breathing room round the content of a screenshot.</dd>
+<dt>Beside the others</dt><dd>The <a href="card" target="_top">card</a> holds information and controls. The <a href="frame" target="_top">demo frame</a> shows one thing off, with its caption outside. This one keeps a picture and its words together, usually in a set.</dd>
+</dl>
+<section class="code">
+<h3>CSS</h3>
+<pre><code>:root, [data-theme=&quot;light&quot;] {
+  --paper: #ffffff; --ink: #131213;
+  --ink-40: rgba(19, 18, 19, 0.4); --ink-50: rgba(19, 18, 19, 0.5);
+  --face: #ffffff;
+  --ring: linear-gradient(135deg, rgba(19, 18, 19, 0.16), rgba(19, 18, 19, 0.11) 50%, rgba(19, 18, 19, 0.07));
+  --drop: 0 2px 2px rgba(19, 18, 19, 0.04); --card-line: rgba(19, 18, 19, 0.08);
+}
+[data-theme=&quot;dark&quot;] {
+  --paper: #101318; --ink: #e4e6e9;
+  --ink-40: rgba(228, 230, 233, 0.4); --ink-50: rgba(228, 230, 233, 0.5);
+  --face: #1b1e23;
+  --ring: linear-gradient(135deg, rgba(228, 230, 233, 0.26), rgba(228, 230, 233, 0.16) 50%, rgba(228, 230, 233, 0.1));
+  --drop: 0 2px 2px rgba(0, 0, 0, 0.16); --card-line: rgba(228, 230, 233, 0.08);
+}
+
+.picture-card { --fade: linear-gradient(#000 48%, rgba(0, 0, 0, 0.92) 56%, rgba(0, 0, 0, 0.74) 65%, rgba(0, 0, 0, 0.48) 74%, rgba(0, 0, 0, 0.23) 83%, rgba(0, 0, 0, 0.07) 92%, transparent); position: relative; isolation: isolate; display: flex; flex-direction: column; box-sizing: border-box; min-width: 0; overflow: hidden; border-radius: 10px; background: var(--face); box-shadow: var(--drop); color: var(--ink); }
+.picture-card::after {
+  content: &quot;&quot;;
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--ring);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+.picture-card__media { flex: 1; min-height: 200px; overflow: hidden; -webkit-mask: var(--fade); mask: var(--fade); }
+.picture-card__media--soft { -webkit-mask: var(--fade), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-composite: source-in; mask: var(--fade) intersect, linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.picture-card__media--cut { border-bottom: 1px solid var(--card-line); -webkit-mask: none; mask: none; }
+.picture-card__media &gt; img, .picture-card__media &gt; video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.picture-card__text { padding: 13px 21px 21px; }
+.picture-card__title { display: flex; align-items: center; gap: 8px; margin: 0 0 3px; font-size: 14px; font-weight: 500; line-height: 1.5; letter-spacing: -0.07px; }
+.picture-card__title svg { flex: 0 0 auto; }
+.picture-card__note { max-width: 44ch; margin: 0; color: var(--ink-50); font-size: 13px; line-height: 1.5; letter-spacing: -0.05px; text-wrap: pretty; }</code></pre>
+<h3>Example markup</h3>
+<pre><code>&lt;figure&gt;&lt;article class=&quot;picture-card&quot;&gt;&lt;div class=&quot;picture-card__media&quot;&gt;&lt;div class=&quot;photo&quot; role=&quot;img&quot; aria-label=&quot;A sample landscape&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;picture-card__text&quot;&gt;&lt;h3 class=&quot;picture-card__title&quot;&gt;&lt;span&gt;Photos from the launch&lt;/span&gt;&lt;/h3&gt;&lt;p class=&quot;picture-card__note&quot;&gt;A picture fills the top and fades into the card, with the words beneath.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;figcaption&gt;A photo: runs to the edges, fades at the bottom&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;article class=&quot;picture-card&quot;&gt;&lt;div class=&quot;picture-card__media picture-card__media--soft&quot;&gt;&lt;div class=&quot;ui&quot; aria-hidden=&quot;true&quot;&gt;&lt;div class=&quot;ui__tabs&quot;&gt;&lt;span class=&quot;on&quot;&gt;All&lt;/span&gt;&lt;span&gt;Draft&lt;/span&gt;&lt;span&gt;Live&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ui__row&quot;&gt;&lt;span&gt;Teaser film&lt;/span&gt;&lt;span class=&quot;tag tag--green&quot;&gt;Published&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ui__row&quot;&gt;&lt;span&gt;Launch email&lt;/span&gt;&lt;span class=&quot;tag tag--amber&quot;&gt;In review&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ui__row&quot;&gt;&lt;span&gt;Photo shoot&lt;/span&gt;&lt;span class=&quot;tag tag--blue&quot;&gt;Scheduled&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;ui__row&quot;&gt;&lt;span&gt;Press note&lt;/span&gt;&lt;span class=&quot;tag tag--green&quot;&gt;Published&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;picture-card__text&quot;&gt;&lt;h3 class=&quot;picture-card__title&quot;&gt;&lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 6h18&quot;/&gt;&lt;path d=&quot;M7 12h10&quot;/&gt;&lt;path d=&quot;M10 18h4&quot;/&gt;&lt;/svg&gt;&lt;span&gt;Filters that stay quiet&lt;/span&gt;&lt;/h3&gt;&lt;p class=&quot;picture-card__note&quot;&gt;See what is live, what is waiting and what is next, without digging for it.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;figcaption&gt;A screenshot or drawing: fades at the sides too. With the optional icon&lt;/figcaption&gt;&lt;/figure&gt;
+&lt;figure&gt;&lt;article class=&quot;picture-card&quot;&gt;&lt;div class=&quot;picture-card__media picture-card__media--cut&quot;&gt;&lt;div class=&quot;photo&quot; role=&quot;img&quot; aria-label=&quot;A sample landscape&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;picture-card__text&quot;&gt;&lt;h3 class=&quot;picture-card__title&quot;&gt;&lt;span&gt;Where the line matters&lt;/span&gt;&lt;/h3&gt;&lt;p class=&quot;picture-card__note&quot;&gt;For the odd picture that needs its bottom edge, such as a chart or a face.&lt;/p&gt;&lt;/div&gt;&lt;/article&gt;&lt;figcaption&gt;The exception: a hard cut, with a hairline&lt;/figcaption&gt;&lt;/figure&gt;</code></pre>
+</section>
+<script src="page.js"></script>
+</body>
+</html>

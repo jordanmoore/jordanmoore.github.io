@@ -39,6 +39,12 @@ defaults:
     values:
       sitemap: false
       noindex: true
+  # House Style is shared by address only. It is built by
+  # ~/Projects/house-style/share/build.py; do not edit the files here.
+  - scope:
+      path: "house-style"
+    values:
+      sitemap: false
 
 # Build settings
 markdown: kramdown
